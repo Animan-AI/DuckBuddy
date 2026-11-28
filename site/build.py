@@ -84,6 +84,7 @@ def main():
     for f in MEDIA:
         shutil.copy2(REPO / "docs" / "media" / f, OUT / "media" / f)
     shutil.copytree(HERE / "img", OUT / "img")      # the site's own photos (assembly)
+    shutil.copytree(HERE / "downloads", OUT / "downloads")
     (OUT / ".nojekyll").write_text("")
     print(f"built {OUT}")
 

@@ -9,6 +9,15 @@ lead: 从开机、充电、聊天和手柄行走开始，用 AI Agent 做一个�
 
 以下是第一次装机的完整步骤。用 Windows 电脑烧录系统卡，再打开 DuckBuddy 工作台做测试和标定。HD-1910 版先看[这几处装机差异](#hd-1910)。
 
+## HD-1910 强化学习课堂包 {#classroom}
+
+[下载课堂包（ZIP，约 10 MB）](downloads/duckbuddy-hd1910-classroom.zip)
+
+完整解压 ZIP 后，双击「DuckBuddy-站立训练课堂演示.html」即可看离线回放。
+要在 Windows 或 macOS 上现场训练，先按「站立训练讲师手册.md」安装 Python 3.12 和依赖，再启动同目录的训练服务。纯奖励练习使用 CPU。
+
+包内附小黑的 MuJoCo 场景、三阶段训练实录，以及正式策略的导出、真机部署与回滚步骤。
+
 ## 准备什么 {#prepare}
 
 | 类别 | 东西 | 说明 |
