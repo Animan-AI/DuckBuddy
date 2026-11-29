@@ -11,12 +11,12 @@ lead: 从开机、充电、聊天和手柄行走开始，用 AI Agent 做一个�
 
 ## HD-1910 强化学习课堂包 {#classroom}
 
-[下载课堂包（ZIP，约 10 MB）](downloads/duckbuddy-hd1910-classroom.zip)
+[下载课堂包（ZIP，约 10 MB）](downloads/duckbuddy-hd1910-classroom.zip?v=f890f78a)
 
 完整解压 ZIP 后，双击「DuckBuddy-站立训练课堂演示.html」即可看离线回放。
 要在 Windows 或 macOS 上现场训练，先按「站立训练讲师手册.md」安装 Python 3.12 和依赖，再启动同目录的训练服务。纯奖励练习使用 CPU。
 
-包内附小黑的 MuJoCo 场景、三阶段训练实录，以及正式策略的导出、真机部署与回滚步骤。
+包内附小黑的 MuJoCo 场景、三阶段训练实录和可编辑的强化学习补充课件。三页课件讲解奖励公式、参数更新与 PPO 网络尺寸，手册还包含正式策略的导出、真机部署与回滚步骤。
 
 ## 准备什么 {#prepare}
 
