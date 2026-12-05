@@ -273,13 +273,11 @@ Connect PDB J5 to HAT J2 with a 300 mm reversed PH2.0 3-pin cable. Check all thr
 
 </details>
 
-Join us on WeChat to talk about assembling, tuning, and training your duck. Group 1 is nearly full, so please join Group 2 first.
+Join us on WeChat to talk about assembling, tuning, and training your duck. Group 1 is full — please scan the QR code below to join Group 2:
 
-| DuckBuddy Group 1 | DuckBuddy Group 2 (recommended) |
-| :---: | :---: |
-| <img src="docs/media/wechat-group.png" width="240" alt="DuckBuddy WeChat Group 1 QR code"> | <img src="docs/media/wechat-group-2.png" width="240" alt="DuckBuddy WeChat Group 2 QR code"> |
+<p align="center"><img src="docs/media/wechat-group-2.png" width="280" alt="DuckBuddy WeChat Group 2 QR code"></p>
 
-The expiration date is on each image. If a code has expired, please open a [GitHub issue](https://github.com/Animan-AI/DuckBuddy/issues).
+The expiration date is on the image. If the code has expired, please open a [GitHub issue](https://github.com/Animan-AI/DuckBuddy/issues).
 
 ---
 

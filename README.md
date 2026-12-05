@@ -260,11 +260,9 @@ flowchart LR
 
 </details>
 
-玩法、组装、调试、训练，都欢迎进群聊。1 群接近满员，新成员请优先加入 2 群。
+玩法、组装、调试、训练，都欢迎进群聊。1 群已满，请扫码加入 2 群：
 
-| DuckBuddy 交流群（1 群） | DuckBuddy 交流群 2（优先） |
-| :---: | :---: |
-| <img src="docs/media/wechat-group.png" width="240" alt="DuckBuddy 交流群 1 微信二维码"> | <img src="docs/media/wechat-group-2.png" width="240" alt="DuckBuddy 交流群 2 微信二维码"> |
+<p align="center"><img src="docs/media/wechat-group-2.png" width="280" alt="DuckBuddy 交流群 2 微信二维码"></p>
 
 二维码有效期见图片。过期后可在 [GitHub Issues](https://github.com/Animan-AI/DuckBuddy/issues) 留言提醒更新。
 
