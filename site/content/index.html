@@ -24,7 +24,7 @@ home: true
 <section class="features" aria-label="它能做什么">
   <article>
     <h3>🦆 运动</h3>
-    <p>强化学习策略按我们的舵机重新训练：走路、摔倒后站起、坐下 / 站起。50 Hz 控制，摔倒、过热、低电量、失联都会自动保护。</p>
+    <p>HL-2915（3S）与 HD-1910（2S）双机型全套实机定版：行走、仰卧/避碰起身、坐站、低头接触叼取与前滚翻；50 Hz 控制带站立直驱转头、分步深睡卸力与过热/低电保护。</p>
   </article>
   <article>
     <h3>👂 听</h3>
@@ -57,11 +57,11 @@ home: true
   <div class="cards">
     <div class="card">
       <h3>3S 版 · HL-2915</h3>
-      <p>15 只飞特 HL-2915 舵机 + 3S 锂电池。刷 r14 后，先在工作台「总览 → 整机机型」选 HL-2915（3S），再标定。</p>
+      <p>15 只飞特 HL-2915 舵机 + 3S 锂电池。刷 r16 后在工作台「总览 → 整机机型」选 HL-2915（3S）并标定，完整支持行走 6149、仰卧稳起 10250、坐站 3999、接触叼取 8200 与前滚翻 13200。</p>
     </div>
     <div class="card">
       <h3>2S 版 · HD-1910</h3>
-      <p>15 只飞特 HD-1910 舵机 + 普通 2S LiPo 电池（满充 8.4 V）。r14 默认选这款，标定后可加载行走、起身和坐站模型。</p>
+      <p>15 只飞特 HD-1910 舵机 + 普通 2S LiPo 电池（满充 8.4 V）。r16 出厂默认机型，标定后完整支持行走 9497、避碰起身 13995、坐站 8997、低头叼取 8497 与前滚翻 11497。</p>
     </div>
   </div>
 </section>
@@ -111,9 +111,9 @@ home: true
   <h2>下载</h2>
   <div class="cards">
     <div class="card">
-      <h3>系统镜像</h3>
-      <p>r14 预览镜像适用于 Orange Pi Zero 3W（Debian trixie），默认 HD-1910（2S）。下载 <code>.7z</code> 和 <code>.img.sha256</code>，解压并核对校验值后再烧卡。<a href="tutorial.html#image-r14">查看 r14 机型设置和新功能</a>。也可以从仓库<a href="https://github.com/Animan-AI/DuckBuddy/tree/main/deploy/opi-image/r14">复现 r14</a>。</p>
-      <p>联网后打开鸭子后台，可看动作模型、用网页驾驶舱操作、预览摄像头和下载照片。<a href="tutorial.html#online-model">模型与声音设置</a>在「对话与设置」。</p>
+      <h3>系统镜像与老卡无损升级</h3>
+      <p>r16 系统镜像适用于 Orange Pi Zero 3W（Debian trixie），默认 HD-1910（2S），支持工作台一键切 HL-2915（3S）。新装机下载 <code>.7z</code> 与 <code>.sha256</code> 校验烧卡；已标定的 r9–r15 老卡可用 9.3 MB <code>duckbuddy-r16-upgrade.tar.gz</code> <a href="tutorial.html#upgrade-r16">免重标无损升级</a>。<a href="tutorial.html#image-r16">查看 r16 机型设置与新功能</a>，或从仓库<a href="https://github.com/Animan-AI/DuckBuddy/tree/main/deploy/opi-image/r16">复现 r16</a>。</p>
+      <p>联网后打开全新 4 栏网页控制台（<code>:8088</code>：<b>操控 / AI 对话 / 状态监控 / 系统配置</b>），支持行走与紫色头部双摇杆、16 种表情发声、摄像头实时图传与高清拍照、15 颗舵机状态监控，以及可视化<a href="tutorial.html#online-model">人设与大模型/声音配置</a>。</p>
       <p>{{IMAGE_LINK}}</p>
     </div>
     <div class="card">

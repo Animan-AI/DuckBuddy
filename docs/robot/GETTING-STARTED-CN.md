@@ -4,7 +4,7 @@
 
 **刚拿到零件或一张空卡？** 从 [组装说明](https://animan-ai.github.io/DuckBuddy/assembly.html) 和 [烧录、接线与标定](https://animan-ai.github.io/DuckBuddy/tutorial.html#prepare) 开始。已经刷好了卡，但关节还没标定的，先完成标定再试走路。
 
-第一次烧卡可以下载 [r14 预览镜像](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r14)。默认机型是 HD-1910（2S），HL-2915（3S）请先按[机型设置说明](https://animan-ai.github.io/DuckBuddy/tutorial.html#select-model)切换。已经能正常使用的鸭子，可以按现有系统直接练习。
+第一次烧卡推荐下载 [r16 系统镜像](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16)。默认机型是 HD-1910（2S），HL-2915（3S）请先按[机型设置说明](https://animan-ai.github.io/DuckBuddy/tutorial.html#select-model)切换。已经标定好的 r9–r15 老卡，也可以直接用 [9.3 MB 无损升级包](https://animan-ai.github.io/DuckBuddy/tutorial.html#upgrade-r16)原地升到 r16，保留零位标定和 Wi‑Fi。
 
 [开机](#power-on) · [充电](#charge) · [日常使用](#daily-use) · [让 AI Agent 做第一个小功能](#ai-development)
 
@@ -14,7 +14,7 @@
 
 1. **先看机型和电池标签。** HL-2915 用 **3S LiPo 或 3S LiHV**，HD-1910 用普通 **2S LiPo**。`2S`、`3S` 是串联的电芯节数，代表不同电压。请同时确认舵机、扩展板和电池是配套的。拿不准时，找卖家确认机型再接电池。
 2. **在平地上接电。** 刚装好或换过板子，先按接线图核对 PDB 和 HAT 之间的三根线。再扶住躯干或把鸭子放稳，把电池插入机身的电池接口。插电后主控会开机。新刷的卡第一次启动要等几分钟。听到提示或看到主控启动后再继续。 [PDB 与 HAT 接线图](https://animan-ai.github.io/DuckBuddy/assembly.html#pdb-hat-wiring)
-3. **让手机和鸭子连同一个 Wi‑Fi。** 已经连过这个网络，可以问「豆豆，你的 IP 是多少」。第一次连网时，r14 用户可用[手机连接鸭子的配网热点](https://animan-ai.github.io/DuckBuddy/tutorial.html#hotspot-r10)。使用二维码时，在手机 Wi‑Fi 设置里找当前 **2.4 GHz Wi‑Fi** 的分享二维码，再说「豆豆，扫码」，把二维码举到摄像头前约 20–30 厘米。连上后记下它播报的 IP。需要用键盘时，按[首次连网步骤](https://animan-ai.github.io/DuckBuddy/tutorial.html#step2)手动连接。
+3. **让手机和鸭子连同一个 Wi‑Fi。** 已经连过这个网络，可以问「豆豆，你的 IP 是多少」。第一次连网时，r16（及 r10–r15）用户可用[手机连接鸭子的配网热点](https://animan-ai.github.io/DuckBuddy/tutorial.html#hotspot-r10)。使用二维码时，在手机 Wi‑Fi 设置里找当前 **2.4 GHz Wi‑Fi** 的分享二维码，再说「豆豆，扫码」，把二维码举到摄像头前约 20–30 厘米。连上后记下它播报的 IP。需要用键盘时，按[首次连网步骤](https://animan-ai.github.io/DuckBuddy/tutorial.html#step2)手动连接。
 4. **在手机浏览器打开页面。** 地址栏输入 `http://鸭子的IP:8088/`，例如鸭子报 `192.168.1.50` 时，输入 `http://192.168.1.50:8088/`。IP 就是这只鸭子在当前网络里的地址，换网络后可能变。有时浏览器会自动改成 HTTPS，把开头改回 `http://` 再试。
 
 看到网页上的鸭子名字和状态，就可以试着打个招呼。已经改过名字的，把下面的「豆豆」换成你起的名字。
@@ -51,9 +51,9 @@
 
 ### 聊天和看状态
 
-- **叫名字。** 先说「豆豆，你好」或「豆豆，现在几点了」。网页会显示它听到的话、回应和电量。语音识别和部分本地回应可离线使用。
-- **想开在线聊天。** 在鸭子的网页展开「大模型与声音」，选供应商，填自己从该平台取得的 **API Key**。它相当于访问模型服务的密码，直接填到鸭子的网页里。连着 Wi‑Fi 但显示「待填 API Key」时，先保存对应供应商的 Key，再问一句确认是否用了大模型。 [模型和声音设置](https://animan-ai.github.io/DuckBuddy/tutorial.html#online-model)
-- **想切换声音。** 网页选「人声」或「鸭语」，也可以说「豆豆，切换到人声」或「豆豆，切换到鸭语」。r8 的默认在线人声是 Edge 晓晓。
+- **叫名字。** 先说「豆豆，你好」或「豆豆，现在几点了」。在网页控制台的「AI 对话」页可以看到它听到的话与回应，在「状态监控」页可以看到电量、15 颗舵机温度和已加载模型。语音识别和部分本地回应可离线使用。
+- **想开在线聊天。** 在鸭子的网页切换到「系统配置」页（旧版在「大模型与声音」），选供应商，填自己从该平台取得的 **API Key** 并保存。它相当于访问模型服务的密码，只保存在本机。连着 Wi‑Fi 但显示「待填 API Key」时，先保存对应供应商的 Key，再问一句确认是否用了大模型。 [模型和声音设置](https://animan-ai.github.io/DuckBuddy/tutorial.html#online-model)
+- **想切换声音。** 在「系统配置」或对话页切换「人声」和「鸭语」，也可以说「豆豆，切换到人声」或「豆豆，切换到鸭语」。默认在线人声是 Edge 晓晓。
 
 ### 用手柄走一小段
 
@@ -62,7 +62,7 @@
 3. **托稳后按 Start，站稳后放在平整、不滑的地面。** 轻推**左摇杆**前进，松开摇杆停住。**右摇杆**用来转向。第一次用时在旁边扶护。
 4. **需要卸力时，先稳住身体。** 舵机卸力后关节会变软，所以扶稳或垫稳后，再用工作台的「全部卸力」。HL-2915 版可先说「豆豆，坐下」。HD-1910 版停下后仍可能站着，扶稳后再卸力。
 
-**想试嘴巴夹取？** 这是 [r9 夹取预览版](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r9-clothpick-preview) 的内测功能，只支持 **HL-2915（3S）**。完成标定、启用整机服务并站稳后，在平地扶护着按 **A** 键。手柄普通行走用 **Start** 开始。
+**想试低头叼取、前滚翻或仰卧起身？** **r16** 已为 **HL-2915（3S）** 和 **HD-1910（2S）** 双机型内置全套 5 项实机定版动作（行走、仰卧/避碰起身、坐站、低头叼取、前滚翻）。完成标定、启用整机服务并站稳后，可在网页控制台「操控」页直接点击触发，或用手柄操作（普通行走按 **Start**，低头叼取按 **A** 键，首次测试请在平地扶护）。
 
 <a id="ai-development"></a>
 

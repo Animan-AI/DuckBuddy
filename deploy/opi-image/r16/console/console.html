@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>{{NAME}} · DuckBuddy 控制台</title>
+  <link rel="stylesheet" href="/console.css">
+  <script src="/console.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#duckBrandBg)" stroke="#3B3126" stroke-width="2.2"/>
+            <!-- Real DuckBuddy Cartoon Head -->
+            <path d="M9.5 23.5c0-8.2 5-13.5 12.5-13.5s12.5 5.3 12.5 13.5v2H9.5v-2Z" fill="#32363F" stroke="#26211B" stroke-width="1.9"/>
+            <path d="M13 14.5c2.2-2.2 5.4-3.2 9-3.2 3.6 0 6.8 1 9 3.2" stroke="#5A6170" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12.2 24c0-6.2 4-10.3 9.8-10.3s9.8 4.1 9.8 10.3v1.2H12.2V24Z" fill="#C2C7D0" stroke="#26211B" stroke-width="1.4"/>
+            <path d="M32.4 16.2c2.2 1.8 3.6 4.7 3.6 8.6l-1.5 4.2-2.5-3.2Z" fill="#F5C23B" stroke="#26211B" stroke-width="1.5"/>
+            <!-- Glossy Purple Camera Lens -->
+            <circle cx="20.4" cy="19.6" r="5.4" fill="#8C59D0" stroke="#26211B" stroke-width="1.7"/>
+            <circle cx="20.4" cy="19.6" r="3.2" fill="#1F1B2B"/>
+            <circle cx="21.7" cy="18.2" r="1.2" fill="#FFFFFF"/>
+            <circle cx="19.2" cy="20.8" r="0.6" fill="#E3D4FF"/>
+            <!-- Small ToF Window -->
+            <rect x="27.2" y="18.4" width="3.6" height="2.3" rx="1.15" fill="#23262E"/>
+            <!-- Butter-Yellow Duckbill Jaw -->
+            <path d="M9.2 25.5h25.6c.4 4.2-2.6 7.4-8.2 7.8h-9.2c-5.6-.4-8.6-3.6-8.2-7.8Z" fill="#F9C93E" stroke="#26211B" stroke-width="1.9"/>
+            <path d="M11.6 27.6h20.8" stroke="#26211B" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="duckBrandBg" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF4C8"/>
+                <stop offset="1" stop-color="#F7D87B"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <strong id="brand-name">{{NAME}}</strong>
+          <span>DuckBuddy</span>
+        </div>
+      </div>
+
+      <nav class="desktop-tabs" role="tablist" aria-label="控制台模块">
+        <button type="button" role="tab" class="tab-trigger active" data-tab="control" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7.5 12h3M9 10.5v3"/><circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>操控</span>
+        </button>
+        <button type="button" role="tab" class="tab-trigger" data-tab="ai" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.38-4.12-1.05L3 21l1.55-5.38A8.46 8.46 0 0 1 3.5 12 8.5 8.5 0 1 1 21 12Z"/><circle cx="9.2" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>AI 对话</span>
+        </button>
+        <button type="button" role="tab" class="tab-trigger" data-tab="monitor" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+          <span>状态监控</span>
+        </button>
+        <button type="button" role="tab" class="tab-trigger" data-tab="settings" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>系统配置</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <span id="demo-badge" class="pill pill-amber" hidden>演示预览</span>
+        <span id="conn-pill" class="pill pill-neutral" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="conn-text">连接中</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="robot-alert" class="alert-banner" role="status" hidden></div>
+
+    <!-- ==================== TAB 1: 操控 ==================== -->
+    <section id="tab-control" class="tab-view active" role="tabpanel" aria-label="机器人操控">
+      <div class="control-layout">
+        <div class="control-primary">
+          <!-- 鸭鸭视角：视频预览 & 拍照 -->
+          <article class="card camera-card">
+            <div id="camera-hero" class="camera-hero">
+              <div class="camera-hero-copy">
+                <span class="hero-eyebrow">机载摄像头</span>
+                <h1>鸭鸭视角</h1>
+                <p id="camera-hero-sub" class="hero-sub">开启实时图传或一键抓拍机头画面</p>
+                <div class="hero-buttons">
+                  <button type="button" id="camera-switch" class="btn btn-dark">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 10l4.5-2.6a.8.8 0 0 1 1.2.7v7.8a.8.8 0 0 1-1.2.7L15 14"/><rect x="3" y="6.5" width="12" height="11" rx="2.5"/></svg>
+                    <span id="camera-switch-label">打开视频</span>
+                  </button>
+                  <button type="button" id="photo" class="btn btn-cream">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.4-1.8a1 1 0 0 1 .8-.4h2.6a1 1 0 0 1 .8.4L15.5 6h2A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+                    <span>拍照</span>
+                  </button>
+                </div>
+              </div>
+              <div class="camera-mascot" aria-hidden="true">
+                <svg viewBox="0 0 184 162" fill="none">
+                  <ellipse cx="44" cy="134" rx="46" ry="20" fill="#B5A4E5" opacity=".44"/>
+                  <ellipse cx="122" cy="144" rx="68" ry="22" fill="#A491DC" opacity=".52"/>
+                  <path d="M112 24c6-8 19-10 26-3 7-3 17 3 17 11h-52c0-5 4-8 9-8Z" fill="#FFFFFF" opacity=".64"/>
+                  <!-- Cartoon-polished Real DuckBuddy Full Body -->
+                  <g transform="translate(28,6) scale(0.74)">
+                    <ellipse cx="96" cy="196" rx="58" ry="12" fill="#7D68BA" opacity=".32"/>
+                    <!-- Left Leg (back/left) -->
+                    <path d="M52 132l-10 24 14 8 10-22Z" fill="#525762" stroke="#2A241E" stroke-width="3.2" stroke-linejoin="round"/>
+                    <rect x="52" y="150" width="17" height="25" rx="5" fill="#2C3038" stroke="#2A241E" stroke-width="3.2"/>
+                    <path d="M40 172h32a8 8 0 0 1 8 8v5H33v-5a8 8 0 0 1 7-8Z" fill="#F9C93E" stroke="#2A241E" stroke-width="3.2"/>
+                    <rect x="32" y="183" width="49" height="10" rx="5" fill="#8754CB" stroke="#2A241E" stroke-width="3"/>
+                    <!-- Right Leg -->
+                    <path d="M118 132l12 22-14 8-12-22Z" fill="#636873" stroke="#2A241E" stroke-width="3.2" stroke-linejoin="round"/>
+                    <rect x="114" y="150" width="17" height="25" rx="5" fill="#2C3038" stroke="#2A241E" stroke-width="3.2"/>
+                    <path d="M106 172h32a8 8 0 0 1 8 8v5H99v-5a8 8 0 0 1 7-8Z" fill="#F9C93E" stroke="#2A241E" stroke-width="3.2"/>
+                    <rect x="98" y="183" width="49" height="10" rx="5" fill="#8754CB" stroke="#2A241E" stroke-width="3"/>
+                    <!-- Hip Servo Assembly + Silver U-Brackets -->
+                    <rect x="60" y="118" width="66" height="26" rx="7" fill="#2A2E36" stroke="#2A241E" stroke-width="3.2"/>
+                    <rect x="63" y="121" width="20" height="18" rx="6" fill="#E3E7EE" stroke="#2A241E" stroke-width="2.6"/>
+                    <circle cx="73" cy="130" r="2.6" fill="#5D626E"/>
+                    <rect x="103" y="121" width="20" height="18" rx="6" fill="#E3E7EE" stroke="#2A241E" stroke-width="2.6"/>
+                    <circle cx="113" cy="130" r="2.6" fill="#5D626E"/>
+                    <!-- Torso Backpack Box -->
+                    <rect x="57" y="92" width="72" height="31" rx="12" fill="#707680" stroke="#2A241E" stroke-width="3.2"/>
+                    <path d="M68 99h50" stroke="#9EA5B2" stroke-width="3.4" stroke-linecap="round"/>
+                    <!-- Articulated Servo Neck + Little Wire -->
+                    <path d="M80 74c-9 3-11 10-7 16" stroke="#2A241E" stroke-width="2.4" stroke-linecap="round"/>
+                    <rect x="82" y="61" width="24" height="34" rx="6" fill="#2C3038" stroke="#2A241E" stroke-width="3.2"/>
+                    <rect x="85" y="73" width="18" height="7" rx="3.5" fill="#DCE0E8" stroke="#2A241E" stroke-width="2.2"/>
+                    <!-- Iconic DuckBuddy Head (slightly tilted cheerful pose) -->
+                    <g transform="rotate(-3 94 42)">
+                      <path d="M126 24c8 5 13 15 13 28l-5 15-10-12Z" fill="#F5C23B" stroke="#2A241E" stroke-width="3"/>
+                      <path d="M46 46c0-25 18-40 46-40s46 15 46 40v8H46v-8Z" fill="#32363F" stroke="#2A241E" stroke-width="3.2"/>
+                      <path d="M58 17c9-6 21-8 34-8 13 0 25 2 34 8" stroke="#5A6170" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M54 47c0-19 14-31 38-31s38 12 38 31v5H54v-5Z" fill="#C4C9D2" stroke="#2A241E" stroke-width="2.6"/>
+                      <!-- Glossy Purple Cyclops Camera Ring -->
+                      <circle cx="86" cy="35" r="15.5" fill="#8D5AD1" stroke="#2A241E" stroke-width="3"/>
+                      <circle cx="86" cy="35" r="11.2" fill="#A577E4" opacity=".45"/>
+                      <circle cx="86" cy="35" r="9.4" fill="#1F1B2B"/>
+                      <circle cx="86" cy="35" r="4.8" fill="#3C3158"/>
+                      <circle cx="90.2" cy="31" r="3" fill="#FFFFFF"/>
+                      <circle cx="82.5" cy="38.5" r="1.4" fill="#E6D8FF"/>
+                      <!-- ToF Sensor Pill -->
+                      <rect x="107" y="31.5" width="11" height="6.8" rx="3.4" fill="#23262E"/>
+                      <!-- Butter-Yellow Lower Duckbill Jaw -->
+                      <path d="M45 53h94c1 12-8 20-26 21H71c-18-1-27-9-26-21Z" fill="#FAD048" stroke="#2A241E" stroke-width="3.2"/>
+                      <path d="M52 57.5h80" stroke="#2A241E" stroke-width="2.6" stroke-linecap="round"/>
+                      <path d="M62 67h60" stroke="#E5A920" stroke-width="2.4" stroke-linecap="round"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div id="camera-stage" class="camera-stage" hidden>
+              <div class="viewfinder">
+                <img id="preview" alt="小鸭子机头实时画面">
+                <div class="viewfinder-overlay">
+                  <span id="camera-status" class="pill pill-live" role="status"><span class="dot"></span><span>预览中</span></span>
+                  <div class="viewfinder-tools">
+                    <button type="button" id="photo-live" class="btn btn-sm btn-cream">拍照</button>
+                    <button type="button" id="camera-close" class="btn btn-sm btn-dark">关闭视频</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="photo-drawer" class="photo-drawer" hidden>
+              <div class="photo-drawer-head">
+                <span id="photo-caption">刚拍摄的照片</span>
+                <div class="photo-drawer-actions">
+                  <button type="button" id="photo-ask-ai" class="btn btn-sm btn-lavender">AI 识图</button>
+                  <a id="save-photo" class="btn btn-sm btn-yellow" download>下载照片</a>
+                  <button type="button" id="photo-dismiss" class="btn btn-sm btn-ghost" aria-label="收起照片">收起</button>
+                </div>
+              </div>
+              <img id="photo-image" alt="刚拍摄的机头照片">
+            </div>
+          </article>
+
+          <!-- 动作和表情 -->
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>动作和表情</h2>
+                <p id="action-summary" class="card-sub">一键触发快捷动作或头颈语音表情</p>
+              </div>
+              <div class="head-right">
+                <div class="segmented" role="tablist" aria-label="动作和表情切换">
+                  <button type="button" role="tab" class="seg-btn active" data-subtab="actions" aria-selected="true">动作</button>
+                  <button type="button" role="tab" class="seg-btn" data-subtab="expressions" aria-selected="false">表情</button>
+                </div>
+                <button type="button" id="refresh-actions" class="icon-btn" title="刷新动作状态" aria-label="刷新动作状态">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/><path d="M20 4v4.5h-4.5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="subtab-actions" class="actions-wrap">
+              <!-- 驱动模式切换（步行 / 轮滑） -->
+              <div class="mode-bar" id="mode-bar">
+                <div class="mode-bar-copy">
+                  <strong id="mode-title">运动模式：步行</strong>
+                  <span id="mode-hint" class="card-sub">按当前实机已装模型自动适配可用动作</span>
+                </div>
+                <div class="mode-switch" role="group" aria-label="步行与轮滑模式切换">
+                  <button type="button" class="mode-pill active" data-mode="walk">步行</button>
+                  <button type="button" class="mode-pill" data-mode="roller">轮滑</button>
+                </div>
+              </div>
+
+              <!-- 当前实机已加载、可直接触发的动作 -->
+              <div id="action-grid-available" class="chip-grid"></div>
+
+              <!-- 未安装/未启用模型的扩展动作收纳区 -->
+              <details id="action-unavailable-drawer" class="unavailable-drawer" hidden>
+                <summary id="action-unavailable-summary">更多扩展能力（当前未安装模型）</summary>
+                <div id="action-grid-unavailable" class="unavailable-list"></div>
+              </details>
+            </div>
+
+            <div id="subtab-expressions" class="chip-grid" hidden></div>
+          </article>
+        </div>
+
+        <!-- 模拟手柄 / 行走遥控 -->
+        <aside class="control-secondary">
+          <article class="card gamepad-card">
+            <div class="card-head">
+              <div>
+                <h2 id="drive-heading">行走遥控</h2>
+                <p id="drive-status" class="card-sub">先点右侧启用行走，拖动摇杆移动、松手回中</p>
+              </div>
+              <button type="button" id="walk-toggle" class="btn btn-sm btn-yellow" disabled>启用行走</button>
+            </div>
+
+            <div class="gamepad-stage">
+              <div class="joystick-wrap">
+                <div id="joystick-zone" class="joystick-zone disabled" role="application" aria-label="虚拟模拟摇杆">
+                  <div class="joystick-ring ring-outer"></div>
+                  <div class="joystick-ring ring-inner"></div>
+                  <span class="stick-arrow up" aria-hidden="true"></span>
+                  <span class="stick-arrow down" aria-hidden="true"></span>
+                  <span class="stick-arrow left" aria-hidden="true"></span>
+                  <span class="stick-arrow right" aria-hidden="true"></span>
+                  <div id="joystick-knob" class="joystick-knob">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M12 5l-2.5 2.5M12 5l2.5 2.5M12 19l-2.5-2.5M12 19l2.5-2.5M5 12l2.5-2.5M5 12l2.5 2.5M19 12l-2.5-2.5M19 12l-2.5 2.5"/></svg>
+                  </div>
+                </div>
+                <div class="stick-telemetry">
+                  <span id="stick-vector">vx 0.00 · vy 0.00 · yaw 0.00</span>
+                </div>
+              </div>
+
+              <div class="turn-column">
+                <button type="button" class="turn-btn" data-direction="turn-left" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                  <span>左转</span>
+                  <kbd>Q</kbd>
+                </button>
+                <button type="button" class="turn-btn" data-direction="turn-right" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+                  <span>右转</span>
+                  <kbd>E</kbd>
+                </button>
+                <button type="button" id="stop" class="btn btn-danger stop-btn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"/></svg>
+                  <span>急停</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="gamepad-footer">
+              <button type="button" class="btn btn-outline" data-action="stand" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+                <span>HOME / 保持</span>
+              </button>
+              <button type="button" id="relax-btn" class="btn btn-outline-danger" data-action="relax" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8"/><path d="M6.34 6.34a8 8 0 1 0 11.32 0"/></svg>
+                <span>全部卸力</span>
+              </button>
+            </div>
+
+            <details class="head-drawer" open>
+              <summary>头部视角摇杆与嘴巴控制</summary>
+              <div class="head-controls">
+                <div class="head-stage">
+                  <div class="joystick-wrap">
+                    <div id="head-joystick-zone" class="joystick-zone head-joystick-zone disabled" role="application" aria-label="头部视角模拟摇杆">
+                      <div class="joystick-ring head-ring-outer"></div>
+                      <div class="joystick-ring head-ring-inner"></div>
+                      <span class="stick-arrow up" aria-hidden="true"></span>
+                      <span class="stick-arrow down" aria-hidden="true"></span>
+                      <span class="stick-arrow left" aria-hidden="true"></span>
+                      <span class="stick-arrow right" aria-hidden="true"></span>
+                      <div id="head-joystick-knob" class="joystick-knob head-joystick-knob">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                      </div>
+                    </div>
+                    <div class="stick-telemetry">
+                      <span id="head-stick-vector">yaw 0.00 · pitch 0.00</span>
+                    </div>
+                  </div>
+                  <div class="head-side-column">
+                    <button type="button" id="head-center" class="btn btn-sm btn-cream" disabled>视角归中</button>
+                    <button type="button" class="btn btn-sm btn-yellow" data-mouth="0.9" disabled>张嘴</button>
+                    <button type="button" class="btn btn-sm btn-cream" data-mouth="0.0" disabled>闭嘴</button>
+                  </div>
+                </div>
+                <p class="head-hint">拖动紫色摇杆纯转动头部（左右 ±66° / 俯仰 ±39°，不联动脖子；松手保持朝向），点「视角归中」回正</p>
+              </div>
+            </details>
+
+            <p class="kbd-hint">键盘支持：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 · <kbd>Q</kbd><kbd>E</kbd> 转向 · <kbd>Space</kbd> 急停</p>
+            <p id="command-result" class="inline-status" role="status"></p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: AI 对话与 Agent 任务 ==================== -->
+    <section id="tab-ai" class="tab-view" role="tabpanel" aria-label="AI 对话与 Agent 任务" hidden>
+      <div class="page-head">
+        <div>
+          <h1>鸭鸭对话与 Agent</h1>
+          <p id="ai-convo-status" class="card-sub">正在连接生命与对话服务…</p>
+        </div>
+        <span id="ai-brain-pill" class="pill pill-neutral"><span class="dot"></span><span id="ai-brain-text">检查中</span></span>
+      </div>
+
+      <div class="ai-layout">
+        <div class="ai-side">
+          <!-- 语音与快捷指令卡 -->
+          <article class="card ai-voice-card">
+            <div class="voice-top">
+              <div class="voice-meter" aria-hidden="true">
+                <svg viewBox="0 0 36 28" fill="none">
+                  <rect x="2" y="13" width="3.5" height="8" rx="1.7" fill="#A999DA"/>
+                  <rect x="8" y="9" width="3.5" height="16" rx="1.7" fill="#947FD0"/>
+                  <rect x="14" y="4" width="3.5" height="22" rx="1.7" fill="#7D64C3"/>
+                  <rect x="20" y="7" width="3.5" height="18" rx="1.7" fill="#947FD0"/>
+                  <rect x="26" y="11" width="3.5" height="12" rx="1.7" fill="#B5A6E0"/>
+                </svg>
+              </div>
+              <div class="voice-info">
+                <strong>播报与感知控制</strong>
+                <span id="ai-model-caption" class="card-sub">等待读取模型配置</span>
+              </div>
+            </div>
+
+            <div class="voice-controls">
+              <div class="voice-row">
+                <span>播报方式</span>
+                <div class="segmented" role="group" aria-label="播报声音切换">
+                  <button type="button" class="seg-btn active" data-voice-mode="human">人声</button>
+                  <button type="button" class="seg-btn" data-voice-mode="duck">鸭语</button>
+                </div>
+              </div>
+              <label class="slider-row">
+                <span>音量 <strong id="ai-vol-val">—</strong></span>
+                <input type="range" id="ai-vol" min="20" max="100" step="5" value="80">
+              </label>
+            </div>
+
+            <div class="voice-actions">
+              <button type="button" id="ai-look-btn" class="btn btn-yellow">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>拍照识图</span>
+              </button>
+              <button type="button" id="ai-scan-btn" class="btn btn-lavender">扫码连网</button>
+              <button type="button" id="ai-stop-btn" class="btn btn-danger">停止任务</button>
+            </div>
+          </article>
+
+          <!-- Agent 任务执行卡 -->
+          <article class="card mission-card">
+            <div class="card-head">
+              <div>
+                <h2>Agent 任务执行</h2>
+                <p id="mission-meta" class="card-sub">可通过对话直接下达移动、观察或复合任务</p>
+              </div>
+              <span id="mission-state-pill" class="pill pill-neutral">待命中</span>
+            </div>
+
+            <div class="mission-chips">
+              <span id="tof-chip" class="mini-badge">ToF：—</span>
+              <span id="life-state-chip" class="mini-badge">状态：—</span>
+              <button type="button" id="roam-toggle" class="mini-badge mini-toggle">自己逛：关</button>
+            </div>
+
+            <div id="mission-steps" class="mission-steps">
+              <p class="empty-inline">当前没有进行中的路线或任务。点击下方快捷任务，或在对话区输入自然语言指令。</p>
+            </div>
+
+            <div class="quick-prompts">
+              <span class="sub-label">快捷 Agent 指令</span>
+              <div class="prompt-pills">
+                <button type="button" class="prompt-pill" data-prompt="往前走半米">往前走半米</button>
+                <button type="button" class="prompt-pill" data-prompt="左转90度看看">左转 90° 看看</button>
+                <button type="button" class="prompt-pill" data-prompt="帮我看看眼前有什么">看看眼前有什么</button>
+                <button type="button" class="prompt-pill" data-prompt="坐下休息一下">坐下休息</button>
+                <button type="button" class="prompt-pill" data-prompt="现在电量还剩多少">汇报电量</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 内心驱力与事件（可折叠） -->
+          <article class="card">
+            <details id="ai-mind-details" class="mind-drawer">
+              <summary>生命状态、驱力与最近事件</summary>
+              <div id="ai-drives" class="drives-list"></div>
+              <div id="ai-perception" class="perception-box"></div>
+              <div id="ai-events" class="events-list"></div>
+            </details>
+          </article>
+        </div>
+
+        <!-- 对话记录卡 -->
+        <article class="card chat-card">
+          <div class="card-head">
+            <div>
+              <h2>对话记录</h2>
+              <p id="chat-sub" class="card-sub">语音对话与文字指令实时同步</p>
+            </div>
+            <button type="button" id="ai-refresh-btn" class="icon-btn" title="刷新对话" aria-label="刷新对话">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/><path d="M20 4v4.5h-4.5"/></svg>
+            </button>
+          </div>
+
+          <div id="chat-log" class="chat-log" aria-live="polite">
+            <div class="empty-chat">还没有对话记录。叫一声小鸭子名字，或在下方输入消息/任务。</div>
+          </div>
+
+          <form id="chat-form" class="chat-composer">
+            <input id="chat-input" type="text" maxlength="2000" autocomplete="off" placeholder="对 {{NAME}} 说点什么，或下达任务指令…">
+            <button type="button" id="chat-look-send" class="btn btn-lavender" title="结合机头画面提问">带图问</button>
+            <button type="submit" id="chat-send" class="btn btn-yellow">发送</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 状态监控 ==================== -->
+    <section id="tab-monitor" class="tab-view" role="tabpanel" aria-label="状态监控" hidden>
+      <div class="page-head">
+        <div>
+          <h1>系统状态监控</h1>
+          <p id="monitor-updated" class="card-sub">等待首次采样…</p>
+        </div>
+        <button type="button" id="monitor-refresh" class="icon-btn" title="立即刷新" aria-label="立即刷新状态">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/><path d="M20 4v4.5h-4.5"/></svg>
+        </button>
+      </div>
+
+      <!-- 4 个核心指标高亮卡 -->
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-yellow">
+          <div class="kpi-top">
+            <span>电池电压</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H12L11 22l8.5-11.5H12L13 2Z"/></svg>
+          </div>
+          <strong id="kpi-battery">—</strong>
+          <small id="kpi-battery-sub">等待读数</small>
+          <div class="meter"><div id="bar-battery" class="meter-fill"></div></div>
+        </article>
+
+        <article class="kpi-card kpi-lavender">
+          <div class="kpi-top">
+            <span>主板温度</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V5a2 2 0 1 0-4 0v9.76a4 4 0 1 0 4 0Z"/></svg>
+          </div>
+          <strong id="kpi-soc-temp">—</strong>
+          <small id="kpi-soc-sub">SoC 热区</small>
+          <div class="meter"><div id="bar-soc-temp" class="meter-fill"></div></div>
+        </article>
+
+        <article class="kpi-card kpi-white">
+          <div class="kpi-top">
+            <span>CPU 占用</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+          </div>
+          <strong id="kpi-cpu">—</strong>
+          <small id="kpi-cpu-sub">核心与负载</small>
+          <div class="meter"><div id="bar-cpu" class="meter-fill"></div></div>
+        </article>
+
+        <article class="kpi-card kpi-white">
+          <div class="kpi-top">
+            <span>内存占用</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 17v3M12 17v3M17 17v3M7 11h2M11 11h2M15 11h2"/></svg>
+          </div>
+          <strong id="kpi-mem">—</strong>
+          <small id="kpi-mem-sub">物理内存</small>
+          <div class="meter"><div id="bar-mem" class="meter-fill"></div></div>
+        </article>
+      </div>
+
+      <div class="monitor-grid">
+        <!-- 机器人运行状态 -->
+        <article class="card">
+          <div class="card-head">
+            <h2>机器人状态</h2>
+            <span id="mon-robot-badge" class="pill pill-neutral">—</span>
+          </div>
+          <dl class="kv-list" id="robot-kv"></dl>
+        </article>
+
+        <!-- 主机与网络 -->
+        <article class="card">
+          <div class="card-head">
+            <h2>主板与网络</h2>
+            <span id="mon-model-badge" class="pill pill-lavender">—</span>
+          </div>
+          <dl class="kv-list" id="host-kv"></dl>
+        </article>
+      </div>
+
+      <!-- 15 轴舵机详细监控 -->
+      <article class="card servo-card">
+        <div class="card-head">
+          <div>
+            <h2>15 轴舵机状态</h2>
+            <p id="servo-summary" class="card-sub">实时角度、目标偏差、壳温与电流</p>
+          </div>
+          <div class="segmented" role="group" aria-label="舵机分组筛选">
+            <button type="button" class="seg-btn active" data-servo-group="all">全部</button>
+            <button type="button" class="seg-btn" data-servo-group="left_leg">左腿</button>
+            <button type="button" class="seg-btn" data-servo-group="head">头颈嘴</button>
+            <button type="button" class="seg-btn" data-servo-group="right_leg">右腿</button>
+          </div>
+        </div>
+        <div id="servo-grid" class="servo-grid">
+          <p class="empty-inline">等待舵机状态帧…</p>
+        </div>
+      </article>
+
+      <div class="monitor-grid">
+        <!-- 后台服务状态 -->
+        <article class="card">
+          <div class="card-head">
+            <h2>核心服务</h2>
+          </div>
+          <div id="service-list" class="service-grid"></div>
+        </article>
+
+        <!-- 动作模型列表 -->
+        <article class="card">
+          <div class="card-head">
+            <h2>已配置动作模型</h2>
+            <span id="model-count-badge" class="pill pill-neutral">—</span>
+          </div>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr><th scope="col">动作</th><th scope="col">模型文件</th><th scope="col">状态</th></tr>
+              </thead>
+              <tbody id="model-list">
+                <tr><td colspan="3">读取中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 系统配置 ==================== -->
+    <section id="tab-settings" class="tab-view" role="tabpanel" aria-label="系统配置" hidden>
+      <div class="page-head">
+        <div>
+          <h1>系统配置</h1>
+          <p class="card-sub">自定义小鸭子的名字、性格提示词、大模型与语音合成 API</p>
+        </div>
+        <a href="/name" class="btn btn-sm btn-ghost">独立改名页 ↗</a>
+      </div>
+
+      <div class="settings-grid">
+        <!-- 身份与性格提示词 -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>身份与性格提示词</h2>
+              <p class="card-sub">保存后自动写入 persona.json 并尝试重载语音与对话服务</p>
+            </div>
+          </div>
+
+          <form id="persona-form" class="form-stack">
+            <div class="form-row-2">
+              <label class="field">
+                <span>小鸭子的名字</span>
+                <input id="p-name" name="name" required maxlength="24" autocomplete="off" value="{{NAME}}">
+                <small id="p-name-preview">保存后可对鸭子说「{{NAME}}，你好」。</small>
+              </label>
+              <label class="field">
+                <span>名字拼音（鸭语读名用，可选）</span>
+                <input id="p-pinyin" name="pinyin" autocomplete="off" placeholder="dou4 dou5">
+                <small>每个音节加声调数字，空格分隔，轻声写 5</small>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>语音唤醒别名（可选）</span>
+              <input id="p-aliases" name="aliases" autocomplete="off" placeholder="逗逗、斗斗、兜兜">
+              <small>ASR 容易听错成的同音词，用逗号或顿号分隔</small>
+            </label>
+
+            <label class="field">
+              <span>一句话简介（给听觉/意图模块认识它）</span>
+              <textarea id="p-description" name="description" rows="2" maxlength="600" placeholder="例如：豆豆是一只二十厘米高的小机器鸭子…"></textarea>
+            </label>
+
+            <label class="field">
+              <span>核心性格提示词（主 System Prompt）</span>
+              <textarea id="p-character" name="character" rows="4" maxlength="4000" placeholder="描述它的性格、身份、说话口吻和陪伴风格…"></textarea>
+            </label>
+
+            <label class="field">
+              <span>日常聊天风格提示词</span>
+              <textarea id="p-chat-character" name="chat_character" rows="3" maxlength="4000" placeholder="闲聊时的语气、长度与互动习惯…"></textarea>
+            </label>
+
+            <label class="field">
+              <span>表达习惯与回应规则（每行一条）</span>
+              <textarea id="p-express-style" name="express_style" rows="4" maxlength="3000" placeholder="- 困了或电量低时少说话&#10;- 换着用不同动作和语气回应"></textarea>
+            </label>
+
+            <label id="p-agent-style-row" class="field" hidden>
+              <span>Agent 行动风格偏好（可选）</span>
+              <textarea id="p-agent-style" name="agent_style" rows="2" maxlength="2000" placeholder="例如：喜欢亲近人、任务结束后轻轻点头打招呼"></textarea>
+            </label>
+
+            <div class="form-row-2">
+              <label class="slider-card">
+                <div class="slider-top"><span>活泼度</span><strong id="p-lively-val">50%</strong></div>
+                <input id="p-lively" name="lively" type="range" min="0" max="1" step="0.05" value="0.5">
+              </label>
+              <label class="slider-card">
+                <div class="slider-top"><span>爱说话程度</span><strong id="p-talkative-val">50%</strong></div>
+                <input id="p-talkative" name="talkative" type="range" min="0" max="1" step="0.05" value="0.5">
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="persona-save" class="btn btn-yellow">保存名字与性格</button>
+              <button type="button" id="persona-reset" class="btn btn-ghost">恢复默认提示词</button>
+              <span id="persona-result" class="inline-status" role="status"></span>
+            </div>
+          </form>
+        </article>
+
+        <!-- API 与语音配置 -->
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>大模型与语音 API 配置</h2>
+              <p class="card-sub">支持预设服务商或 OpenAI 兼容接口，密钥仅保存在鸭子本机</p>
+            </div>
+          </div>
+
+          <form id="api-form" class="form-stack">
+            <fieldset class="config-group">
+              <legend>大模型 API</legend>
+              <div class="form-row-2">
+                <label class="field">
+                  <span>服务商</span>
+                  <select id="cfg-model-provider">
+                    <option value="dashscope">阿里千问 (DashScope)</option>
+                    <option value="ark">火山方舟 (豆包 / Ark)</option>
+                    <option value="zhipu">智谱 GLM</option>
+                    <option value="deepseek">DeepSeek</option>
+                    <option value="openrouter">OpenRouter</option>
+                    <option value="compatible">自定义兼容接口</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>模型 ID</span>
+                  <input id="cfg-model-name" autocomplete="off" placeholder="glm-4.6v-flash">
+                </label>
+              </div>
+              <label id="cfg-model-url-row" class="field">
+                <span>API Base URL</span>
+                <input id="cfg-model-url" type="url" placeholder="https://example.com/v1">
+              </label>
+              <label class="field">
+                <div class="field-head">
+                  <span>API Key</span>
+                  <span id="cfg-model-key-badge" class="key-badge">未设置</span>
+                </div>
+                <input id="cfg-model-key" type="password" autocomplete="new-password" placeholder="留空保留已保存的 Key">
+              </label>
+              <label class="check-row"><input id="cfg-model-clear" type="checkbox"> 清除该服务商已保存的 Key</label>
+            </fieldset>
+
+            <fieldset class="config-group">
+              <legend>语音合成 (TTS) 与播报</legend>
+              <div class="form-row-2">
+                <label class="field">
+                  <span>默认播报模式</span>
+                  <select id="cfg-voice-mode">
+                    <option value="human">人声朗读</option>
+                    <option value="duck">鸭语模式</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>TTS 服务商</span>
+                  <select id="cfg-tts-provider">
+                    <option value="edge">微软 Edge TTS（免 Key）</option>
+                    <option value="zhipu">智谱 GLM-TTS</option>
+                    <option value="siliconflow">硅基流动 CosyVoice</option>
+                    <option value="compatible">自定义兼容接口</option>
+                  </select>
+                </label>
+              </div>
+              <label id="cfg-tts-url-row" class="field">
+                <span>TTS Base URL</span>
+                <input id="cfg-tts-url" type="url" placeholder="https://example.com/v1">
+              </label>
+              <div class="form-row-2">
+                <label id="cfg-tts-name-row" class="field">
+                  <span>TTS 模型</span>
+                  <input id="cfg-tts-name" autocomplete="off">
+                </label>
+                <label class="field">
+                  <span>音色 (Voice)</span>
+                  <input id="cfg-tts-voice" autocomplete="off" placeholder="zh-CN-XiaoxiaoNeural">
+                </label>
+              </div>
+              <label id="cfg-tts-key-row" class="field">
+                <div class="field-head">
+                  <span>TTS API Key</span>
+                  <span id="cfg-tts-key-badge" class="key-badge">未设置</span>
+                </div>
+                <input id="cfg-tts-key" type="password" autocomplete="new-password" placeholder="留空保留已保存的 Key">
+              </label>
+              <label id="cfg-tts-clear-row" class="check-row"><input id="cfg-tts-clear" type="checkbox"> 清除已保存的 TTS Key</label>
+              <p id="cfg-tts-edge-note" class="card-sub">微软 Edge TTS 免费免密钥，默认使用晓晓女声（zh-CN-XiaoxiaoNeural）。</p>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" id="api-save" class="btn btn-yellow">保存 API 与语音配置</button>
+              <span id="api-result" class="inline-status" role="status"></span>
+            </div>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- 移动端底部导航栏（复刻奶油黄胶囊选中态） -->
+  <nav class="bottom-nav" role="tablist" aria-label="底部导航">
+    <button type="button" role="tab" class="bnav-btn active" data-tab="control" aria-selected="true">
+      <span class="bnav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7.5 12h3M9 10.5v3"/><circle cx="15.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13" r="1" fill="currentColor" stroke="none"/></svg></span>
+      <span>操控</span>
+    </button>
+    <button type="button" role="tab" class="bnav-btn" data-tab="ai" aria-selected="false">
+      <span class="bnav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-2.9-.38-4.12-1.05L3 21l1.55-5.38A8.46 8.46 0 0 1 3.5 12 8.5 8.5 0 1 1 21 12Z"/><circle cx="9.2" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+      <span>AI</span>
+    </button>
+    <button type="button" role="tab" class="bnav-btn" data-tab="monitor" aria-selected="false">
+      <span class="bnav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
+      <span>监控</span>
+    </button>
+    <button type="button" role="tab" class="bnav-btn" data-tab="settings" aria-selected="false">
+      <span class="bnav-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
+      <span>配置</span>
+    </button>
+  </nav>
+
+  <!-- 全部卸力安全确认弹窗（仅用于掉力操作） -->
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">确认全部卸力？</h3>
+      <p id="modal-desc">卸力后全部舵机将立刻失去保持力，站立中的鸭子会直接软倒。请先用手托稳机身后再确认。</p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="btn btn-cream">取消</button>
+        <button type="button" id="modal-confirm" class="btn btn-danger">已托稳，立即卸力</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

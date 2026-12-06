@@ -1,0 +1,35 @@
+# ---- appended by `duck-services on`: HL-2915 (3S), P10/P6/D0/2A walk + full skill bundle ----
+[policy]
+head_deadband = 0.006
+walk = "/home/orangepi/robot/policies/hl2915_walk_stride_style_6149.onnx"
+stand = "/home/orangepi/robot/policies/hl2915_standup_limited_10250.onnx"
+sitstand = "/home/orangepi/robot/policies/hl2915_sitstand_v4bl_3999.onnx"
+ground_pick = "/home/orangepi/robot/policies/hl2915_tissue_contact_8200.onnx"
+ground_pick_feedback_recovery = true
+ground_pick_mouth_enabled = true
+ground_pick_use_closed_stop = false
+kick_left = "none"
+kick_right = "none"
+roulade = "/home/orangepi/robot/policies/hl2915_leg_drive_v2_13200.onnx"
+roulade_contract = "stateless"
+action_scale = 0.9
+standing_action_scale = 0.8
+head_lowpass = 0.5
+legs_lowpass = 0.7
+standing_gain_ratio = 0.8
+walk_settle_s = 2.0
+roulade_duration = 2.2
+roulade_action_scale = 1.0
+roulade_gain_ratio = 1.0
+ground_pick_period = 4.0
+ground_pick_action_scale = 1.0
+ground_pick_gain_ratio = 1.0
+
+[safety]
+limp_fall_hand_back = true
+
+[control]
+heading_hold_gain = 0.5
+heading_hold_max = 0.5
+heading_hold_tau_s = 0.5
+heading_hold_deadband_deg = 5.0

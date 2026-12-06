@@ -10,10 +10,10 @@
 <a href="https://github.com/Animan-AI/DuckBuddy/actions/workflows/ci.yml"><img src="https://github.com/Animan-AI/DuckBuddy/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0">
 <img src="https://img.shields.io/badge/board-Orange%20Pi%20Zero%203W-orange" alt="Orange Pi Zero 3W">
-<img src="https://img.shields.io/badge/servos-Feetech%20HL--2915-green" alt="Feetech HL-2915">
+<img src="https://img.shields.io/badge/servos-HL--2915%20(3S)%20%7C%20HD--1910%20(2S)-green" alt="Feetech HL-2915 / HD-1910">
 </p>
 
-<p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>项目主页</b></a> · <a href="https://animan-ai.github.io/DuckBuddy/bom.html">物料清单</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">组装说明</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">新手教程</a> · <a href="docs/robot/GETTING-STARTED-CN.md">开机、充电与使用</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r14">r14 系统镜像</a> · <a href="https://github.com/Animan-AI/DuckBuddy/tree/main/deploy/opi-image/r14">复现 r14</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r8">r8 系统镜像</a></p>
+<p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>项目主页</b></a> · <a href="https://animan-ai.github.io/DuckBuddy/bom.html">物料清单</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">组装说明</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">新手教程</a> · <a href="docs/robot/GETTING-STARTED-CN.md">开机、充电与使用</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16">r16 系统镜像</a> · <a href="https://github.com/Animan-AI/DuckBuddy/tree/main/deploy/opi-image/r16">复现与升级 r16</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r14">r14 归档</a></p>
 
 <p align="center">中文 | <a href="README-EN.md">English</a></p>
 
@@ -36,11 +36,11 @@ https://github.com/user-attachments/assets/7dd5c290-7b48-4f87-a991-7aab6c25632f
 
 ## What makes DuckBuddy special? · 它特别在哪
 
-- 🦆 **运动**：强化学习策略按我们的飞特 HL-2915 舵机重新训练，会走路、摔倒后站起、坐下/站起、前滚翻（仿真已训好）；50 Hz 控制，摔倒、过热、低电量、失联都会自动保护
+- 🦆 **双机型全套运动**：支持 **HL-2915（3S）** 与 **HD-1910（2S）** 两款飞特总线舵机，均已实机跑通「**行走、仰卧/趴地防碰起身、坐下/站起、低头接触叼取、前滚翻**」5 项完整动作；50 Hz 控制环支持站立 1:1 直驱头部、坐姿深睡分步卸力防后仰，以及摔倒、过热、低电量、失联保护
+- 🕹️ **全新 4 栏网页控制台（`:8088`）**：手机/电脑浏览器直接打开，集成行走摇杆 + 紫色纯转头视角摇杆、16 种表情与鸭语音效、摄像头实时预览与高清拍照、15 颗舵机逐个状态监控，以及可视化人设与多云端大模型/TTS 配置
 - 👂 **声音感知**：离线语音识别（SenseVoice），降噪和人声检测；头上两个麦克风判断声音从哪边来，叫它一声会转头看你
-- 👀 **视觉**：看人脸、注意到动的东西，自然地转头去看（实机验证中）；扫二维码连 WiFi；"看看这是什么"（联网时由多模态大模型回答）
-- 🧭 **自主行为**：说一串动作（"往前走两步，转个身，再坐下"），它拆成步骤连续执行；按说出的路线行走正在实机测试
-- 💗 **生命层**：有需求和情绪，会累、会休息，会管理舵机温度（头热了就少动）；用"鸭语"回应，而不是机器朗读；名字和性格写在一个人设文件里，换一份就是另一只鸭子
+- 👀 **视觉**：看人脸、注意到动的东西并自然转头；支持手机热点配网与扫码连 Wi-Fi；"看看这是什么"（联网时由多模态大模型回答）
+- 🧭 **自主行为与生命层**：支持连续语音指令执行；有需求和情绪，会累、会休息并自动管理舵机散热预算；支持“鸭语”与人声一键切换，名字与性格可在网页人设页即时定制
 
 ## Architecture · 系统架构
 
@@ -95,10 +95,10 @@ flowchart TB
 |  | Microduck 原版 | DuckBuddy |
 |---|---|---|
 | 主控 | Radxa Zero 3W（RK3566，1 GB） | **Orange Pi Zero 3W**（全志 A733：2×A76 + 6×A55，4 GB，3 TOPS NPU） |
-| 舵机 | 15 × Dynamixel XL330（2S） | 15 × **飞特 HL-2915**（3S）；HD-1910（2S）在做 |
+| 舵机 | 15 × Dynamixel XL330（2S） | 15 × **飞特 HL-2915**（3S）或 15 × **飞特 HD-1910**（2S），双机型均已实机支持 |
 | 扩展板 | Pollen 的 HAT | 我们的 **HAT**（音频 codec、双麦、喇叭功放、ToF、5 V 电源、舵机总线）和 **PDB/IMU**（配电 + 挂在舵机总线上的 IMU） |
 | 传感器 | IMU | IMU、双麦克风、IMX219 摄像头、8×8 ToF 测距 |
-| 策略 | Pollen 的 | 按 HL-2915 **重新训练**，见 `training/` |
+| 策略 | Pollen 的 | 按 HL-2915 与 HD-1910 **双机型分别重新训练**（各含 5 项动作），见 `training/` |
 | 行为 | 手柄或 App 控制 | 机器人上的**生命层**，见 `tools/lifed` |
 
 电池接在躯干里的 PDB/IMU 板上，分三路供电，每路都带电源和舵机总线：左腿、右腿、头部。HAT 和 Orange Pi 叠在一起装在头里：HAT 把电池电压降成 5 V 给 Orange Pi，把串口接到舵机总线上，并负责声音（两个麦克风进、一个喇叭出）。15 个舵机和 IMU 共用同一条总线。
@@ -158,22 +158,22 @@ flowchart LR
 
 | 服务 | 语言 | 做什么 |
 |---|---|---|
-| `robotd` | Rust | 50 Hz 控制环，跑 ONNX 策略；飞特 HLS 总线驱动、电池识别（2S/3S、LiPo/LiHV）、温度和摔倒保护 |
+| `robotd` | Rust | 50 Hz 控制环，统一驱动 HL-2915 / HD-1910 双机型与 5 项 ONNX 策略；支持分关节 Kp 覆盖、站立直驱头部、护腿前滚翻交接、坐姿深睡分步卸力与电池/温控/摔倒保护 |
 | `lifed` | Python | 生命层：状态机、需求与情绪、注意力、任务层、离线小脑、头部动作 |
 | `voiced` | Python | 降噪、人声检测、离线识别（SenseVoice）、双麦听声辨向 |
-| `visiond` | Python | 摄像头：人脸（YuNet）、运动检测、扫码连网、拍照 |
+| `visiond` | Python | 摄像头（`vision_console.py`）：人脸（YuNet）、运动检测、扫码连网、网页实时图传与高清拍照 |
 | `tofd` | Rust | 8×8 ToF 测距：前方距离、有人靠近 |
 | `padd` | Rust | Xbox 手柄（蓝牙），优先级高于 lifed |
-| `duckweb` | Python | 手机网页：状态、电量、对话、音量 |
-| `duckbrain` | Python | 可选，跑在 GPU 服务器上：任何兼容 OpenAI 接口的多模态大模型，负责聊天和看图 |
-| `persona` | JSON | 人设：名字、性格、说话方式，和代码分开 |
+| `duckweb` | Python | 新版 4 栏网页控制台（`:8088`，`duckconsole.py`）：行走/紫色头部双摇杆、16 种表情、AI 对话、15 舵机监控、人设与大模型配置 |
+| `duckbrain` | Python | 联网大脑：兼容 OpenAI 接口的云端/本地多模态大模型（内置智谱、千问、火山方舟、DeepSeek、OpenRouter 与多 TTS 预设），支持动态人设实时生效 |
+| `persona` | JSON | 人设：名字、性格、说话方式，可在网页配置页直接编辑，与代码隔离 |
 
 ### 已验证的平台
 
 | 组合 | 状态 |
 |---|---|
-| Orange Pi Zero 3W 4 GB + 15 × HL-2915 + 3S 电池（LiPo 1500 mAh / LiHV 2800 mAh） | ✅ 整机日常运行 |
-| Orange Pi Zero 3W + 15 × HD-1910 + 2S 电池 | 🚧 板子在焊，舵机驱动和策略待做 |
+| Orange Pi Zero 3W 4 GB + 15 × HL-2915 + 3S 电池（LiPo 1500 mAh / LiHV 2800 mAh） | ✅ 整机实机定版（行走 `6149` / 仰卧稳起 `10250` / 坐站 `3999` / 接触叼取 `8200` / 前滚翻 `13200`，含 `head_pitch=12` 抗下垂） |
+| Orange Pi Zero 3W 4 GB + 15 × HD-1910 + 2S 电池（满充 8.4 V） | ✅ 整机实机定版，r16 出厂默认机型（行走 `9497` / 避碰起身 `13995` / 坐站 `8997` / 低头叼取 `8497` / 前滚翻 `11497`） |
 | Microduck 原版（Radxa Zero 3W + Dynamixel XL330） | ⚪ Dynamixel 总线驱动未改动，我们没有实机测过 |
 
 ### 开发进度
@@ -182,51 +182,47 @@ flowchart LR
 |---|---|
 | 2026-08 | 基于 Microduck 起步，整理原版硬件和软件 |
 | 2026-09 | 设计 HAT（R3E）和 PDB/IMU（R2f），打板、焊接 |
-| 2026-10 上旬 | 飞特 HL-2915 舵机驱动、IMU 固件；执行器辨识（BAM），重新训练走路、站起、坐下策略 |
-| 10-13 | Xbox 手柄（蓝牙） |
-| 10-14 | 生命层：需求、情绪、休息、舵机散热预算 |
-| 10-15 ~ 16 | 语音：离线识别、用鸭语表达、联网大脑对话 |
-| 10-17 | 扫二维码连 WiFi、人声提示、音量、"看看这是什么"、任务层（说一串动作连续执行）、里程计标定 |
-| 10-18 | 双麦听声辨向、注意力与视觉引导（人脸、运动）、电池自动识别（2S/3S、LiPo/LiHV）、人设与框架分离、开源 |
+| 2026-10 | 完成飞特 HL-2915（3S）驱动、IMU 固件、BAM 辨识与走路/起身/坐站训练；上线蓝牙手柄、生命层、离线语音识别、双麦辨向、扫码连网、电池识别与开源发布；启动 HD-1910（2S）平台适配 |
+| 2026-11 | 打通 **HD-1910（2S）** 全套实机运行（0.65 mA/格标定、分关节 PD、行走/避碰起身/坐站/叼取/前滚翻）；上线**手机热点配网**、**装机网页工作台（`tools/bringup`）** 一站式切机型/批量改 ID/硬件 2048 中位标定/体检，以及 **HD-1910 课堂训练包** |
+| 2026-12 | 发布 **`r16` 双机型完整镜像与 `r9–r15` 免重标无损升级包**：上线全新 **4 栏网页控制台（`:8088`）**（紫色纯转头摇杆、16 种表情、摄像头实时图传与拍照、15 舵机监控、在线人设与大模型配置）；统一双机型 ARM64 `robotd`（站立 1:1 直驱头部、坐姿深睡分步卸力防后仰、护腿前滚翻交接）；**HL-2915 实机定版**仰卧稳起 `10250`、接触版低头叼取 `8200`、前滚翻 `13200` 与 `head_pitch=12` 抗下垂参数 |
 
 | 方向 | 内容 | 状态 |
 |---|---|---|
-| 新技能 | 前滚翻、叼起地上的衣服（仿真里已训练好，待实机测试） | 🚧 进行中 |
-| 注意力 | 视觉引导转头的实机验证 | 🚧 进行中 |
-| 任务 | 实机按说出的路线行走 | 🚧 进行中 |
-| 2S 版 | HD-1910 舵机 + 2S 电池 | 🚧 进行中 |
-| NPU | 物体检测，接进注意力 | 📋 计划 |
-| 端侧多模态 | MiniCPM-V 4.7 1B，离线也能"看"东西 | 📋 计划 |
-| 定位 | AprilTag 地标 → 视觉里程计 → 房间级地图 | 📋 计划 |
-| 语音 | 唤醒词、嘈杂环境、双麦波束 | 📋 计划 |
-| 文档 | 英文翻译、完整装机教程 | 📋 计划 |
+| 双机型 5 项动作 | HL-2915（3S）与 HD-1910（2S）行走、仰卧/避碰起身、坐站、低头叼取、前滚翻全套实机定版 | ✅ 已完成 |
+| 网页控制台与工作台 | 4 栏网页控制台（`:8088`）、装机工作台、热点配网与 `r9–r15` 无损就地升级 | ✅ 已完成 |
+| 全向行走微调 | HL-2915 `P10/D0` 低速后退与纯左右横移续训优化 | 🚧 进行中 |
+| 轮滑模式 | HD-1910 轮滑四项动作实机滑行验证，HL-2915 轮滑专训排期 | 🚧 进行中 |
+| 空间感知与自主导航 | 结合摄像头、8×8 ToF 与视觉里程计实现避障与房间级导航 | 🚧 研发中 |
+| NPU 与端侧多模态 | 利用 A733 NPU 做本地目标检测与离线视觉理解 | 📋 计划 |
+| 语音增强 | 唤醒词、嘈杂环境抗噪与双麦波束成形 | 📋 计划 |
+| 英文文档 | 持续补齐英文教程与开发文档 | 📋 计划 |
 
 ## Build Your Own DuckBuddy · 做一只你自己的鸭子
 
 | 步骤 | 资料 | 状态 |
 |---|---|---|
-| 1. 准备零件 | 见下方零件清单 | ✅ 清单 · 🚧 购买链接整理中 |
+| 1. 准备零件 | 见下方零件清单与[项目主页物料清单](https://animan-ai.github.io/DuckBuddy/bom.html) | ✅ |
 | 2. 3D 打印 | [hardware/print](hardware/print/README.md)：拓竹工程 `DuckBuddy.3mf`，6 个打印盘，PETG + TPU，参数已设好 | ✅ |
 | 3. 扩展板 | 接口（引脚、电源、总线）：[docs/hardware/INTERFACE-CN.md](docs/hardware/INTERFACE-CN.md)。PCB 设计文件不公开；可以向维护者购买焊好的板（进群联系），也可以按接口自己设计 | ✅ 接口 |
-| 4. 烧录 IMU 固件 | [firmware/imu-feetech](firmware/imu-feetech/README.md)：ST-Link 接 PDB 的 J2，`probe-rs` 一条命令烧录 | ✅ |
-| 5. 装主控系统和服务 | 服务配置见 [deploy/opi-dev](deploy/opi-dev/README.md)、机器人配置见 [deploy/robots](deploy/robots) | 🚧 一键安装脚本整理中 |
-| 6. 舵机、零位、整机测试 | [tools/bringup](tools/bringup/README.md)：电脑上开的网页工作台——舵机 ID、关节映射、零位标定、IMU 固件、整机自检，每页带图文教程 | ✅ |
-| 7. 策略 | 训练好的策略在仓库里，可以直接用；自己训练见 [training](training) | ✅ |
-| 8. 给它一个性格 | [tools/persona](tools/persona/README.md)：照着示例鸭子写你自己的人设 JSON | ✅ |
-| 9. 组装教程、常见问题 | 下方先列了常见问题；图文组装教程整理中 | 🚧 |
+| 4. 烧录 IMU 固件 | [firmware/imu-feetech](firmware/imu-feetech/README.md)：ST-Link 接 PDB 的 J2，`probe-rs` 一条命令烧录（也支持在工作台烧录） | ✅ |
+| 5. 烧录主控镜像 / 无损升级 | 直接烧录 [r16 完整镜像](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16)（支持手机热点配网与一键切机型）；已标定的 r9–r15 老卡可用 `duckbuddy-r16-upgrade.tar.gz` 免重标无损就地升级 | ✅ |
+| 6. 舵机、零位、整机测试 | [tools/bringup](tools/bringup/README.md)：电脑上开的网页工作台——机型切换、批量改 ID、乱序映射、硬件 2048 零位标定、手柄配对与 6 项整机体检 | ✅ |
+| 7. 策略 | HL-2915 / HD-1910 双机型 5+5 实机定版策略已内置镜像，源码与训练见 [training](training) | ✅ |
+| 8. 给它一个性格 | 在网页控制台「系统配置」页直接可视化定制名字、角色与大模型，或编辑 [tools/persona](tools/persona/README.md) 人设 JSON | ✅ |
+| 9. 组装与新手教程 | 完整图文组装说明、新手教程与常见问题见[项目主页](https://animan-ai.github.io/DuckBuddy/tutorial.html) | ✅ |
 
 ### 零件清单
 
 | 零件 | 数量 | 说明 |
 |---|---|---|
-| 飞特 HL-2915 舵机 | 15 | 3S 版；腿 2 × 5，头部 5（脖子、头、嘴）。原版打印件直接装，M2×6 自攻螺丝 |
+| 飞特 HL-2915 / HD-1910 舵机 | 15 | 3S 版用 HL-2915，2S 版用 HD-1910（r16 默认）；腿 2 × 5，头部 5（脖子、头、嘴），M2×6 自攻螺丝 |
 | Orange Pi Zero 3W | 1 | 建议 4 GB 版本 |
 | HAT 扩展板 | 1 | 装在头里，和 Orange Pi 叠装 |
 | PDB/IMU 板 | 1 | 装在躯干里 |
 | IMX219 摄像头模组 | 1 | MIPI CSI，装在前脸 |
-| 8×8 ToF 模块（VL53L5CX） | 1 | 装在前脸 |
+| 8×8 ToF 模块（VL53L7CX / VL53L5CX） | 1 | 装在前脸 |
 | 小喇叭 | 1 | 接 HAT 的功放 |
-| 3S 电池 | 1 | LiPo 1500 mAh 或 LiHV 2800 mAh，robotd 会自动识别 |
+| 3S / 2S 电池 | 1 | HL-2915 配 3S（LiPo / LiHV），HD-1910 配普通 2S LiPo（满充 8.4 V）；robotd 自动识别 |
 | PETG、TPU 耗材 | 适量 | TPU 用于脚底、软嘴等软零件 |
 | Xbox 手柄 | 1 | 可选，蓝牙遥控 |
 
@@ -241,10 +237,10 @@ flowchart LR
 
 欢迎提 [Issue](https://github.com/Animan-AI/DuckBuddy/issues) 和 Pull Request，编译和测试见 [CONTRIBUTING.md](CONTRIBUTING.md)。特别欢迎一起做的方向：
 
-- HD-1910 舵机驱动；
-- 用 NPU 做物体检测，接进注意力模块；
-- 用 AprilTag 给任务层做定位；
-- 装机教程和英文翻译。
+- HL-2915 / HD-1910 新动作策略与轮滑模式实机调优；
+- 用 A733 NPU 做本地物体检测与端侧多模态理解；
+- 视觉里程计、ToF 避障与房间级自主导航；
+- 英文文档翻译与社区玩法扩展。
 
 <details>
 <summary>仓库结构</summary>

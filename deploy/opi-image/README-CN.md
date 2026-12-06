@@ -1,6 +1,6 @@
 # DuckBuddy 系统镜像
 
-当前可下载 [r14 预览镜像](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r14)。用于 Orange Pi Zero 3W，默认 HD-1910（2S）。支持热点配网、网页驾驶舱、相机预览和拍照。[r14 配置、模型和复现步骤](r14/README.md)。
+当前推荐下载 [r16 系统镜像](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16)（含 9.3 MB `r9–r15` 老卡无损升级包）。用于 Orange Pi Zero 3W，默认 HD-1910（2S），工作台或 `duck-model hl2915` 一键切换 HL-2915（3S）；双机型均内置全套 5 项实机定版动作与全新 4 栏网页控制台（`:8088`）。[r16 配置、模型和复现步骤](r16/README.md) · 历史版本：[r14 配置说明](r14/README.md)。
 
 ## r8 旧版镜像
 

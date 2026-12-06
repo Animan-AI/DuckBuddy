@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6EE">
+  <title>给鸭子改名 · DuckBuddy</title>
+  <link rel="stylesheet" href="/console.css">
+  <script src="/persona.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#duckBrandBg)" stroke="#3B3126" stroke-width="2.2"/>
+            <path d="M9.5 23.5c0-8.2 5-13.5 12.5-13.5s12.5 5.3 12.5 13.5v2H9.5v-2Z" fill="#32363F" stroke="#26211B" stroke-width="1.9"/>
+            <path d="M13 14.5c2.2-2.2 5.4-3.2 9-3.2 3.6 0 6.8 1 9 3.2" stroke="#5A6170" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12.2 24c0-6.2 4-10.3 9.8-10.3s9.8 4.1 9.8 10.3v1.2H12.2V24Z" fill="#C2C7D0" stroke="#26211B" stroke-width="1.4"/>
+            <path d="M32.4 16.2c2.2 1.8 3.6 4.7 3.6 8.6l-1.5 4.2-2.5-3.2Z" fill="#F5C23B" stroke="#26211B" stroke-width="1.5"/>
+            <circle cx="20.4" cy="19.6" r="5.4" fill="#8C59D0" stroke="#26211B" stroke-width="1.7"/>
+            <circle cx="20.4" cy="19.6" r="3.2" fill="#1F1B2B"/>
+            <circle cx="21.7" cy="18.2" r="1.2" fill="#FFFFFF"/>
+            <circle cx="19.2" cy="20.8" r="0.6" fill="#E3D4FF"/>
+            <rect x="27.2" y="18.4" width="3.6" height="2.3" rx="1.15" fill="#23262E"/>
+            <path d="M9.2 25.5h25.6c.4 4.2-2.6 7.4-8.2 7.8h-9.2c-5.6-.4-8.6-3.6-8.2-7.8Z" fill="#F9C93E" stroke="#26211B" stroke-width="1.9"/>
+            <path d="M11.6 27.6h20.8" stroke="#26211B" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="duckBrandBg" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF4C8"/>
+                <stop offset="1" stop-color="#F7D87B"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <strong id="current-name">{{NAME}}</strong>
+          <span>DuckBuddy · 身份配置</span>
+        </div>
+      </div>
+      <nav class="persona-nav" aria-label="后台导航">
+        <a href="/#control" class="btn btn-sm btn-cream">返回操控台</a>
+        <a href="/#settings" class="btn btn-sm btn-lavender">完整系统配置</a>
+      </nav>
+    </div>
+  </header>
+  <main class="persona-main">
+    <section class="card" aria-labelledby="name-title">
+      <div class="card-head">
+        <div>
+          <h1 id="name-title" style="font-size:21px;font-weight:800;">给鸭子改名</h1>
+          <p class="card-sub">如需同时修改性格提示词与大模型 API，请前往「完整系统配置」。</p>
+        </div>
+      </div>
+      <form id="name-form">
+        <label for="name">鸭子的名字</label>
+        <input id="name" name="name" required maxlength="24" value="{{NAME}}" autocomplete="off">
+        <p class="status" id="example-call">保存后可对鸭子说「{{NAME}}，你好」。</p>
+        <details>
+          <summary>唤醒别名和名字拼音</summary>
+          <label for="aliases">唤醒别名（可选）</label>
+          <input id="aliases" name="aliases" value="{{ALIASES}}" placeholder="小丫、晓鸭" autocomplete="off">
+          <p class="status">语音经常把名字听成别的字时，把那些写法填在这里，用逗号分隔。</p>
+          <label for="pinyin">名字拼音（可选）</label>
+          <input id="pinyin" name="pinyin" value="{{PINYIN}}" placeholder="xiao3 ya1" autocomplete="off">
+          <p class="status">鸭语读名字时使用。每个音节加声调数字，例如小鸭写 xiao3 ya1，轻声用 5。</p>
+        </details>
+        <button class="btn btn-yellow" type="submit" style="align-self:flex-start;">保存名字</button>
+        <p class="status" id="name-result" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

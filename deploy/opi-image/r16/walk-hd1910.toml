@@ -1,0 +1,36 @@
+# ---- appended by `duck-services on`: HD-1910 (2S), verified walk + full skill bundle ----
+[policy]
+head_deadband = 0.0
+walk = "/home/orangepi/robot/policies/hd1910_walk_m6_lateral_9497.onnx"
+stand = "/home/orangepi/robot/policies/hd1910_standup_clearance_13995.onnx"
+sitstand = "/home/orangepi/robot/policies/hd1910_m6_sitstand_8997.onnx"
+ground_pick = "/home/orangepi/robot/policies/hd1910_m6_ground-pick_8497.onnx"
+kick_left = "none"
+kick_right = "none"
+roulade = "/home/orangepi/robot/policies/hd1910_m6_roulade_11497.onnx"
+action_scale = 1.0
+standing_action_scale = 0.6
+head_lowpass = 0.5
+legs_lowpass = 0.7
+standing_gain_ratio = 1.0
+walk_settle_s = 2.0
+gain = 200
+walk_stands = false
+roulade_duration = 3.0
+roulade_action_scale = 1.0
+roulade_gain_ratio = 1.0
+ground_pick_period = 4.0
+ground_pick_action_scale = 1.0
+ground_pick_gain_ratio = 1.0
+kick_duration = 0.5
+voltage_adapt = false
+
+[safety]
+limp_fall_hand_back = true
+
+[control]
+hz = 50
+heading_hold_gain = 0.0
+heading_hold_max = 0.6
+heading_hold_tau_s = 0.5
+heading_hold_deadband_deg = 5.0
