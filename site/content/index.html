@@ -84,19 +84,19 @@ home: true
 </section>
 
 <section class="steps" id="gamepad">
-  <h2>蓝牙手柄配对</h2>
+  <h2>蓝牙手柄配对与操控</h2>
   <div class="cards">
     <div class="card">
-      <h3>首次开机配对</h3>
-      <p><code>-r3</code> 镜像预装配对服务。开机后约 90 秒内，把兼容手柄切到 Xbox 模式并让指示灯快闪，鸭子会尝试自动配对。这个过程无需 Wi‑Fi、SSH 或键盘。配对后，按 Home 键回连。</p>
+      <h3>首次开机自动配对</h3>
+      <p>r16 镜像预装蓝牙手柄配对服务。开机后约 90 秒内，把兼容手柄切到 Xbox 模式并让指示灯快闪，鸭子会自动尝试配对，无需 Wi‑Fi、SSH 或键盘。配对后短按 Home 键即可回连。</p>
     </div>
     <div class="card">
-      <h3>用工作台配对新手柄</h3>
-      <p>工作台通过 SSH 连接鸭子。在「总览」点「配对新手柄」，可查看配对结果。<a href="tutorial.html#gamepad-bsp-g6">看 BSP-G6 的按键图和配对步骤</a>。使用 r2 的用户可<a href="tutorial.html#gamepad-r2">单独安装配对服务</a>。</p>
-      <p><a href="https://github.com/Animan-AI/DuckBuddy/tree/main/tools/bringup#蓝牙手柄配对">打开工作台与安装说明</a></p>
+      <h3>工作台配对与完整键位</h3>
+      <p>错过自动窗口时，可在电脑工作台「总览」点「配对新手柄」。支持手柄操控行走、<b>头控（Y）</b>、<b>躯干姿态（B）</b>、<b>低头叼取（A）</b>、<b>前滚翻（X）</b>、<b>坐站 / 休息（十字键 ↓ / ←）</b>与扳机张嘴发声。</p>
+      <p><a href="tutorial.html#gamepad-bsp-g6">BSP-G6 配对步骤</a> · <a href="tutorial.html#gamepad-control">查看完整手柄按键表</a></p>
     </div>
   </div>
-  <p class="muted">自动配对和重启回连仍待实机验证。</p>
+  <p class="muted">若已配对的蓝牙手柄偶发回连卡住，可在教程<a href="tutorial.html#faq">常见问题</a>查看一键复位蓝牙适配器的命令。</p>
 </section>
 
 <section class="download" id="classroom">
