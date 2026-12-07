@@ -75,3 +75,27 @@ v6 部署：低通 0.5 / 0.7（训练已含），`action_scale = 1.0`（先试�
 | 坐站 | [6998](hd1910_sitstand_kp16_6998.onnx) | HD-1910 坐站训练，Kp16 批次 |
 
 [仿真参数](../bam/params/hd1910/README.md)和[实机 PD、镜像复现步骤](../../deploy/opi-image/r14/README.md)。
+
+## r16 双机型实机定版策略（2026-12）
+
+全部 10 份策略与 [`deploy/opi-image/r16`](../../deploy/opi-image/r16/README.md) 和 [Release `opi-image-r16`](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16) 一致，均已通过双机型实机验证与 `robotd` 策略加载校验：
+
+### HL-2915（3S，`duck-model hl2915` · P10 / 颈 P6 / 头俯仰 P12 / D0 / 2A）
+
+| 动作槽 | DuckBuddy ONNX | 关键参数 / 说明 |
+|---|---|---|
+| 行走 (`walk`) | [`hl2915_walk_stride_style_6149.onnx`](hl2915_walk_stride_style_6149.onnx) | `action_scale=0.9`, `heading_hold_gain=0.5` |
+| 仰卧 / 摔倒起立 (`stand`) | [`hl2915_standup_limited_10250.onnx`](hl2915_standup_limited_10250.onnx) | 新一代仰卧稳起实机版 |
+| 坐站切换 (`sitstand`) | [`hl2915_sitstand_v4bl_3999.onnx`](hl2915_sitstand_v4bl_3999.onnx) | 已沿用并实机定版 |
+| 低头接触叼取 (`ground_pick`) | [`hl2915_tissue_contact_8200.onnx`](hl2915_tissue_contact_8200.onnx) | 接触反馈恢复 + 张嘴夹取（`use_closed_stop=false`） |
+| 前滚翻 (`roulade`) | [`hl2915_leg_drive_v2_13200.onnx`](hl2915_leg_drive_v2_13200.onnx) | `roulade_contract="stateless"`, `roulade_duration=2.2` |
+
+### HD-1910（2S，r16 出厂默认 · P14 / 头 P8 / D0）
+
+| 动作槽 | DuckBuddy ONNX | 关键参数 / 说明 |
+|---|---|---|
+| 行走 (`walk`) | [`hd1910_walk_m6_lateral_9497.onnx`](hd1910_walk_m6_lateral_9497.onnx) | M6 横移增强版 |
+| 仰卧 / 避碰起身 (`stand`) | [`hd1910_standup_clearance_13995.onnx`](hd1910_standup_clearance_13995.onnx) | 头部净空避碰起身版 |
+| 坐站切换 (`sitstand`) | [`hd1910_m6_sitstand_8997.onnx`](hd1910_m6_sitstand_8997.onnx) | M6 全技能套件坐站 |
+| 低头叼取 (`ground_pick`) | [`hd1910_m6_ground-pick_8497.onnx`](hd1910_m6_ground-pick_8497.onnx) | M6 全技能套件叼取 |
+| 前滚翻 (`roulade`) | [`hd1910_m6_roulade_11497.onnx`](hd1910_m6_roulade_11497.onnx) | M6 全技能套件前滚翻（`roulade_duration=3.0`） |

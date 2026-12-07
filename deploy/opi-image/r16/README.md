@@ -5,13 +5,15 @@
 
 ## 内置模型与实测参数
 
+全套 10 份实机定版 ONNX 权重均已收录在仓库 [`training/policies/`](../../../training/policies/) 目录：
+
 | 动作 / 配置项 | HD-1910（2S，默认） | HL-2915（3S，`duck-model hl2915`） |
 | :--- | :--- | :--- |
-| 行走 (`walk`) | `hd1910_walk_m6_lateral_9497.onnx` | `hl2915_walk_stride_style_6149.onnx` |
-| 仰卧 / 摔倒起立 (`stand`) | `hd1910_standup_clearance_13995.onnx` | `hl2915_standup_limited_10250.onnx` |
-| 坐站切换 (`sitstand`) | `hd1910_m6_sitstand_8997.onnx` | `hl2915_sitstand_v4bl_3999.onnx` |
-| 弯腰拾物 (`ground_pick`) | `hd1910_m6_ground-pick_8497.onnx` | `hl2915_tissue_contact_8200.onnx`（`feedback_recovery=true`, `mouth_enabled=true`, `use_closed_stop=false`） |
-| 侧滚翻滚 (`roulade`) | `hd1910_m6_roulade_11497.onnx`（`3.0s`） | `hl2915_leg_drive_v2_13200.onnx`（`roulade_contract="stateless"`, `2.2s`） |
+| 行走 (`walk`) | [`hd1910_walk_m6_lateral_9497.onnx`](../../../training/policies/hd1910_walk_m6_lateral_9497.onnx) | [`hl2915_walk_stride_style_6149.onnx`](../../../training/policies/hl2915_walk_stride_style_6149.onnx) |
+| 仰卧 / 摔倒起立 (`stand`) | [`hd1910_standup_clearance_13995.onnx`](../../../training/policies/hd1910_standup_clearance_13995.onnx) | [`hl2915_standup_limited_10250.onnx`](../../../training/policies/hl2915_standup_limited_10250.onnx) |
+| 坐站切换 (`sitstand`) | [`hd1910_m6_sitstand_8997.onnx`](../../../training/policies/hd1910_m6_sitstand_8997.onnx) | [`hl2915_sitstand_v4bl_3999.onnx`](../../../training/policies/hl2915_sitstand_v4bl_3999.onnx) |
+| 弯腰拾物 (`ground_pick`) | [`hd1910_m6_ground-pick_8497.onnx`](../../../training/policies/hd1910_m6_ground-pick_8497.onnx) | [`hl2915_tissue_contact_8200.onnx`](../../../training/policies/hl2915_tissue_contact_8200.onnx)（`feedback_recovery=true`, `mouth_enabled=true`, `use_closed_stop=false`） |
+| 侧滚翻滚 (`roulade`) | [`hd1910_m6_roulade_11497.onnx`](../../../training/policies/hd1910_m6_roulade_11497.onnx)（`3.0s`） | [`hl2915_leg_drive_v2_13200.onnx`](../../../training/policies/hl2915_leg_drive_v2_13200.onnx)（`roulade_contract="stateless"`, `2.2s`） |
 | 舵机刚度与限流 | `P14 / head P8 / D0` · `2S` | `P10 / head P6 / D0` · `2000 mA` · `joint_kp_overrides = { head_pitch = 12 }` |
 | 航向保持 | `heading_hold_gain = 0.0` | `heading_hold_gain = 0.5`（`deadband = 5°`） |
 
