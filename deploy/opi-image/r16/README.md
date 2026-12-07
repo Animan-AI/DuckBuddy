@@ -14,7 +14,7 @@
 | 坐站切换 (`sitstand`) | [`hd1910_m6_sitstand_8997.onnx`](../../../training/policies/hd1910_m6_sitstand_8997.onnx) | [`hl2915_sitstand_v4bl_3999.onnx`](../../../training/policies/hl2915_sitstand_v4bl_3999.onnx) |
 | 弯腰拾物 (`ground_pick`) | [`hd1910_m6_ground-pick_8497.onnx`](../../../training/policies/hd1910_m6_ground-pick_8497.onnx) | [`hl2915_tissue_contact_8200.onnx`](../../../training/policies/hl2915_tissue_contact_8200.onnx)（`feedback_recovery=true`, `mouth_enabled=true`, `use_closed_stop=false`） |
 | 侧滚翻滚 (`roulade`) | [`hd1910_m6_roulade_11497.onnx`](../../../training/policies/hd1910_m6_roulade_11497.onnx)（`3.0s`） | [`hl2915_leg_drive_v2_13200.onnx`](../../../training/policies/hl2915_leg_drive_v2_13200.onnx)（`roulade_contract="stateless"`, `2.2s`） |
-| 舵机刚度与限流 | `P14 / head P8 / D0` · `2S` | `P10 / head P6 / D0` · `2000 mA` · `joint_kp_overrides = { head_pitch = 12 }` |
+| 舵机刚度与限流 | 腿 `P8` / 双膝 `P10` / 颈俯仰 `P10` / 头俯仰 `P8` / 其余头嘴 `P5` / `D0` · `1300 mA`（`0.65 mA/格`） | 腿 `P10` / 颈与其余头嘴 `P6` / 头俯仰 `P12` / `D0` · `2000 mA`（`6.5 mA/格`） |
 | 航向保持 | `heading_hold_gain = 0.0` | `heading_hold_gain = 0.5`（`deadband = 5°`） |
 
 ## 本目录脚本说明

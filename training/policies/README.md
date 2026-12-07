@@ -90,7 +90,7 @@ v6 部署：低通 0.5 / 0.7（训练已含），`action_scale = 1.0`（先试�
 | 低头接触叼取 (`ground_pick`) | [`hl2915_tissue_contact_8200.onnx`](hl2915_tissue_contact_8200.onnx) | 接触反馈恢复 + 张嘴夹取（`use_closed_stop=false`） |
 | 前滚翻 (`roulade`) | [`hl2915_leg_drive_v2_13200.onnx`](hl2915_leg_drive_v2_13200.onnx) | `roulade_contract="stateless"`, `roulade_duration=2.2` |
 
-### HD-1910（2S，r16 出厂默认 · P14 / 头 P8 / D0）
+### HD-1910（2S，r16 出厂默认 · 腿 P8 / 双膝 P10 / 颈俯仰 P10 / 头俯仰 P8 / 其余头嘴 P5 / D0 / 1300 mA）
 
 | 动作槽 | DuckBuddy ONNX | 关键参数 / 说明 |
 |---|---|---|
