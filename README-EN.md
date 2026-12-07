@@ -263,7 +263,7 @@ Connect PDB J5 to HAT J2 with a 300 mm reversed PH2.0 3-pin cable. Check all thr
 | `robotd`, `duck-control`, `kinematics`, `padd`, `robotctl`, … | the Rust workspace (from Microduck, extended) |
 | `tools/` | the Python services: `lifed`, `voiced`, `visiond`, `duckweb`, `duckbrain`, `persona`, the bring-up workbench `bringup`, robot test scripts |
 | `firmware/imu-feetech` | the IMU board's firmware (STM32G031 + LSM6DSV16X, speaks the Feetech protocol) |
-| `training/` | HL-2915 tasks, actuator identification (BAM), evaluation scripts, trained policies |
+| `training/` | **Complete HL-2915 (3S) & HD-1910 (2S) training pack** ([`training/README.md`](training/README.md)): one-command `mjlab` installer, BAM actuator parameters, all 10 `r16` skill recipes, and trained ONNX weights |
 | `hardware/` | the print project (`hardware/print`), the robot model used for training (`hardware/rev-a/mjcf`) |
 | `docs/` | the hardware interface (`docs/hardware`), and Microduck's own design notes and guides |
 

@@ -10,6 +10,10 @@ the same transform as `hardware/rev-a/mjcf/mjcf_mass.py`, which this imports.
     python make_models.py <microduck_rl>/src/mjlab_microduck/robot/microduck \
                           <microduck_rl>/src/mjlab_microduck/robot/microduck_hl2915 --total 0.850
 
+HD-1910 (2S on 2S) is the same transform with its own servo and total:
+
+    python make_models.py <...>/robot/microduck <...>/robot/microduck_hd1910 --total 0.806 --servo <kg>
+
 XMLs without XL330 parts (ball, scenes, defaults) are copied unchanged; `assets/` is a
 symlink, so the meshes are not duplicated.
 """
@@ -27,7 +31,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("src")
 ap.add_argument("out")
 ap.add_argument("--total", type=float, default=mjcf_mass.MEASURED_TOTAL, help="kg, with battery")
+ap.add_argument("--servo", type=float, default=mjcf_mass.M_NEW, help="kg per servo, horn on")
 a = ap.parse_args()
+mjcf_mass.M_NEW = a.servo
 
 os.makedirs(a.out, exist_ok=True)
 for name in sorted(os.listdir(a.src)):

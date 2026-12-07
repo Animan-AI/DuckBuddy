@@ -26,6 +26,14 @@ from mjlab_microduck.robot.hl2915_constants import (
     HL2915_WALK_ROBOT_CFG,
 )
 
+try:  # HD-1910 (2S, 2S): registered once its models and BAM fit are installed
+    from mjlab_microduck.robot.hd1910_constants import (
+        HD1910_BACKLASH_ROBOT_CFG,
+        HD1910_WALK_BACKLASH_ROBOT_CFG,
+    )
+except (ImportError, AssertionError):
+    HD1910_BACKLASH_ROBOT_CFG = HD1910_WALK_BACKLASH_ROBOT_CFG = None
+
 from . import mdp as microduck_mdp
 from .symmetry import SYMMETRY_CFG
 from . import (
@@ -810,7 +818,70 @@ _TASKS = (
      {}, "groundpick-sym", None, HL2915_BACKLASH_ROBOT_CFG),
     ("Mjlab-GroundPick-Flat-Backlash-Mass920-Sym-Cloth-ClothNear-HL2915-MicroDuck",
      make_microduck_ground_pick_env_cfg, {}, "groundpick-sym", None, HL2915_BACKLASH_ROBOT_CFG),
+    # v13 (2026-10-21): v9's recipe at 920 g, fine-tuned from v9 wf-sym-drift model_3750, with slow walking
+    # (`_slow`) and the head followed while walking (-HeadTrack- std 0.3 / weight 3, -HeadWide- full ranges
+    # from the start) - and no tax on the head's swing (v11 / v12: it took the balance with it). The
+    # second without the head change, to tell the two apart.
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-V6LP-Sym-YawDrift-Mass920-Slow-HeadTrack-HeadWide-HL2915-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HL2915_WALK_BACKLASH_ROBOT_CFG),
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-V6LP-Sym-YawDrift-Mass920-Slow-HL2915-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HL2915_WALK_BACKLASH_ROBOT_CFG),
+    # HL-2915's standing head (2026-10-26, -StandHead-): standup-v5sym fine-tuned to follow the head standing.
+    ("Mjlab-StandUp-Flat-Backlash-Mass920-Sym-StandHead-HL2915-MicroDuck", make_microduck_standup_env_cfg, {},
+     "standup-sym", None, HL2915_BACKLASH_ROBOT_CFG),
+    # HD-1910 (2026-10-25): HD-1910 on 2S at its weighed 806 g (`robot/hd1910_constants.py`), the
+    # robot that HL-2915's v9 walk and v5 StandUp-Sym were trained on with only the robot swapped -
+    # no -Mass920- (the model is already the weighed one). Fine-tuned from those two.
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-V6LP-Sym-YawDrift-HD1910-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HD1910_WALK_BACKLASH_ROBOT_CFG),
+    ("Mjlab-StandUp-Flat-Backlash-Sym-HD1910-MicroDuck", make_microduck_standup_env_cfg, {},
+     "standup-sym", None, HD1910_BACKLASH_ROBOT_CFG),
+    # HD-1910's walk at the Kp it runs (2026-10-29, -Kp16-, `hd1910_kp_base`): walk-v1 above was
+    # trained at Kp 32 and turns in place; HD-1910 walks on HL-2915's v9 at Kp 16 with ~60 % of
+    # the target swing and an 8-25 Hz shake. Fine-tuned from v9 model_3750 like walk-v1. -Kp8-:
+    # every servo at 8 (0.98 N·m/rad), the stiffness community HD-1910 builds run (e.g.
+    # XGO-Duck: register 50 = 5, ~1.07 N·m/rad in their m6 fit). Deploy with position_kp = 8 and
+    # position_kp_head = 8.
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-V6LP-Sym-YawDrift-Kp16-HD1910-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HD1910_WALK_BACKLASH_ROBOT_CFG),
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-V6LP-Sym-YawDrift-Kp8-HD1910-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HD1910_WALK_BACKLASH_ROBOT_CFG),
+    # 2026-10-29: -Kp16- walks but turns left 39-62 deg in 6 s at the robot's 32 ms command delay,
+    # 12-16 at 15 ms (v9 8-17 at either): it trained at 10-30 ms. -Delay50- (10-50 ms), resumed
+    # from its model_6749. -Kp8- only stands and turns in place; not continued.
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-Delay50-V6LP-Sym-YawDrift-Kp16-HD1910-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HD1910_WALK_BACKLASH_ROBOT_CFG),
+    # 2026-10-30: HD-1910's stand at the Kp it runs. It stands on HL-2915's standup_v3bl, and as that
+    # network takes over (robot.enable) it builds a ~12 Hz oscillation for about a second - pitch rate
+    # to 107 deg/s, leg targets 19 deg a tick - the shake the walk had before -Kp16- (kp16-6500 walks
+    # without it). Fine-tuned from v5 StandUp-Sym model_5999, trained on the HL-2915 at Kp 16, the
+    # stiffness the HD-1910 has at Kp 16 (2.07 / 2.02 N·m/rad).
+    ("Mjlab-StandUp-Flat-Backlash-Sym-Kp16-HD1910-MicroDuck", make_microduck_standup_env_cfg, {},
+     "standup-sym", None, HD1910_BACKLASH_ROBOT_CFG),
+    # 2026-11-07: paired fine-tunes from HD1910 stand model_8998. RuntimeLP covers
+    # the deployed 0.6 scale / Kp 13 hold and full-scale recovery with episode DR;
+    # it does not yet reproduce robotd's state-dependent gain switch or takeover blend.
+    ("Mjlab-StandUp-Flat-Backlash-Sym-RuntimeLP-Kp16-HD1910-MicroDuck",
+     make_microduck_standup_env_cfg, {}, "standup-sym", None, HD1910_BACKLASH_ROBOT_CFG),
+    ("Mjlab-StandUp-Flat-Backlash-Sym-RuntimeLP-GyroNoise10-Kp16-HD1910-MicroDuck",
+     make_microduck_standup_env_cfg, {}, "standup-sym", None, HD1910_BACKLASH_ROBOT_CFG),
+    # Keep the known walk's symmetry, friction, delay and drift term; strengthen
+    # planar velocity tracking with the existing LinMid recipe before changing style.
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-V6LP-Sym-YawDrift-LinMid-Kp16-HD1910-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HD1910_WALK_BACKLASH_ROBOT_CFG),
+    # Lateral transfer A/B: same LinMid parent and all other rewards unchanged.
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-V6LP-Sym-YawDrift-LinMid-LateralWindow-Kp16-HD1910-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HD1910_WALK_BACKLASH_ROBOT_CFG),
+    ("Mjlab-Velocity-Flat-Backlash-WideFriction-V6LP-Sym-YawDrift-LinMid-HipRollWide-Kp16-HD1910-MicroDuck",
+     make_microduck_velocity_env_cfg, {}, None, None, HD1910_WALK_BACKLASH_ROBOT_CFG),
+    # HD-1910's sit and stand (2026-10-30): it has no sitstand (sitstand = "none"), so D-pad down and
+    # the deep rest's wake have nothing to sit with. Fine-tuned from HL-2915's sitstand-v4bl
+    # model_3999 (HL-2915, the one HL-2915 runs), same recipe, on the HD-1910 at Kp 16.
+    ("Mjlab-SitStand-Flat-Backlash-Kp16-HD1910-MicroDuck", make_microduck_sitstand_env_cfg, {},
+     MicroduckSitStandRlCfg, None, HD1910_BACKLASH_ROBOT_CFG),
 )
+# Without HD-1910's files installed its tasks have no robot; leave them out.
+_TASKS = tuple(t for t in _TASKS if t[4] is not None or t[5] is not None)
 
 # Gear play per joint, half-width in degrees, drawn per joint and per episode. Measured on the
 # robot (2026-10-08, legs held in the air at Kp 32 and moved by hand): 0.6-1.2 deg of travel
@@ -1152,6 +1223,191 @@ def legs_kp_base(kp):
     return {r"^(left|right)_": kp / HL2915_KP}
 
 
+def hd1910_kp_base(kp):
+    """`kp_base` for every HD-1910 servo at register-50 value `kp` (the actuators are built at
+    HD1910_KP). Deploy with [bus] position_kp = position_kp_head = kp."""
+    from mjlab_microduck.robot.hd1910_constants import HD1910_KP
+    return {r".*": kp / HD1910_KP}
+
+
+# v13 (2026-10-21, training/MOTION-PLAN-v13-VELSTAND-20261021-CN.md): slow walking, and a head that
+# follows its command while walking. v9 does not step under a ~0.23 m/s command - in the follow
+# simulation (2026-10-20) following stop-started 6-10 times - because at 0.08 m/s standing still
+# earns 94 % of the linear tracking term (std^2 0.1) while walking slowly, with the gait's own speed
+# sway, earns less. "-Slow-": slow commands sampled on purpose (`SlowBucketVelocityCommand`), and a
+# stride-averaged speed term that pays only for actually walking a slow command (`slow_speed_tracking`).
+# Upstream's lesson too: zero and slow commands need explicit buckets.
+SLOW_BUCKETS = ((0.25, 0.03, 0.10), (0.15, 0.10, 0.20))   # (fraction of moving envs, |vx| lo, hi)
+SLOW_TRACK = {"std": 0.035, "lo": 0.025, "hi": 0.20, "window_s": 1.0, "weight": 2.0}
+
+
+class SlowBucketVelocityCommand(microduck_mdp.VelocityCommandCommandOnly):
+    """The walk's command, with a share of the moving (not standing, not turning in place) envs
+    given a slow forward speed: |vx| drawn from each bucket, 80 % forwards, little sideways or turn."""
+
+    def _resample_command(self, env_ids: torch.Tensor) -> None:
+        super()._resample_command(env_ids)
+        buckets = getattr(self.cfg, "slow_buckets", ())
+        if not buckets or len(env_ids) == 0:
+            return
+        cmd = self.vel_command_b[env_ids]
+        moving = ~self.is_standing_env[env_ids] & ((cmd[:, 0].abs() + cmd[:, 1].abs()) > 0.0)
+        u = torch.rand(len(env_ids), device=self.device)
+        start = 0.0
+        for frac, lo, hi in buckets:
+            ids = env_ids[moving & (u >= start) & (u < start + frac)]
+            start += frac
+            if len(ids) == 0:
+                continue
+            mag = torch.empty(len(ids), device=self.device).uniform_(lo, hi)
+            sign = torch.where(torch.rand(len(ids), device=self.device) < 0.8, 1.0, -1.0)
+            self.vel_command_b[ids, 0] = sign * mag
+            self.vel_command_b[ids, 1] *= 0.3
+            self.vel_command_b[ids, 2] *= 0.5
+            self.vel_command_w[ids] = self.vel_command_b[ids]
+
+
+@dataclass(kw_only=True)
+class SlowBucketVelocityCommandCfg(microduck_mdp.VelocityCommandCommandOnlyCfg):
+    slow_buckets: tuple = ()
+
+    def build(self, env):
+        return SlowBucketVelocityCommand(self, env)
+
+
+class slow_speed_tracking:
+    """exp(-(mean forward speed - mean commanded)^2 / std^2) over the last `window_s` (a stride, so
+    the gait's own sway cancels), paid only while the command is slow (|vx| in [lo, hi]); 0 otherwise.
+    Standing still under a 0.08 m/s command earns exp(-(0.08 / 0.035)^2) = 0.5 %."""
+
+    def __init__(self, cfg, env):
+        window_s = cfg.params.get("window_s", 1.0)
+        self._n = max(1, int(round(window_s / env.step_dt)))
+        self._actual = torch.zeros(env.num_envs, self._n, device=env.device)
+        self._cmd = torch.zeros(env.num_envs, self._n, device=env.device)
+        self._count = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
+        self._i = 0
+
+    def __call__(self, env, std, command_name, lo, hi, window_s=1.0, asset_cfg=SceneEntityCfg("robot")):
+        asset = env.scene[asset_cfg.name]
+        cmd = env.command_manager.get_command(command_name)[:, 0]
+        self._actual[:, self._i] = asset.data.root_link_lin_vel_b[:, 0]
+        self._cmd[:, self._i] = cmd
+        self._i = (self._i + 1) % self._n
+        self._count = torch.clamp(self._count + 1, max=self._n)
+        filled = self._count.clamp(min=1).float()
+        err = (self._actual.sum(dim=1) - self._cmd.sum(dim=1)) / filled
+        slow = ((cmd.abs() >= lo) & (cmd.abs() <= hi)).float()
+        return slow * torch.exp(-torch.square(err) / std**2)
+
+    def reset(self, env_ids=None):
+        if env_ids is None:
+            env_ids = slice(None)
+        self._actual[env_ids] = 0.0
+        self._cmd[env_ids] = 0.0
+        self._count[env_ids] = 0
+
+
+def _slow(cfg):
+    cfg.commands["twist"] = SlowBucketVelocityCommandCfg(**vars(cfg.commands["twist"]), slow_buckets=SLOW_BUCKETS)
+    p = {k: v for k, v in SLOW_TRACK.items() if k != "weight"}
+    cfg.rewards["slow_speed"] = RewardTermCfg(
+        func=slow_speed_tracking, weight=SLOW_TRACK["weight"], params={**p, "command_name": "twist"})
+    return cfg
+
+
+# "-HeadWide-": fine-tuning from a walk that already learned the full head ranges, the env step counter
+# starts again at 0 and the head-range curriculum would spend 2000 iterations on small ones. Full
+# ranges from the first step (upward look included: head pitch to -1.10, about 63 deg).
+HEAD_FULL_RANGES = ((-1.10, 1.10), (-1.10, 1.10), (-1.40, 1.40), (-0.31, 0.31))
+
+
+def _head_wide(cfg):
+    cfg.curriculum["head_pose_range"].params["range_stages"] = [{"step": 0, "ranges": HEAD_FULL_RANGES}]
+    cfg.commands["head_pose"].ranges = HEAD_FULL_RANGES
+    return cfg
+
+
+# -StandHead- (2026-10-26, the user: HL-2915 sits down too often to look up at people). Standing, the stand
+# network turns the head ~42% of a yaw command and ~40% of a pitch and holds it ~13 deg low (10-25 on the
+# robot, head_rec): the standing camera looks ~25 deg up at most, and a standing adult's face nearer than
+# ~1.7 m is above the picture. Fine-tuned from standup-v5sym model_5999: the head tracked hard while upright
+# (the rise keeps the task's own lighter tracking - the flips throw the head), a narrow Gaussian beside the
+# wide one so a 10 deg sag or a half-followed turn is no longer nearly free, the droop priced from the start
+# at twice the old last stage, the head-speed tax at its lightest, more standing starts (the get-ups still
+# practised in 65% of episodes) and every other curriculum at its last stage (a fine-tune: the skills exist,
+# and the run's step counter starting at 0 would replay the early, easier stages).
+STAND_HEAD_WEIGHT, STAND_HEAD_STD, STAND_HEAD_FINE_STD = 2.0, 0.4, 0.12
+STAND_HEAD_BIAS_WEIGHT = 3.0
+STAND_HEAD_SPEED_WEIGHT = -0.01
+STAND_HEAD_GROUND_MIX = {"standing_prob": 0.35, "sitting_prob": 0.25, "face_down_prob": 0.20, "face_up_prob": 0.20}
+
+
+def head_pose_tracking_upright(env, command_name="head_pose", std=STAND_HEAD_STD, fine_std=STAND_HEAD_FINE_STD,
+                               fine_weight=0.5, gate_height_low=0.09, gate_height_high=0.11,
+                               gate_tilt_full_deg=20.0, gate_tilt_zero_deg=45.0,
+                               asset_cfg=SceneEntityCfg("robot")):
+    """head_pose_tracking counted only standing upright: head_pose_bias_penalty's gate (height and tilt
+    smoothsteps), so a rise or a flip is not charged for where the head goes."""
+    r = microduck_mdp.head_pose_tracking(env, command_name=command_name, std=std, fine_std=fine_std,
+                                         fine_weight=fine_weight, asset_cfg=asset_cfg)
+    asset = env.scene[asset_cfg.name]
+    z = torch.nan_to_num(asset.data.root_link_pos_w[:, 2] - env.scene.terrain.env_origins[:, 2], nan=0.0)
+    t = torch.clamp((z - gate_height_low) / (gate_height_high - gate_height_low), 0.0, 1.0)
+    quat = asset.data.root_link_quat_w
+    cos_tilt = (1.0 - 2.0 * (quat[:, 1] ** 2 + quat[:, 2] ** 2)).clamp(-1.0, 1.0)
+    tilt_deg = torch.rad2deg(torch.acos(cos_tilt))
+    st = torch.clamp((gate_tilt_zero_deg - tilt_deg) / (gate_tilt_zero_deg - gate_tilt_full_deg), 0.0, 1.0)
+    return r * (t * t * (3.0 - 2.0 * t)) * (st * st * (3.0 - 2.0 * st))
+
+
+def _curricula_final(cfg):
+    """Every staged curriculum (`*_stages` lists of {"step": ...}) at its last stage from step 0."""
+    for term in cfg.curriculum.values():
+        for key, val in list(term.params.items()):
+            if key.endswith("stages") and isinstance(val, list) and val and isinstance(val[0], dict) \
+                    and "step" in val[0]:
+                term.params[key] = [{**val[-1], "step": 0}]
+    return cfg
+
+
+def _stand_head(cfg):
+    cfg = _curricula_final(cfg)
+    cfg.rewards["head_pose_tracking_upright"] = RewardTermCfg(
+        func=head_pose_tracking_upright, weight=STAND_HEAD_WEIGHT,
+        params={"command_name": "head_pose", "std": STAND_HEAD_STD, "fine_std": STAND_HEAD_FINE_STD})
+    cfg.curriculum["head_pose_bias_weight"].params["weight_stages"] = [{"step": 0, "weight": STAND_HEAD_BIAS_WEIGHT}]
+    if "head_joint_vel_weight" in cfg.curriculum:
+        cfg.curriculum["head_joint_vel_weight"].params["weight_stages"] = [
+            {"step": 0, "weight": STAND_HEAD_SPEED_WEIGHT}]
+    if "ground_state_mix" in cfg.curriculum:
+        cfg.curriculum["ground_state_mix"].params["param_stages"] = [
+            {"step": 0, "params": dict(STAND_HEAD_GROUND_MIX)}]
+    return cfg
+
+
+def _runtime_stand(cfg, noise_dps=0.0):
+    """Initial control-matching experiment, before a new hardware calibration.
+
+    The paired tasks differ only in actor gyro noise. Uniform noise with the
+    requested RMS is a sensitivity experiment, not a measured IMU spectrum.
+    Existing Kd=8 BAM identification remains the actuator model.
+    """
+    cfg = _curricula_final(_v6(cfg, lowpass=True))
+    cfg.actions["joint_pos"].gain_range = (0.6, 1.0)
+    cfg.events["randomize_joint_actuators"].params["kp_range"] = (0.75, 1.1)
+    cfg.curriculum["ground_state_mix"].params["param_stages"] = [
+        {"step": 0, "params": {"standing_prob": 0.5, "sitting_prob": 0.2,
+                                "face_down_prob": 0.15, "face_up_prob": 0.15}}]
+    if noise_dps > 0:
+        from mjlab.utils.noise import UniformNoiseCfg
+
+        bound = math.sqrt(3.0) * math.radians(noise_dps)
+        cfg.observations["actor"].terms["base_ang_vel"].noise = UniformNoiseCfg(
+            n_min=-bound, n_max=bound)
+    return cfg
+
+
 def _build(task_id, make, kw, robot, backlash, play):
     cfg = make(play=play, **kw) if play else make(**kw)
     if backlash is None:
@@ -1168,6 +1424,9 @@ def _build(task_id, make, kw, robot, backlash, play):
     legs_kp = re.search(r"-LegsKp(\d+)-", task_id)
     if legs_kp:
         cfg.events["randomize_joint_actuators"].params["kp_base"] = legs_kp_base(int(legs_kp.group(1)))
+    hd1910_kp = re.search(r"-Kp(\d+)-HD1910-", task_id)
+    if hd1910_kp:
+        cfg.events["randomize_joint_actuators"].params["kp_base"] = hd1910_kp_base(int(hd1910_kp.group(1)))
     if "-V6" in task_id:
         cfg = _v6(cfg, lowpass="-V6LP-" in task_id, gain_dr="-NoGainDR-" not in task_id)
     if "-YawTight-" in task_id:
@@ -1184,6 +1443,15 @@ def _build(task_id, make, kw, robot, backlash, play):
     if "-LinMid-" in task_id:
         cfg.rewards["track_linear_velocity"].params["std"] = LIN_MID_STD
         cfg.rewards["track_linear_velocity"].weight = LIN_MID_WEIGHT
+    if "-LateralWindow-" in task_id:
+        term = cfg.rewards["track_linear_velocity"]
+        term.func = microduck_mdp.lateral_window_velocity_tracking
+        term.params.update(window_s=0.5, walking_threshold=0.01)
+    if "-HipRollWide-" in task_id:
+        # Soft posture reward only; standing tolerance and joint limits stay unchanged.
+        for mode in ("std_walking", "std_running"):
+            cfg.rewards["pose"].params[mode] = dict(cfg.rewards["pose"].params[mode])
+            cfg.rewards["pose"].params[mode][r".*hip_roll.*"] = 0.10
     if "-HeadCalm-" in task_id:
         cfg = _head_calm(cfg)
     if "-Mass920-" in task_id:
@@ -1196,6 +1464,14 @@ def _build(task_id, make, kw, robot, backlash, play):
         cfg = _cloth_pick(cfg)
     if "-ClothNear-" in task_id:
         cfg = _cloth_near(cfg)
+    if "-Slow-" in task_id:
+        cfg = _slow(cfg)
+    if "-HeadWide-" in task_id:
+        cfg = _head_wide(cfg)
+    if "-StandHead-" in task_id:
+        cfg = _stand_head(cfg)
+    if "-RuntimeLP-" in task_id:
+        cfg = _runtime_stand(cfg, noise_dps=10.0 if "-GyroNoise10-" in task_id else 0.0)
     return cfg
 
 
@@ -1215,3 +1491,9 @@ for _id, _make, _kw, _rl, _robot, _backlash in _TASKS:
             MicroduckGroundPickRlCfg.algorithm, symmetry_cfg=dict(PHASE_SYMMETRY_CFG)))
     register_mjlab_task(task_id=_id, env_cfg=env, play_env_cfg=play, rl_cfg=_rl,
                         runner_cls=MicroduckOnPolicyRunner)
+
+# Optional parameter pack installed beside this module on the training server.
+from importlib.util import find_spec
+if HD1910_WALK_BACKLASH_ROBOT_CFG is not None and find_spec(f"{__package__}.r16_skills"):
+    from .r16_skills import register as register_r16_skills
+    register_r16_skills()

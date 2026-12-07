@@ -250,7 +250,7 @@ flowchart LR
 | `robotd`、`duck-control`、`kinematics`、`padd`、`robotctl` 等 | Rust 工作区（来自 Microduck，有扩展） |
 | `tools/` | Python 服务：`lifed`、`voiced`、`visiond`、`duckweb`、`duckbrain`、`persona`，装机工作台 `bringup`，以及实机测试脚本 |
 | `firmware/imu-feetech` | IMU 板固件（STM32G031 + LSM6DSV16X，走飞特协议） |
-| `training/` | HL-2915 训练任务、执行器辨识（BAM）、评测脚本、训练好的策略 |
+| `training/` | **HL-2915（3S）与 HD-1910（2S）双机型完整训练包**（[`training/README.md`](training/README.md)）：`mjlab` 一键安装脚本、BAM 电机辨识参数、r16 全套 10 项动作配方与成品 ONNX 权重 |
 | `hardware/` | 打印工程（`hardware/print`）、训练用的机器人模型（`hardware/rev-a/mjcf`）、[小黑 HD-1910 仿真模型](hardware/rev-a/mjcf-hd1910/) |
 | `docs/` | 硬件接口（`docs/hardware`），以及 Microduck 原有的设计文档和使用说明 |
 
