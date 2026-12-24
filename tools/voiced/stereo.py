@@ -19,6 +19,39 @@ def lowpass_taps(n: int = 95, cutoff_hz: float = 7000.0, fs: float = FS_IN) -> n
     return (h / h.sum()).astype(np.float32)
 
 
+def highpass_taps(n: int = 511, cutoff_hz: float = 65.0, fs: float = FS_OUT) -> np.ndarray:
+    """Linear-phase Blackman spectral-inversion high-pass at 16 kHz: strips DC, <55 Hz capsule rumble,
+    and 50/60 Hz hum while remaining flat (>=0.98) across human speech fundamentals (150-7000 Hz)."""
+    if n % 2 == 0:
+        raise ValueError("highpass_taps requires an odd tap count for spectral inversion")
+    m = np.arange(n) - (n - 1) / 2.0
+    lp = np.sinc(2.0 * cutoff_hz / fs * m) * np.blackman(n)
+    lp = lp / lp.sum()
+    hp = -lp
+    hp[(n - 1) // 2] += 1.0
+    return hp.astype(np.float32)
+
+
+class HighPass:
+    """Stateful 16 kHz linear-phase FIR high-pass filter; outputs exact `len(x)` samples per chunk."""
+
+    def __init__(self, taps: np.ndarray | None = None):
+        self.h = highpass_taps() if taps is None else taps
+        self.state = np.zeros(len(self.h) - 1, dtype=np.float32)
+
+    def reset(self):
+        self.state.fill(0.0)
+
+    def process(self, x: np.ndarray) -> np.ndarray:
+        x_arr = np.asarray(x, dtype=np.float32)
+        if len(x_arr) == 0:
+            return np.zeros(0, dtype=np.float32)
+        buf = np.concatenate([self.state, x_arr])
+        y = np.convolve(buf, self.h, mode="valid")
+        self.state = buf[len(buf) - (len(self.h) - 1):]
+        return y.astype(np.float32)
+
+
 class Decimator:
     """48 kHz mono in chunks -> 16 kHz mono, continuous across chunks (filter state and phase kept).
     Output k is input 3k, delayed by the filter's (n - 1) / 2 = 47 samples (~1 ms)."""

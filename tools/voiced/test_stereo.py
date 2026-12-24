@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from stereo import Decimator, Ring  # noqa: E402
+from stereo import Decimator, FS_OUT, HighPass, Ring  # noqa: E402
 
 FS = 48000
 
@@ -33,6 +33,26 @@ class DecimatorTest(unittest.TestCase):
         self.assertEqual(len(parts), len(whole))
         self.assertTrue(np.allclose(parts, whole, atol=1e-5))
         self.assertEqual(len(whole), 16000)
+
+
+class HighPassTest(unittest.TestCase):
+    def test_cuts_dc_and_sub_bass_rumble_while_passing_speech_fundamentals(self):
+        dc = HighPass().process(np.ones(FS_OUT, dtype=np.float32))[600:]
+        self.assertLess(float(np.max(np.abs(dc))), 1e-3)
+        t = np.arange(FS_OUT) / FS_OUT
+        for hz, lo, hi in ((20, 0.0, 0.05), (50, 0.0, 0.36), (160, 0.96, 1.03), (200, 0.98, 1.02), (1000, 0.98, 1.02), (4000, 0.98, 1.02)):
+            sig = np.sin(2 * math.pi * hz * t).astype(np.float32)
+            y = HighPass().process(sig)[600:]
+            gain = float(np.sqrt(2 * np.mean(y ** 2)))
+            self.assertTrue(lo <= gain <= hi, (hz, gain))
+
+    def test_chunks_match_continuous_highpass(self):
+        x = np.random.default_rng(7).standard_normal(FS_OUT).astype(np.float32)
+        whole = HighPass().process(x)
+        hp = HighPass()
+        parts = np.concatenate([hp.process(x[i:i + n]) for i, n in ((0, 512), (512, 1600), (2112, 19), (2131, 13869))])
+        self.assertEqual(len(parts), len(whole))
+        self.assertTrue(np.allclose(parts, whole, atol=1e-5))
 
 
 class RingTest(unittest.TestCase):
