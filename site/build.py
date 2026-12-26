@@ -38,8 +38,23 @@ def front_matter(text: str) -> tuple[dict, str]:
     return meta, text[m.end():]
 
 
+def manual_downloads() -> str:
+    links = []
+    for ext, label, css in (("pdf", "下载 PDF", "btn primary"), ("docx", "下载 Word", "btn")):
+        file = f"downloads/duckbuddy-r16-assembly-guide.{ext}"
+        mb = (HERE / file).stat().st_size / 1_000_000
+        links.append(f'<a class="{css}" href="{file}" download>{label}（{mb:.1f} MB）</a>')
+    return f"""<aside id="manual" class="card" aria-label="装机手册下载">
+  <p><strong>DuckBuddy 从零装机与调试手册</strong> <span>r16 双机型版，61 页</span></p>
+  <p>适用 HD-1910（2S）和 HL-2915（3S）。第 2 页按按钮查图，第 58 页可打印装机记录表。</p>
+  <p class="cta">{' '.join(links)}</p>
+</aside>"""
+
+
 def render(path: Path) -> tuple[dict, str, str]:
     meta, body = front_matter(path.read_text(encoding="utf-8").replace("\r\n", "\n"))
+    if "{{MANUAL_DOWNLOADS}}" in body:
+        body = body.replace("{{MANUAL_DOWNLOADS}}", manual_downloads())
     if path.suffix != ".md":
         return meta, body, ""
     if path.name == "tutorial.md":

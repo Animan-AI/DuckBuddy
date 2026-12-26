@@ -13,6 +13,8 @@
 
 <p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>Project page</b></a> (in Chinese): <a href="https://animan-ai.github.io/DuckBuddy/bom.html">BOM</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">assembly</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">getting started</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16">r16 system image</a> · <a href="https://github.com/Animan-AI/DuckBuddy/tree/main/deploy/opi-image/r16">Rebuild &amp; upgrade r16</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r14">r14 archive</a></p>
 
+<p align="center"><b>Assembly and calibration manual for both r16 variants (61 pages, Chinese)</b> · <a href="https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/site/downloads/duckbuddy-r16-assembly-guide.pdf">Download PDF</a> · <a href="https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/site/downloads/duckbuddy-r16-assembly-guide.docx">Editable Word document</a></p>
+
 <p align="center"><a href="README.md">中文</a> | English</p>
 
 https://github.com/user-attachments/assets/7dd5c290-7b48-4f87-a991-7aab6c25632f

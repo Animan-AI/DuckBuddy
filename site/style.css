@@ -105,6 +105,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 24px 16px 56px; }
 .tagline { font-size: clamp(19px, 2.4vw, 23px); font-weight: 600; margin: 0 0 10px; line-height: 1.5; }
 .sub { color: var(--muted); margin: 0 0 22px; }
 .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+#manual span { display: inline-block; }
 .hero-media { margin: 0; }
 .hero-media img {
   width: 100%; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); display: block;
@@ -252,6 +253,9 @@ td:first-child { white-space: nowrap; }
   .toc ol { columns: 2; column-gap: 16px; }
 }
 @media (max-width: 560px) {
+  .hero .cta { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .hero .cta .btn { padding-inline: 6px; text-align: center; }
+  #manual .btn { flex: 1 1 200px; text-align: center; }
   html { scroll-padding-top: 104px; }
   .bar { flex-direction: column; align-items: stretch; gap: 0; padding-block: 5px; }
   .site-nav { justify-content: space-between; }

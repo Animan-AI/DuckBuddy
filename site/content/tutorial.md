@@ -5,6 +5,8 @@ lead: 从开机、充电、聊天、网页 4 栏控制台与手柄完整操控�
 
 **第一次组装？** 打开[装机工作台逐屏图解](workbench.html)，从给第一只舵机改 ID 到手柄试走，每一屏都有按钮位置和操作顺序。已经装好的可以直接看[模式 4 修正](workbench.html#mode)、[映射前粗零位](workbench.html#wrap)或[滑杆保存](workbench.html#fine)。
 
+{{MANUAL_DOWNLOADS}}
+
 {{GETTING_STARTED_GUIDE}}
 
 ---

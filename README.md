@@ -15,6 +15,8 @@
 
 <p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>项目主页</b></a> · <a href="https://animan-ai.github.io/DuckBuddy/bom.html">物料清单</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">组装说明</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">新手教程</a> · <a href="docs/robot/GETTING-STARTED-CN.md">开机、充电与使用</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16">r16 系统镜像</a> · <a href="https://github.com/Animan-AI/DuckBuddy/tree/main/deploy/opi-image/r16">复现与升级 r16</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r14">r14 归档</a></p>
 
+<p align="center"><b>从零装机与调试手册（r16 双机型，61 页）</b> · <a href="https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/site/downloads/duckbuddy-r16-assembly-guide.pdf">下载 PDF</a> · <a href="https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/site/downloads/duckbuddy-r16-assembly-guide.docx">下载可编辑 Word</a></p>
+
 <p align="center">中文 | <a href="README-EN.md">English</a></p>
 
 https://github.com/user-attachments/assets/7dd5c290-7b48-4f87-a991-7aab6c25632f

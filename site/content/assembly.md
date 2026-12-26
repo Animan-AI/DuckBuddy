@@ -5,6 +5,8 @@ lead: 两块扩展板怎么装：躯干里的 PDB/IMU 板，头里的 HAT + Oran
 
 # 组装说明：电路板部分
 
+{{MANUAL_DOWNLOADS}}
+
 这一页讲怎么装躯干里的 **PDB/IMU 板**和头里的 **HAT + Orange Pi Zero 3W**。如果两块板已经装好，可以直接看[两块板怎么连线](#pdb-hat-wiring)。要用的零件见[物料清单](bom.html)。
 
 照片里是一只 HD-1910（2S）版的鸭子；HL-2915（3S）版的板子装法相同，只是舵机线多了 3 根转接线（板子附带）。
