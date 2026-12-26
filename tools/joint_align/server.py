@@ -44,6 +44,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 MODEL = os.path.join(HERE, "model", "robot_allcollisions.xml")
 MESHDIR = os.path.join(ROOT, "hardware", "original", "mjcf", "assets")
+if not os.path.isdir(MESHDIR):
+    # The public source archive ships the same meshes under rev-a.
+    MESHDIR = os.path.join(ROOT, "hardware", "rev-a", "mjcf", "assets")
 
 # duck-control/src/model.rs 的 JOINT_NAMES 与 home pose（mouth 不在训练模型里）
 JOINT_NAMES = [

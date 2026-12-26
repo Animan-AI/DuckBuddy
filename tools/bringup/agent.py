@@ -941,6 +941,48 @@ def op_calibration_positions(args):
     return {"positions": positions}
 
 
+def op_calibration_modes(args):
+    """Check the mapped HLS servos and convert mode 4 after an explicit request."""
+    if Ctx.usb:
+        raise BusError("标定前检查请使用机器人总线")
+    repair = args.get("repair") is True
+    if robotd_pids():
+        if repair:
+            raise BusError("先托稳并卸力，再在总览停止 robotd")
+        return dict(robotd_running=True, servos=[])
+    config, _ = load_config(Ctx.cfg_path)
+    ids = (config or {}).get("bus", {}).get("joint_ids") or []
+    if len(ids) != 15 or any(type(i) is not int or not 0 <= i <= 252 or i == IMU_ID for i in ids) or len(set(ids)) != 15:
+        raise BusError("请先写好 15 个关节的 ID 映射")
+    servos = []
+    with bus_session() as bus:
+        for sid in ids:
+            mode = bus.r8(sid, MODE)
+            result = dict(id=sid, mode=mode, changed=False)
+            servos.append(result)
+            if not repair or mode != 4:
+                continue
+            if bus.r16(sid, 3) not in (HL2915_MODEL, HD1910_MODEL):
+                result["problem"] = "无法确认是 HL-2915 或 HD-1910"
+                continue
+            if bus.r8(sid, TORQUE) != 0:
+                result["problem"] = "未确认卸力"
+                continue
+            try:
+                try:
+                    write_reg(bus, sid, MODE, 0)
+                finally:
+                    if bus.r8(sid, LOCK) != 1:
+                        bus.w8(sid, LOCK, 1)
+                result["mode"] = bus.r8(sid, MODE)
+                if result["mode"] != 0 or bus.r8(sid, LOCK) != 1:
+                    raise BusError("模式或 EEPROM 锁读回失败")
+                result["changed"] = True
+            except BusError as error:
+                result["problem"] = str(error)
+    return dict(robotd_running=False, servos=servos)
+
+
 def op_center_calibration(args):
     """Save mechanical zeros, transferring the offsets to supported HLS servos."""
     if Ctx.usb:

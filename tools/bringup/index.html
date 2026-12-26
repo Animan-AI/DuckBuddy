@@ -29,6 +29,7 @@ nav { display: flex; gap: 4px; padding: 8px 16px 0; flex-wrap: wrap; }
 nav button { border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; background: transparent;
   color: var(--muted); padding: 6px 14px; }
 nav button.on { background: var(--panel); color: var(--text); font-weight: 600; }
+nav a { margin-left: auto; align-self: center; color: var(--accent); }
 main { padding: 0 16px 40px; }
 section.tab { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 0 8px 8px 8px;
   padding: 16px; }
@@ -103,6 +104,7 @@ kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; backgro
   <button data-tab="zero">零位标定</button>
   <button data-tab="imu">IMU 固件</button>
   <button data-tab="test">整机测试</button>
+  <a href="https://animan-ai.github.io/DuckBuddy/workbench.html" target="_blank" rel="noopener noreferrer">图解教程 ↗</a>
 </nav>
 <main>
 
@@ -126,12 +128,12 @@ kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; backgro
     <h3>一台新组装的机器人，推荐顺序</h3>
     <ol>
       <li><b>舵机配置</b>（装进机身之前，在“舵机”页用 USB 调试板）：逐只改 ID、改成 500k、回中后装舵盘。</li>
-      <li><b>板子上电体检</b>：焊接工作室交付时按测试说明量过一遍（二极管档、短路）；舵机插座先清洗，再量 V–GND、DATA–GND。</li>
-      <li><b>IMU 固件</b>：新 PDB 先用 ST-Link 烧 IMU（“IMU 固件”页）。</li>
-      <li><b>整机测试</b>：装好以后在“整机测试”页把六项跑一遍，全部通过再继续。</li>
+      <li><b>烧卡</b>：用电脑把系统写入 TF 卡。仅未烧录的匹配 PDB 需要另用 ST-Link 烧 IMU。</li>
+      <li><b>装壳前体检</b>：接全电路，配网、配置 SSH 后重连代理。核对整机机型，确认 15 只舵机和 IMU 200 都在线，再跑六项测试。</li>
+      <li><b>组装后复查</b>：断电组装，接好三路舵机再开机。重新扫描，在「零位标定」检查舵机模式。</li>
       <li><b>关节映射</b>：用“舵机”页的“关节映射”卡片逐只摆动、点选关节，然后改 ID 对号或写 joint_ids（右边“关节映射”表就是配置里的 joint_ids）。</li>
       <li><b>零位标定</b>：在“零位标定”页标方向和零位，再站在 home 上精调。</li>
-      <li>最后再测一次“舵机总线”，导出报告存档。</li>
+      <li>回站姿检查后启用整机服务。配对新手柄，扶稳卸力、正常关机再断电。开机按 Home 回连，托稳后按 Start 启用行走。</li>
     </ol>
     <h3>USB 调试板</h3>
     <p>出厂舵机是 1M 波特率。OPi 的 UART7 设成 1M 时实际只有 750k，所以<b>新舵机只能通过飞特 USB 调试板（CH343）配置</b>。插到电脑上后，在右边选它的串口（列表里标着“CH34x”），点<kbd>使用这个串口</kbd>。FD 上位机开着时会占住这个串口，要先关掉 FD。</p>
@@ -232,13 +234,14 @@ kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; backgro
       <li>总览页停掉 robotd。总线选“机器人”，波特率 500k，ID 0–20，勾上“含 200”，点<kbd>扫描</kbd>。应该看到 15 只舵机和 IMU 板（200）。</li>
       <li>重点看三处红字：
         <ul>
-          <li><b>位置红</b>：读数超出 0..4095，是多圈计数（关节被掰过了头）。重启 OPi 清不掉，<b>要给舵机断电</b>。在这之前工具拒绝给它上扭矩。如果断电后关节摆到零位时的读数仍然靠近 0 或 4095，就用下面 D 的“当前位置设为中位”把跳变点挪走。</li>
+          <li><b>位置红</b>：读数超出 0–4095，先别让它摆动。新机全数应答且配置覆盖同一组 ID 时，按下方「映射前粗调」处理。有 ID 没应答先查供电、线和编号。</li>
           <li><b>状态非 0</b>：舵机报了过压、欠压、过热或过流，看电池和温度。</li>
           <li><b>缺 ID</b>：先查那一路的线和插座（PDB 插座焊完要清洗助焊膏，残留会导电），再查是不是 ID 撞了。</li>
         </ul></li>
       <li>电压列可以顺便看电池：2S 满电约 8.4 V，3S 约 12.6 V。</li>
     </ol>
     <h3>C. 关节映射：装的时候没按 ID 顺序装</h3>
+    <p><b>映射前粗调</b>：黄色只标出当前 ID。若提示多圈、偏移过大而无法摆动，先托稳新机、卸力，检查模式为 0。打开「零位标定 → 开始标定」，选「零位」，摆好全身，点「记录全身粗零位」再点「保存零位」。等保存成功后关闭标定页，卸力、停止 robotd，重扫并映射。已有精标的机器只处理有问题的轴。</p>
     <ol>
       <li><b>机器人平躺或托在手里、腿悬空</b>。接机器人总线（先停 robotd）或者 USB 调试板（接到机器人的舵机总线上；主控开着的话 robotd 同样要停），下面“总线 / 波特率”选好（装好的一般是 500k），舵机型号选对（决定电流单位和限流）。</li>
       <li>点<kbd>扫描并开始</kbd>：扫 ID 0–39，然后从最小的 ID 开始摆 ±8°。看哪个关节动了，在关节表里点它，下一只自动开始摆。没看清点<kbd>再摆一次</kbd>；点错了就点上面那只的 ID 标签，重摆后点正确的关节（原来占着那个关节的 ID 会退回待认）。点到一半刷新页面也不丢。</li>
@@ -352,8 +355,8 @@ kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; backgro
       标的结果是 toml <code>[bus]</code> 里的两行：<code>joint_signs</code>（每个关节正转是哪个方向）和 <code>joint_offsets</code>（零位时的编码器读数减 2048）。</p>
     <h3>准备</h3>
     <ol>
-      <li>舵机总线体检通过：15 只都应答，没有多圈读数（位置红）。</li>
-      <li>总览页<b>启动 robotd</b>。</li>
+      <li>确认配置中的 15 只舵机都应答。若只有多圈读数，先卸力记录并保存机械零位，重扫确认正常再上力。</li>
+      <li>舵机运行模式应为 <b>0</b>。已安装的舵机可在此页检查并修正，再开始标定。</li>
       <li>机器人<b>平躺或托在手里</b>：点<kbd>开始标定</kbd>后全身会卸力。</li>
     </ol>
     <h3>第一步：核方向（扭矩关着，用手掰）</h3>
@@ -395,7 +398,13 @@ kbd { border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; backgro
     保存零位会备份 <span id="zr-config"></span> 和本次调整的舵机中位，然后 <code id="zr-restart"></code>。「保存并回 home」再执行 <code id="zr-init"></code>。<br>
     标定页会自动启动 robotd。<b>第一次连上会全身卸力</b>，请先让机器人躺好或托好。
     零位参考：大腿、小腿、躯干按页面里的"零位参考"图摆；站在 home 上时脚底贴平、IMU 躯干俯仰≈0。</div>
-  <div class="row"><button id="zr-start" class="primary">开始标定</button><span id="zr-state" class="muted"></span></div>
+  <div class="row">
+    <button id="zr-start" class="primary">开始标定</button>
+    <button id="zr-mode-check">检查舵机模式</button>
+    <button id="zr-mode-fix" hidden>将模式 4 改为模式 0</button>
+    <span id="zr-state" class="muted"></span>
+  </div>
+  <p id="zr-mode-state" class="muted" role="status"></p>
   <div id="zr-frame"></div>
 </section>
 
@@ -848,12 +857,15 @@ async function mpWiggle(id, label) {
   MP_OK = true;
   mpNow(`正在摆 <b>ID ${id}</b>${label ? "（" + esc(label) + "）" : ""}……看哪个关节在动`);
   try { return await call("wiggle", mpArgs({id}), MP.target, 30); }
-  catch (e) { mpNow(MP.cur === id && e.message.includes("（多圈计数）") ? `ID ${id}：点下面的实际关节直接登记。` : `ID ${id}：${esc(e.message)}`, true); return null; }
+  catch (e) { mpNow(MP.cur === id && e.message.includes("（多圈计数）") ? multiTurnHint(id) : `ID ${id}：${esc(e.message)}`, true); return null; }
+}
+function multiTurnHint(id) {
+  return `ID ${id} 是多圈读数，暂不摆动。知道实际关节可直接登记。新机不确定时先在「零位标定」卸力、摆正，记录并保存粗零位，再停止 robotd 重扫。`;
 }
 async function mpPick(id) {
   MP.cur = id; mpRender();
   if (MP.multi.includes(id)) {
-    mpNow(`ID ${id}：点下面的实际关节直接登记。`);
+    mpNow(multiTurnHint(id), true);
     return;
   }
   const r = await mpWiggle(id);
@@ -1108,9 +1120,42 @@ $("wz-check").onclick = e => busy(e.target, async () => {
 });
 
 // ---- 零位 ---------------------------------------------------------------------------------
+$("zr-mode-check").onclick = e => busy(e.target, () => checkCalibrationModes(false));
+$("zr-mode-fix").onclick = e => busy(e.target, async () => {
+  if (!confirm("确认鸭子已经托稳并卸力，robotd 已停止？只改舵机运行模式，保留 ID、波特率和零位。")) return;
+  await checkCalibrationModes(true);
+});
+async function checkCalibrationModes(repair) {
+  const status = $("zr-mode-state");
+  try {
+    const result = await call("calibration_modes", {repair});
+    const modes = result.servos.filter(servo => servo.mode === 4);
+    const other = result.servos.filter(servo => servo.mode !== 0 && servo.mode !== 4);
+    const changed = result.servos.filter(servo => servo.changed);
+    const problems = result.servos.filter(servo => servo.problem);
+    $("zr-mode-fix").hidden = !modes.length;
+    const notes = [];
+    if (result.robotd_running) notes.push("robotd 正在运行。若要直接检查总线，请先托稳并卸力，再在总览停止 robotd。");
+    if (changed.length) notes.push("已改成模式 0 的 ID：" + changed.map(servo => servo.id).join("、"));
+    if (modes.length) notes.push("仍在模式 4 的 ID：" + modes.map(servo => servo.id).join("、") +
+                                "。托稳并卸力后，可点「将模式 4 改为模式 0」。");
+    if (other.length) notes.push("需检查：" + other.map(servo => `ID ${servo.id}（${servo.mode === null ? "未读到模式" : "模式 " + servo.mode}）`).join("、"));
+    if (problems.length) notes.push(problems.map(servo => `ID ${servo.id}：${servo.problem}`).join("。 "));
+    status.textContent = notes.join(" ") || "已核对，15 只舵机均为模式 0。";
+    const blocked = Boolean(modes.length || other.length || problems.length);
+    status.classList.toggle("red", blocked);
+    return blocked;
+  } catch (error) {
+    $("zr-mode-fix").hidden = true;
+    status.textContent = error.message;
+    status.classList.add("red");
+    return true;
+  }
+}
 $("zr-start").onclick = e => busy(e.target, async () => {
   if (INFO.calib_port) return showCalib(INFO.calib_port);
   if (!confirm("开始标定会让 robotd 全身卸力（robot.relax）。机器人躺好或托好了吗？")) return;
+  if (await checkCalibrationModes(false)) return;
   const r = await post("/api/calib/start");
   showCalib(r.port);
 });

@@ -43,12 +43,13 @@ home: true
 <section class="steps">
   <h2>做一只 DuckBuddy</h2>
   <p>已经装好了？直接看<a href="tutorial.html#power-on">开机、充电和日常使用</a>，也可以跟着<a href="tutorial.html#ai-development">让 AI Agent 做第一个小功能</a>。</p>
+  <p><a href="workbench.html"><b>装机工作台逐屏图解 →</b></a> 先看<a href="bom.html">物料清单</a>与<a href="bom.html#mechanical">打印工程</a>，再按图操作。</p>
   <ol class="path">
-    <li><a href="bom.html"><b>备料</b><span>舵机、主控、两块扩展板、电池、传感器和打印件</span></a></li>
-    <li><a href="assembly.html"><b>打印与组装</b><span>打印工程已排好 6 个盘；电路板的装法有图文说明</span></a></li>
-    <li><a href="tutorial.html#step1"><b>烧录系统</b><span>一张 TF 卡，镜像里已装好全部软件</span></a></li>
-    <li><a href="tutorial.html#step4"><b>工作台标定</b><span>板级测试、关节映射、零位标定，都在网页里完成</span></a></li>
-    <li><a href="tutorial.html#step8"><b>站起来</b><span>打开服务，叫它的名字，用手柄带它散步</span></a></li>
+    <li><a href="workbench.html#usb"><b>设置舵机</b><span>按机型备料，用 USB 调试板逐只编号，统一设成 500k</span></a></li>
+    <li><a href="tutorial.html#step1"><b>烧录系统</b><span>下载对应镜像，写入 TF 卡并校验</span></a></li>
+    <li><a href="workbench.html#wifi"><b>配网与体检</b><span>装壳前先接齐电路，检查舵机、IMU 和四种外设</span></a></li>
+    <li><a href="assembly.html"><b>断电组装</b><span>看安装实拍，核对主控、HAT 和 PDB 的线序与间隙</span></a></li>
+    <li><a href="workbench.html#recheck"><b>标定与试走</b><span>复扫、检查模式、映射、保存零位，配对手柄后试走</span></a></li>
   </ol>
 </section>
 
@@ -88,12 +89,12 @@ home: true
   <div class="cards">
     <div class="card">
       <h3>首次开机自动配对</h3>
-      <p>r16 镜像预装蓝牙手柄配对服务。开机后约 90 秒内，把兼容手柄切到 Xbox 模式并让指示灯快闪，鸭子会自动尝试配对，无需 Wi‑Fi、SSH 或键盘。配对后短按 Home 键即可回连。</p>
+      <p>r16 首次开机约 90 秒内，把兼容手柄切到 Xbox 模式并让指示灯快闪，鸭子会尝试自动配对。首次配好后，先托稳、卸力、正常关机，再断电重启。短按 Home 回连，标定并启用整机服务后，扶稳按 Start 试走。</p>
     </div>
     <div class="card">
       <h3>工作台配对与完整键位</h3>
       <p>错过自动窗口时，可在电脑工作台「总览」点「配对新手柄」。支持手柄操控行走、<b>头控（Y）</b>、<b>躯干姿态（B）</b>、<b>低头叼取（A）</b>、<b>前滚翻（X）</b>、<b>坐站 / 休息（十字键 ↓ / ←）</b>与扳机张嘴发声。</p>
-      <p><a href="tutorial.html#gamepad-bsp-g6">BSP-G6 配对步骤</a> · <a href="tutorial.html#gamepad-control">查看完整手柄按键表</a></p>
+      <p><a href="workbench.html#gamepad">配对与试走图解</a> · <a href="tutorial.html#gamepad-bsp-g6">BSP-G6 配对步骤</a> · <a href="tutorial.html#gamepad-control">查看完整手柄按键表</a></p>
     </div>
   </div>
   <p class="muted">若已配对的蓝牙手柄偶发回连卡住，可在教程<a href="tutorial.html#faq">常见问题</a>查看一键复位蓝牙适配器的命令。</p>

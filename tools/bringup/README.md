@@ -13,6 +13,8 @@
 
 ## 启动
 
+[装机工作台逐屏图解](https://animan-ai.github.io/DuckBuddy/workbench.html) 包括逐只设置、配网、整机测试、映射前粗调、标定和手柄配对。请下载完整仓库，保留 `tools/joint_align` 和 `hardware/rev-a/mjcf/assets`，标定参考图需要这里的模型。
+
 ```bash
 python tools/bringup/app.py --host orangepi@duck-1a2b.local              # 系统镜像起的主机名 duck-XXXX
 python tools/bringup/app.py --host orangepi@192.168.1.50 --com COM11      # 用 IP，同时用飞特 USB 调试板
@@ -23,6 +25,10 @@ python tools/bringup/app.py --host orangepi@192.168.1.50 --com COM11      # 用 
 「总览 → SSH 免密登录 / 重新刷机」会按启动时指定的地址给出 PowerShell 命令。刚刷过机时，先清除这台鸭子的旧主机记录，再用密码登录一次、装入原来的公钥，并验证免密登录。看到主机名后点「重连代理」。如果鸭子的 IP 变了，用新地址重新启动工作台。
 
 **在「总览 → 整机机型」选一次舵机型号。** 配置向导、关节映射和单只舵机操作共用这项设置。只接 USB 调试板时，选好就可以开始。如果机器人使用镜像默认配置，点「应用到机器人」会同时设好电池规格、电流单位和步态文件。robotd 在运行时，请先托稳鸭子，工作台会卸力并重新加载配置。
+
+### 装机后舵机仍在模式 4
+
+HD-1910 的出厂运行模式可能是 4，robotd 要求模式 0。在「零位标定」点「检查舵机模式」可核对已映射的关节。托稳、卸力并停止 robotd 后，点「将模式 4 改为模式 0」。工具会读回核对，并保留原有 ID、波特率、限位和零位。
 
 ### 机械零位已经摆好，但上电提示偏移过大
 

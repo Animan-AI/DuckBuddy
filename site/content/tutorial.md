@@ -3,11 +3,13 @@ title: 新手教程
 lead: 从开机、充电、聊天、网页 4 栏控制台与手柄完整操控开始，用 AI Agent 做一个小功能。附 r16 首次烧卡、老卡无损升级、配网和标定步骤。
 ---
 
+**第一次组装？** 打开[装机工作台逐屏图解](workbench.html)，从给第一只舵机改 ID 到手柄试走，每一屏都有按钮位置和操作顺序。已经装好的可以直接看[模式 4 修正](workbench.html#mode)、[映射前粗零位](workbench.html#wrap)或[滑杆保存](workbench.html#fine)。
+
 {{GETTING_STARTED_GUIDE}}
 
 ---
 
-以下是第一次装机的完整步骤。用 Windows 电脑烧录系统卡，再打开 DuckBuddy 工作台做测试和标定。HD-1910 版先看[这几处装机差异](#hd-1910)。
+下面是配套的系统与调试步骤。第一次装机的顺序是逐只设置舵机、烧卡、接线配网并做桌面体检、断电组装、复扫和标定。HD-1910 版先看[这些差异](#hd-1910)。以下工作台截图使用示例编号和读数，点图可放大。
 
 ## HD-1910 强化学习课堂包 {#classroom}
 
@@ -22,7 +24,7 @@ lead: 从开机、充电、聊天、网页 4 栏控制台与手柄完整操控�
 
 | 类别 | 东西 | 说明 |
 |---|---|---|
-| 机器人 | 组装好的机器鸭 | Orange Pi Zero 3W + HAT + PDB，15 只 HL-2915 或 HD-1910 舵机，舵机 ID 已设好（1–15）。零件见 [物料清单](bom.html) |
+| 机器人 | 机器鸭或待装套件 | Orange Pi Zero 3W + HAT + PDB，15 只 HL-2915 或 HD-1910 舵机，舵机 ID 按[逐只配置图解](workbench.html#wizard)设为 1–15。零件见 [物料清单](bom.html) |
 | 机器人 | 锂电池 | HL-2915 用 3S LiPo（满充 12.60 V）或 3S LiHV（满充 13.05 V）。HD-1910 用普通 2S LiPo（满充 8.40 V）。详见[充电](#charge) |
 | 存储 | TF 卡 16 GB 以上 + 读卡器 | 镜像约 9.5 GB |
 | 电脑 | Windows 10/11 | 和机器鸭连在同一个 WiFi 里 |
@@ -37,6 +39,13 @@ lead: 从开机、充电、聊天、网页 4 栏控制台与手柄完整操控�
 机器鸭要用的软件，镜像里已经全部装好，不用另外安装。
 
 ## 第一步：烧录系统卡 {#step1}
+
+装新套件先在电脑上[连接飞特 USB 调试板](workbench.html#usb)，在「舵机 → 新舵机批量配置向导」逐只设 ID、500k、模式 0。第一只断电重读后再做剩下的。已经配好可直接烧卡。
+
+<figure class="photo" style="max-width:662px">
+  <a href="img/workbench/wizard.png"><img src="img/workbench/wizard.png" alt="接法选「每只单独接」，ID 顺序填 15-1，最终波特率选 500k。保留第一只断电验证。只编号可以取消「回中装舵盘」。" width="1324" height="416" style="height:auto" loading="lazy"></a>
+  <figcaption>接法选「每只单独接」，ID 顺序填 15-1，最终波特率选 500k。保留第一只断电验证。只编号可以取消「回中装舵盘」。</figcaption>
+</figure>
 
 烧一张卡约 10–15 分钟。
 
@@ -122,6 +131,13 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 
 ## 第三步：首次或重刷后配置 SSH 免密登录 {#step3}
 
+如果已按[图解](workbench.html#ssh)用实际 IP 启动工作台，可在「总览 → SSH 免密登录 / 重新刷机」找到本机命令。
+
+<figure class="photo" style="max-width:655px">
+  <a href="img/workbench/ssh-login.png"><img src="img/workbench/ssh-login.png" alt="第一次连接从页面第 2 项手动登录。只有确认同一台刚重刷或换卡且主机密钥已变，才做第 1 项。" width="1310" height="598" style="height:auto" loading="lazy"></a>
+  <figcaption>第一次连接从页面第 2 项手动登录。只有确认同一台刚重刷或换卡且主机密钥已变，才做第 1 项。</figcaption>
+</figure>
+
 让电脑和鸭子接入同一个局域网。在 Windows PowerShell 里完成下面几步。重刷后，电脑原来的 SSH 密钥可以继续用，需要在新系统里重新安装公钥。工作台「总览 → SSH 免密登录 / 重新刷机」也会按当前地址显示命令。
 
 1. **填入鸭子现在的地址。** 用开机播报的实际 IP 替换示例里的 `192.168.1.50`，下面几条命令都在同一个 PowerShell 窗口执行。
@@ -174,9 +190,19 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 2. 在浏览器里打开 `http://localhost:8780`。
 3. 点「总览」里的 **刷新**，页头显示出 `duck-XXXX` 就是连上了。新卡上 robotd 显示「未运行」是正常的，完成标定后再启用运动服务。
 
+<figure class="photo" style="max-width:720px">
+  <a href="img/workbench/connected.png"><img src="img/workbench/connected.png" alt="核对页头主机名和实际 IP，舵机串口应为 /dev/ttyS7、500000。现在可以显示 robotd 未运行。" width="1440" height="824" style="height:auto" loading="lazy"></a>
+  <figcaption>核对页头主机名和实际 IP，舵机串口应为 /dev/ttyS7、500000。现在可以显示 robotd 未运行。</figcaption>
+</figure>
+
 ### 标定前确认整机机型 {#select-model}
 
 在工作台打开 **「总览 → 整机机型」**，按实物舵机和电池选择，并点「应用到机器人」。
+
+<figure class="photo" style="max-width:676px">
+  <a href="img/workbench/choose-robot.png"><img src="img/workbench/choose-robot.png" alt="例子里下拉框已选 HL-2915，但上面仍显示 HD-1910，还没生效。" width="1352" height="292" style="height:auto" loading="lazy"></a>
+  <figcaption>例子里下拉框已选 HL-2915，但上面仍显示 HD-1910，还没生效。</figcaption>
+</figure>
 
 | 你的机器鸭 | 刷 r16 后 | 使用较旧的镜像 |
 |---|---|---|
@@ -199,14 +225,23 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 
 ## 第五步：板级测试 {#step5}
 
-六项全部通过才能往下做。打开「整机测试」，确认 robotd 没在运行（新卡本来就没运行），然后逐项点测试。每项都会给出通过 / 不通过和测量值。
+桌面接好 15 只舵机、IMU 和四种外设后先测一遍，装好再复测。先托稳、全部卸力，再停止 robotd。回「舵机」页点普通「扫描」，核对每一个编号。再打开「整机测试」逐项点「运行」。[看六项结果与 ToF 距离图](workbench.html#test)
+
+<figure class="photo" style="max-width:752px">
+  <a href="img/workbench/scan.png"><img src="img/workbench/scan.png" alt="在「舵机」页向下滚过「关节映射」。选机器人、500k、ID 0 到 20，勾选含 200，再点普通「扫描」。" width="1504" height="172" style="height:auto" loading="lazy"></a>
+  <figcaption>在「舵机」页向下滚过「关节映射」。选机器人、500k、ID 0 到 20，勾选含 200，再点普通「扫描」。</figcaption>
+</figure>
+<figure class="photo" style="max-width:676px">
+  <a href="img/workbench/result.png"><img src="img/workbench/result.png" alt="此例 16/16 包含 15 只舵机和 IMU。测试后点「导出报告（JSON）」，文件名加上「装壳前」。" width="1352" height="706" style="height:auto" loading="lazy"></a>
+  <figcaption>此例 16/16 包含 15 只舵机和 IMU。测试后点「导出报告（JSON）」，文件名加上「装壳前」。</figcaption>
+</figure>
 
 | 项目 | 你要做的 | 通过的标准 |
 |---|---|---|
 | 舵机总线 | 点测试就行 | 15 只全部应答，错误率 ≤ 0.5%，没有红色的多圈读数 |
 | IMU | 让鸭子静止放着 | 融合输出 90–150 Hz，陀螺噪声 < 1 dps |
 | 麦克风 | 在录音的 4 秒里拍拍手或说说话 | 两路都有声音，没有削顶 |
-| 喇叭 | 听到 1 kHz 的“嘟”声后点“听到了” | 录到的声音高出 ≥ 15 dB，并且人耳听得到 |
+| 喇叭 | 听到 1 kHz 测试音后点「确定」 | 录到的声音高出 ≥ 15 dB，并且人耳听得到 |
 | ToF | 点测试就行 | ≥ 10 Hz，64 个点里至少 32 个有效 |
 | 摄像头 | 镜头前别挡着 | ≥ 10 fps，缩略图是正常画面 |
 
@@ -214,12 +249,31 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 
 - **舵机总线、IMU、麦克风、ToF 一起不通过**，连 IMU（ID 200）都不应答：HAT 的 3.3 V 没有电。断电后检查 HAT 上的 U5（正面，印 TJ）和 U7（背面，印 SH）是不是装反了。
 - **每个 ID 都回 `ff ff 00`**：断电后，按[接线图](assembly.html#pdb-hat-wiring)确认 PH2.0 3P 反向线的 GND、VBAT 和 DATA 是否逐根对通。
-- **只有 IMU 不应答**：PDB 上的 IMU 还没烧固件，用「IMU 固件」页烧。
+- **只有 IMU 不应答**，先勾选含 200，核对 500k 和板型。确认未烧录的匹配板再看[IMU 固件图解](workbench.html#imu)。
 - **ToF 0 帧**：多半是插头没插实，断电重插。
 - **只有少数舵机不应答**：检查这几只的串线和插头。
-- **HD-1910 版：某只舵机读数小于 0 或大于 4095**：这是多圈计数，关节被掰过了 0/4095 那一点。重启 Orange Pi 清不掉，要拔电池给舵机断电。上力之前，15 只的读数都要在 0–4095 之间，否则它会多转一圈去找目标。
+- **两种机型的读数小于 0 或大于 4095**，先别上力。若 15 只都能读到、仅位置越界，按下方[映射前粗调](#before-map)处理。若某只根本没有应答，先解决通信。
 
 全部通过后点“导出报告”，存一份 JSON，以后维修时可以对照。
+
+### 装好后先检查模式，必要时先粗调 {#before-map}
+
+断电组装后恢复三路接线，再开机，重连代理并复扫。支撑躯干，先卸力再停 robotd。切到「零位标定」，点「检查舵机模式」。只在发现模式 4 时才显示修正按钮。确认后工具只把已识别且卸力的 HD-1910、HL-2915 从 4 改成 0。改完再检查一次。
+
+<figure class="photo" style="max-width:657px">
+  <a href="img/workbench/modes.png"><img src="img/workbench/modes.png" alt="模式 4 的 ID 会列出来。只有发现这类舵机时，才显示「将模式 4 改为模式 0」。" width="1314" height="178" style="height:auto" loading="lazy"></a>
+  <figcaption>模式 4 的 ID 会列出来。只有发现这类舵机时，才显示「将模式 4 改为模式 0」。</figcaption>
+</figure>
+<figure class="photo" style="max-width:657px">
+  <a href="img/workbench/modes-ok.png"><img src="img/workbench/modes-ok.png" alt="再检查一次，等看到 15 只都是模式 0。只做模式检查时不用点「开始标定」。" width="1314" height="178" style="height:auto" loading="lazy"></a>
+  <figcaption>再检查一次，等看到 15 只都是模式 0。只做模式检查时不用点「开始标定」。</figcaption>
+</figure>
+**黄色 ID 也可能只是当前项。** 如果同时提示多圈、位置越界而拒绝摆动，先确认 15 个 ID 都能读到且与配置中的集合一致。新机先托稳，在总览尝试启动 robotd，进入「零位标定 → 开始标定」，卸力摆正。参考选「零位」，点「记录全身粗零位」再点「保存零位」。确认已保存并同步中位后关掉标定页，卸力、停止 robotd，重扫后再做映射。已有精标的旧机只修需要的轴。[逐屏看粗调和保存结果](workbench.html#wrap)
+
+<figure class="photo" style="max-width:670px">
+  <a href="img/workbench/map-turn.png"><img src="img/workbench/map-turn.png" alt="如果映射页明确提示多圈，先停止摆动。没有看清动作时，不要猜关节名称。" width="1340" height="236" style="height:auto" loading="lazy"></a>
+  <figcaption>如果映射页明确提示多圈，先停止摆动。没有看清动作时，不要猜关节名称。</figcaption>
+</figure>
 
 ## 第六步：关节映射 {#step6}
 
@@ -227,9 +281,19 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 
 1. 让鸭子平躺在桌上，腿和头都悬空，能自由摆动。
 2. 确认「总览」里 robotd 是停着的。robotd 运行时，舵机页会拒绝操作。
-3. 打开「舵机」页的 **关节映射** 卡片，点开始。工具会让舵机一只一只地左右摆动 ±8°，你看哪个关节在动，就在页面上点那个关节。嘴也算一个关节。
-4. 15 只都点完后，做一遍 **左右对照**：左右成对的关节一起摆，确认没有点反左右。
+3. 打开「舵机 → 关节映射」。第一次先取消「点完自动摆下一只」，再点「扫描并开始」。让头和腿都有空间，确认后第一只就可能运动。看清哪一个关节动了，点对应的名称。
+4. 15 只都点完后，点「左右对照核对」。两腿同名关节先左后右各摆一次，再逐个核对颈、头和嘴。
 5. 选 **不改 ID，写入配置**。工具会先备份，再把对应关系写进鸭子上 `~/robot/duck.toml` 的 `joint_ids`。
+
+<figure class="photo" style="max-width:677px">
+  <a href="img/workbench/map-mouth.png"><img src="img/workbench/map-mouth.png" alt="例子里 ID 8 摆动时只有嘴张合，所以点中间一列「嘴」。不要照抄示例编号。" width="1354" height="776" style="height:auto" loading="lazy"></a>
+  <figcaption>例子里 ID 8 摆动时只有嘴张合，所以点中间一列「嘴」。不要照抄示例编号。</figcaption>
+</figure>
+<figure class="photo" style="max-width:677px">
+  <a href="img/workbench/map-write.png"><img src="img/workbench/map-write.png" alt="核对后选 B「不改 ID」，点「把上面这行写进机器人配置」。等页面显示备份和重启提示。" width="1354" height="502" style="height:auto" loading="lazy"></a>
+  <figcaption>核对后选 B「不改 ID」，点「把上面这行写进机器人配置」。等页面显示备份和重启提示。</figcaption>
+</figure>
+[查看登记、纠错和写入后的核对方法](workbench.html#map)
 
 另一个选项“按关节顺序批量改 ID”也能用，但会改写 15 只舵机的内存，第一次做不建议用。
 
@@ -241,6 +305,15 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 
 1. 关掉旧标定页，在启动工作台的 PowerShell 按 **Ctrl+C**，再用同一条命令重开。这样标定页会读取刚保存的关节映射。若提示「机器人配置有更新」，也用这个办法重新读配置。
 2. 托稳鸭子或把躯干放稳，打开「零位标定」，点 **开始标定**。工作台会启动 robotd，标定页第一次连上时会让全身卸力。等看到实机关节读数再继续。
+
+<figure class="photo" style="max-width:718px">
+  <a href="img/workbench/zentry.png"><img src="img/workbench/zentry.png" alt="选「零位标定」。先检查模式，确认都为 0 后点「开始标定」。" width="1436" height="752" style="height:auto" loading="lazy"></a>
+  <figcaption>选「零位标定」。先检查模式，确认都为 0 后点「开始标定」。</figcaption>
+</figure>
+<figure class="photo" style="max-width:805px">
+  <a href="img/workbench/cal-views.png"><img src="img/workbench/cal-views.png" alt="正面和侧面是当前姿态，第三张是所选关节向正方向多转 20° 的预览。预览不会让电机转动。" width="1610" height="740" style="height:auto" loading="lazy"></a>
+  <figcaption>正面和侧面是当前姿态，第三张是所选关节向正方向多转 20° 的预览。预览不会让电机转动。</figcaption>
+</figure>
 
 **核对方向（舵机不上力，用手掰）：**
 
@@ -255,7 +328,17 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 2. 点 **记录全身粗零位**。这会生成一份零位草稿，整机摆到大致正确即可。
 3. 如果只有一两轴偏，把它们分别摆正，点 **记录所选关节的零位**。全身粗零位会覆盖已经做过的逐轴调整，所以做完粗调后，剩下的差异只修对应的轴。
 
+<figure class="photo" style="max-width:592px">
+  <a href="img/workbench/cal-draft.png"><img src="img/workbench/cal-draft.png" alt="出现「有未保存的零位草稿」后，还需点击框出的「保存零位」。" width="1184" height="310" style="height:auto" loading="lazy"></a>
+  <figcaption>出现「有未保存的零位草稿」后，还需点击框出的「保存零位」。</figcaption>
+</figure>
+
 ### 回零位、回站姿 home 和保存有什么区别？ {#calibration-buttons}
+
+<figure class="photo" style="max-width:592px">
+  <a href="img/workbench/cal-both.png"><img src="img/workbench/cal-both.png" alt="「回站姿 home」读取已保存的配置。「保存并回 home」先写入草稿，再上力到站姿。" width="1184" height="310" style="height:auto" loading="lazy"></a>
+  <figcaption>「回站姿 home」读取已保存的配置。「保存并回 home」先写入草稿，再上力到站姿。</figcaption>
+</figure>
 
 **零位**是每个关节的 0° 参考，**站姿 home** 是一整套站立角度，髋和膝会按模型弯曲。人在摆站姿时，如果要用它做标定，切到「参考 → 站姿 home」，再记录对应的站姿角度。
 
@@ -272,6 +355,20 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 2. **只调偏的那一轴。** 滑杆每格 0.5°，松开后发送新目标。此时表格和模型显示的是接管前的读数，以实机位置为准。
 3. **点「卸力并应用微调」。** 滑杆的改动进入本页零位草稿。单点「卸力」会结束微调，滑杆改动不会计入草稿。
 4. **先复查，再保存。** 从零位开始微调，可以再「回零位」复查，复查后先卸力，再点 **保存零位**。从站姿开始微调，可以直接点 **保存并回 home** 检查效果。页面显示「有未保存的零位草稿」时，改动还在本页。看到保存成功和备份路径后再关页面。
+
+<figure class="photo" style="max-width:592px">
+  <a href="img/workbench/cal-slider.png"><img src="img/workbench/cal-slider.png" alt="示例把头偏航轻调 0.5°。先移一格看方向，满意后托好躯干，点「卸力并应用微调」。" width="1184" height="1010" style="height:auto" loading="lazy"></a>
+  <figcaption>示例把头偏航轻调 0.5°。先移一格看方向，满意后托好躯干，点「卸力并应用微调」。</figcaption>
+</figure>
+<figure class="photo" style="max-width:592px">
+  <a href="img/workbench/cal-store.png"><img src="img/workbench/cal-store.png" alt="结束保持后点「保存零位」。还有未保存提示时，先别关页面。" width="1184" height="310" style="height:auto" loading="lazy"></a>
+  <figcaption>结束保持后点「保存零位」。还有未保存提示时，先别关页面。</figcaption>
+</figure>
+<figure class="photo" style="max-width:592px">
+  <a href="img/workbench/cal-stored.png"><img src="img/workbench/cal-stored.png" alt="出现保存与备份路径后再关页面。同步列表只列需要改中位的轴，编号取决于实际映射。" width="1184" height="344" style="height:auto" loading="lazy"></a>
+  <figcaption>出现保存与备份路径后再关页面。同步列表只列需要改中位的轴，编号取决于实际映射。</figcaption>
+</figure>
+[看应用、复查、卸力、保存的完整顺序](workbench.html#fine)
 5. **复核站姿。** 托稳后点「回站姿 home」，把双脚放到平整表面，检查脚底能贴平、脚尖朝向和左右脚前后位置、躯干是否接近水平。还有小偏差，就只调整对应的轴。
 
 保存时，工作台会把 **HL-2915 和 HD-1910** 的机械零位同步到舵机中位 **2048**，配置里相应的零位偏移归零。
@@ -301,6 +398,15 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 2. **检查启动结果。** 「行走与手柄」应显示手柄服务运行中，并列出已配置的行走策略。如果工作台没有这个入口，但鸭子上有 `duck-services`，可以在 SSH 里运行 `duck-services on`，再用 `duck-services status` 检查各项服务。
 3. **用手柄开始行走。** 初次配对见[第九步](#step9)。已配对的手柄按 Home 回连。先托稳鸭子，按一下 **Start** 启用行走。确认站稳后，把它放到平整、不滑的地面，再轻推左摇杆测试前进。标定页的「回 home」只用于检查站姿，之后还要启用行走才能用摇杆前进。
 4. **也可以用语音试站立。** 双手托住鸭子，对它说「豆豆，站起来」（改过名字就用新名字）。可用的动作可以在 r16 网页控制台「状态监控 → 已配置动作模型」查看。
+
+<figure class="photo" style="max-width:690px">
+  <a href="img/workbench/services.png"><img src="img/workbench/services.png" alt="点击「启用整机服务」，允许工作台加载当前机型的策略和手柄服务。" width="1380" height="352" style="height:auto" loading="lazy"></a>
+  <figcaption>点击「启用整机服务」，允许工作台加载当前机型的策略和手柄服务。</figcaption>
+</figure>
+<figure class="photo" style="max-width:690px">
+  <a href="img/workbench/enabled.png"><img src="img/workbench/enabled.png" alt="确认手柄服务运行中、有行走策略。策略文件名随 1910 和 2915 版本不同。" width="1380" height="178" style="height:auto" loading="lazy"></a>
+  <figcaption>确认手柄服务运行中、有行走策略。策略文件名随 1910 和 2915 版本不同。</figcaption>
+</figure>
 
 **全新 4 栏网页控制台（r16）。** 在同一局域网用浏览器打开 `http://鸭子的IP:8088/`，包含四个页签：
 - **操控**：鸭鸭视角实时图传与高清拍照、动作按钮（起立 / 坐下 / 仰卧起身 / 低头叼取 / 前滚翻等）、16 种表情发声，以及行走 + 紫色头部直驱双摇杆（电脑亦支持 `WASD` 移动、`Q/E` 转向，松手即停）。
@@ -333,8 +439,14 @@ ssh orangepi@<鸭子IP> 'mkdir -p /tmp/r16-up && tar -xzf /tmp/duckbuddy-r16-upg
 </figure>
 
 1. **拨到 X 档。** 用手柄背面的模式拨键选 **X（X-input）**，再长按正面 **Home** 约 3 秒，等指示灯快闪。扫描时设备名通常为 **Xbox Wireless Controller**。[BSP-G6 手柄说明书](https://manuals.plus/m/8edfc67d2c42e44c00699cb94b13d86a548c1148b76addd16e45adbf713629cf)
-2. **在鸭子上配对。** 在电脑工作台「总览」点击**配对新手柄**，等待结果。页面显示「手柄已配对并连接」、手柄灯变常亮，就可以用了。如果显示「手柄已配对，按 Home 键回连」，短按一次 **Home**。
-3. **下次直接回连。** 鸭子开机后，手柄仍留在 X 档，短按 **Home**，等灯常亮。更换鸭子或更换手柄时，再走一次配对流程。
+2. **在鸭子上配对。** 在「总览」顶部的「机器人」区域点「配对新手柄」。等待「手柄已配对并连接」。若提示回连，短按一次 Home。
+3. **首次配好后完整断电重启一次。** 托稳、卸力，在 SSH 终端执行 `sudo poweroff`。等系统关机完成后拔电池，关手柄。鸭子重新通电启动完毕后，手柄保持 X 档，短按 Home 回连。等灯常亮，扶稳后按 Start。以后开机通常只要按 Home。
+
+<figure class="photo" style="max-width:738px">
+  <a href="img/workbench/pair.png"><img src="img/workbench/pair.png" alt="BSP-G6 拨到 X 档，长按 Home 约 3 秒到快闪。回「总览」顶部的「机器人」卡片点「配对新手柄」。" width="1476" height="570" style="height:auto" loading="lazy"></a>
+  <figcaption>BSP-G6 拨到 X 档，长按 Home 约 3 秒到快闪。回「总览」顶部的「机器人」卡片点「配对新手柄」。</figcaption>
+</figure>
+[查看配对、回连和首次下地操作](workbench.html#gamepad)
 
 r16 镜像内置蓝牙自动配对服务（r3 及以上均支持），首次开机约 90 秒内可直接把处于快闪配对状态的手柄靠近自动配对；错过窗口就点工作台的「配对新手柄」。多组同场时可以轮流配对，让当前要配的手柄快闪。
 

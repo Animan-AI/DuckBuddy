@@ -243,13 +243,18 @@ td:first-child { white-space: nowrap; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 8px; }
   .features { grid-template-columns: repeat(2, 1fr); }
-  .path { grid-template-columns: 1fr; }
+  .content .path { grid-template-columns: 1fr; }
+  .path a { display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; }
+  .path a::before { grid-row: span 2; margin: 0; }
   .doc.has-toc { grid-template-columns: 1fr; gap: 0; }
   .toc { position: static; max-height: none; border-left: 0; padding: 12px 14px; margin-bottom: 8px;
          background: var(--surface-2); border-radius: 10px; }
   .toc ol { columns: 2; column-gap: 16px; }
 }
 @media (max-width: 560px) {
+  html { scroll-padding-top: 104px; }
+  .bar { flex-direction: column; align-items: stretch; gap: 0; padding-block: 5px; }
+  .site-nav { justify-content: space-between; }
   body { font-size: 15.5px; }
   .features, .cards { grid-template-columns: 1fr; }
   .toc ol { columns: 1; }
