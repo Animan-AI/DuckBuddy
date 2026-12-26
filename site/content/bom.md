@@ -1,16 +1,16 @@
 ---
 title: 物料清单
-lead: 做一只 DuckBuddy 要准备的全部东西：买的、打印的、工具。
+lead: DuckBuddy 2915（3S）和 1910（2S）的单机用量、打印文件、装机工具与采购参考图。
 ---
 
 # 物料清单（BOM）
 
-DuckBuddy 有两个版本，除舵机、电池和两处焊接外，其余零件完全一样：
+先按舵机型号选版本，再核对电池、打印件和线材。
 
 - **3S 版**：15 只飞特 **HL-2915** 舵机 + 3S 锂电池。r16 内置全套 5 项实机定版动作（行走、仰卧稳起、坐站、低头接触叼取、前滚翻）与 `head_pitch` 防下垂调优，刷卡后在工作台切换到 HL-2915 即可。
 - **2S 版**：15 只飞特 **HD-1910** 舵机 + 2S 锂电池。r16 出厂默认机型，同样内置全套 5 项实机定版动作（行走、避碰起身、坐站、低头叼取、前滚翻）。装之前先看[「HD-1910 版要注意」](tutorial.html#hd-1910)。
 
-下表的数量都按一只鸭子计。没写品牌的零件，买参数对得上的就行；有价格的地方只是参考，以实际渠道为准。
+表中数量按**一只鸭子**计算。点击带链接的零件名可跳到[采购参考图](#shopping)，点图可放大。截图里的件数和价格来自批量订单，采购时请按表中用量和商品包装换算。
 
 ## 主控与电路板 {#boards}
 
@@ -36,10 +36,13 @@ DuckBuddy 有两个版本，除舵机、电池和两处焊接外，其余零件�
 
 | 零件 | 规格 | 数量 | 说明 |
 |---|---|---|---|
-| 摄像头 | **IMX219** 模组，配 Orange Pi Zero 3W 的 22 针转 15 针 MIPI 排线 | 1 | 装在脸上，摄像头自带的长排线可用。见[接线实拍](assembly.html#camera-tof) |
-| ToF 测距 | **VL53L7CX** / **VL53L5CX** 8 × 8 模块，HAT 端用 SH1.0 4P | 1 | 接 HAT 的 J5（VL53L7CX 与 VL53L5CX 驱动兼容，原版 VL53L8CX 也行）。见[四线焊接与线序](assembly.html#camera-tof) |
-| 麦克风 | 驻极体咪头 | 2 | 头壳左右各一，焊到 HAT 的 J7（左）/ J8（右），用来听声辨向 |
-| 喇叭 | 小喇叭，约 8 g，能放进头里约 35 × 25 × 7 mm 的位置 | 1 | 焊到 HAT 的 J6，单声道 |
+| [摄像头](#ref-camera) | **IMX219**，800 万像素，图示款为 160° 镜头 | 1 套 | 含 22 针转 15 针 MIPI 排线。22 针端接香橙派 CAM2，见[接线实拍](assembly.html#camera-tof) |
+| [ToF 测距](#ref-tof) | **VL53L7CX**，8 × 8 多区测距 | 1 块 | 图示为实装款。已有 VL53L5CX 或 VL53L8CX 模块可参考[接线说明](assembly.html#camera-tof)核对焊盘 |
+| [ToF 连接线](#ref-sh-cable) | SH1.0 4P，一端带插头、另一端散线 | 1 根 | 插头接 HAT J5，按 [3V3、GND、SCL、SDA 线序](assembly.html#camera-tof)焊接 |
+| 麦克风 | 驻极体咪头，[6050 带线款](#ref-microphone-wired)或 [9.7 × 4.5 mm 无引脚款](#ref-microphone-bare) | 2 只 | 先量头壳安装孔，左右选同款。左接 HAT J7，右接 J8 |
+| [喇叭](#ref-speaker) | 8 Ω、2 W 腔体喇叭，3525 或 3020 | 1 只 | 单声道，接 HAT J6。头内预留约 35 × 25 × 7 mm，先核对厚度 |
+
+咪头和喇叭的带线款都要核对 HAT 接口。板上如果是焊线孔，按正负极焊接。接口位置见 [HAT 标注图](assembly.html#hat)。
 
 ## 电池与充电 {#battery}
 
@@ -62,12 +65,15 @@ DuckBuddy 有两个版本，除舵机、电池和两处焊接外，其余零件�
 | 打印耗材 | PETG；脚底、软嘴等软件用 TPU | 适量 | 0.2 mm 层高、2 圈墙、30% 填充、开支撑 |
 | 轴承 | 深沟球轴承 16 × 22 × 4 mm（6706ZZ） | 11 | 关节转轴 |
 | 轴承 | 深沟球轴承 10 × 15 × 3 mm | 3 | 关节转轴 |
-| 螺丝 | M2 自攻螺丝，舵机用 M2 × 6 | 1 盒 | 舵机、外壳都用 M2 自攻 |
+| 舵机螺丝 | M2 × 6 自攻螺丝 | 1 盒 | 按舵机安装孔固定 |
+| [备用自攻螺丝](#ref-screws) | GB845 十字盘头，M2 × 8、M2.3 × 5 | 按需 | 先核对打印件孔径和孔深，再选长度 |
+| [脚底防滑条](#ref-grip) | 单面背胶硅胶条，宽 40 mm、厚 0.5 mm | 按需 | 左右脚按相同轮廓裁剪，保持两边厚度一致 |
 | 螺丝（PDB） | 2.6 × 8 × 6 镀镍十字圆头带垫自攻；M1.8 × 8 十字圆头自攻 | 各 2 | 2.6 的拧 PDB 两个大孔（配硅胶圈），M1.8 的拧两个小孔（背面垫打印垫圈），见[组装说明](assembly.html#pdb) |
 | 硅胶减震圈 | M3：内径 3 mm、外径 7 mm、厚 2 mm | 2 | 套在 PDB 的两个大孔里，减震。淘宝搜“穿越机飞控减震圈 硅胶隔离垫片” |
 | 打印垫圈 / 垫柱 | 白色 3D 打印件 | 若干 | PDB 两个小孔背面的垫圈；撑住头里的 Orange Pi 和 HAT |
-| 小风扇 | 给 Orange Pi 散热的小风扇 | 1 | 热熔胶贴在 Orange Pi 侧面，线插 HAT 左上角的风扇座 |
-| 连接线 | HAT J2 ↔ PDB J5 | 1 | **要自己买**。选 **PH2.0 3P 双头反向线，长 300 mm**。断电后用万用表逐根核对线序，见[接线图](assembly.html#pdb-hat-wiring)。 |
+| [小风扇](#ref-fan) | 20 × 20 × 6 mm，5 V、两线、正吹 | 1 个 | 热熔胶固定在香橙派侧面，接 HAT 左上角风扇座 |
+| [散热片](#ref-heatsink) | Orange Pi Zero 3W 金属小型散热器 | 1 套 | 先核对与 HAT、头壳之间的间隙 |
+| [板间连接线](#ref-ph-cable) | HAT J2 ↔ PDB J5，双头反向，长 300 mm | 1 根 | **需自购**。图示 PH2.0 3P 适用于两端均为 PH2.0 的板子。若两端均为 XH2.54，选 XH2.54 3P 反向线。断电后按[接线图](assembly.html#pdb-hat-wiring)核对 GND、VBAT、DATA |
 | 转接线（3S 版） | PH1.25 ↔ AMP2.0 3P **同向**转接线 | 3 | 板子附带，HL-2915 版要用 |
 
 打印件来自 Pollen Robotics 的 Microduck 原版，我们改了脸（装摄像头和 ToF）和头壳（散热孔、两个麦克风孔），详见 [打印说明](https://github.com/Animan-AI/DuckBuddy/blob/main/hardware/print/README.md)。
@@ -78,7 +84,8 @@ DuckBuddy 有两个版本，除舵机、电池和两处焊接外，其余零件�
 |---|---|---|---|
 | 蓝牙手柄 | 支持经典蓝牙 Xbox 模式，例如 BSP-G6 | 1 | 遥控行走、头控、躯干姿态、坐站、低头叼取与前滚翻。见[按键图和操控说明](tutorial.html#gamepad-bsp-g6) |
 | mini HDMI 线 + 显示器 + USB 键盘 | — | 1 | 第一次开机连不上 WiFi 时用 |
-| USB 串口调试板 | 3.3 V TTL | 1 | 没有显示器时登录系统；工作台也可以用它直接连舵机总线 |
+| [飞特舵机调试板](#ref-fe-urt2) | FE-URT2-C001，配适用的舵机线 | 1 块 | 用电脑上的装机工作台逐只设置舵机 ID 和波特率，可共用 |
+| USB 串口调试板 | 3.3 V TTL | 1 块 | 没有显示器时，通过调试串口登录香橙派 |
 | ST-Link | V2 即可 | 1 | 给 PDB 上的 IMU 烧固件，板子已经烧过就不用 |
 | 焊接工具 | 烙铁、焊锡、异丙醇 | — | 焊麦克风、喇叭、电池线；2S 版还要换 R11、反焊舵机座 |
 
@@ -92,3 +99,60 @@ DuckBuddy 有两个版本，除舵机、电池和两处焊接外，其余零件�
 | Python 3.11 以上 | 运行 DuckBuddy 工作台（`pip install pyserial mujoco numpy Pillow`） |
 
 东西齐了，先照[组装说明](assembly.html)装好电路板，再从[新手教程](tutorial.html)的第一步开始。
+
+## 采购参考图 {#shopping}
+
+先看商品标题下方的**已选规格**。同一个链接里常有不同尺寸、镜头或插头，点图可放大核对。
+
+<div class="photos" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+<figure class="photo" id="ref-camera">
+  <a href="img/bom/camera.jpg"><img src="img/bom/camera.jpg" width="1088" height="476" style="height:auto" alt="放大查看IMX219 摄像头的商品规格" loading="lazy"></a>
+  <figcaption><strong>IMX219 摄像头</strong> · 800 万像素、160° 镜头，选带 22 针排线的套餐。</figcaption>
+</figure>
+<figure class="photo" id="ref-tof">
+  <a href="img/bom/tof.jpg"><img src="img/bom/tof.jpg" width="556" height="194" style="height:auto" alt="放大查看VL53L7CX 测距模块的商品规格" loading="lazy"></a>
+  <figcaption><strong>VL53L7CX 测距模块</strong> · 商品标题同时列出 L7 和 L8，图中选中的是 VL53L7CX。</figcaption>
+</figure>
+<figure class="photo" id="ref-sh-cable">
+  <a href="img/bom/sh-cable.jpg"><img src="img/bom/sh-cable.jpg" width="800" height="269" style="height:auto" alt="放大查看ToF 四芯线的商品规格" loading="lazy"></a>
+  <figcaption><strong>ToF 四芯线</strong> · 选 SH1.0、4P、插头带线。插头接 HAT，散线端焊到测距模块。</figcaption>
+</figure>
+<figure class="photo" id="ref-ph-cable">
+  <a href="img/bom/ph-cable.jpg"><img src="img/bom/ph-cable.jpg" width="556" height="220" style="height:auto" alt="放大查看HAT 与 PDB 三芯线的商品规格" loading="lazy"></a>
+  <figcaption><strong>HAT 与 PDB 三芯线</strong> · 图中可见 PH2.0 3P、24 AWG。下单时另选双头反向、300 mm。</figcaption>
+</figure>
+<figure class="photo" id="ref-microphone-wired">
+  <a href="img/bom/microphone-wired.jpg"><img src="img/bom/microphone-wired.jpg" width="714" height="237" style="height:auto" alt="放大查看带线咪头的商品规格" loading="lazy"></a>
+  <figcaption><strong>带线咪头</strong> · 6050 防水款，直径 6 mm，带 1.25 mm 端子线。图中一份 2 只，够装一台。</figcaption>
+</figure>
+<figure class="photo" id="ref-microphone-bare">
+  <a href="img/bom/microphone-bare.jpg"><img src="img/bom/microphone-bare.jpg" width="704" height="341" style="height:auto" alt="放大查看无引脚咪头的商品规格" loading="lazy"></a>
+  <figcaption><strong>无引脚咪头</strong> · 9.7 × 4.5 mm，商品标称 52 dB。图中一份 5 只，装机取 2 只，需自行焊线。</figcaption>
+</figure>
+<figure class="photo" id="ref-speaker">
+  <a href="img/bom/speaker.jpg"><img src="img/bom/speaker.jpg" width="556" height="405" style="height:auto" alt="放大查看单声道腔体喇叭的商品规格" loading="lazy"></a>
+  <figcaption><strong>单声道腔体喇叭</strong> · 图中上方为 3525，下方为 3020。两款都是 8 Ω、2 W，带 2P 1.25 mm 线。按安装空间选一只。</figcaption>
+</figure>
+<figure class="photo" id="ref-fe-urt2">
+  <a href="img/bom/fe-urt2.jpg"><img src="img/bom/fe-urt2.jpg" width="556" height="225" style="height:auto" alt="放大查看飞特 USB 舵机调试板的商品规格" loading="lazy"></a>
+  <figcaption><strong>飞特 USB 舵机调试板</strong> · 选 FE-URT2-C001 调试板和适配线。配置舵机时接电脑，一块可供多台共用。</figcaption>
+</figure>
+<figure class="photo" id="ref-fan">
+  <a href="img/bom/fan.jpg"><img src="img/bom/fan.jpg" width="720" height="308" style="height:auto" alt="放大查看5 V 涡轮风扇的商品规格" loading="lazy"></a>
+  <figcaption><strong>5 V 涡轮风扇</strong> · 选 20 × 20 × 6 mm、两线、正吹款。商品标题还列有更小尺寸，按选中规格核对。</figcaption>
+</figure>
+<figure class="photo" id="ref-heatsink">
+  <a href="img/bom/heatsink.jpg"><img src="img/bom/heatsink.jpg" width="556" height="181" style="height:auto" alt="放大查看香橙派散热片的商品规格" loading="lazy"></a>
+  <figcaption><strong>香橙派散热片</strong> · 选 Zero 3W 金属小型散热器。装 HAT 前先试叠，检查高度和排线空间。</figcaption>
+</figure>
+<figure class="photo" id="ref-screws">
+  <a href="img/bom/screws.jpg"><img src="img/bom/screws.jpg" width="452" height="288" style="height:auto" alt="放大查看十字盘头自攻螺丝的商品规格" loading="lazy"></a>
+  <figcaption><strong>十字盘头自攻螺丝</strong> · 图中为 GB845 的 M2 × 8 和 M2.3 × 5。舵机和 PDB 的固定螺丝另按机械件表选。</figcaption>
+</figure>
+<figure class="photo" id="ref-grip">
+  <a href="img/bom/grip.jpg"><img src="img/bom/grip.jpg" width="556" height="240" style="height:auto" alt="放大查看背胶防滑硅胶条的商品规格" loading="lazy"></a>
+  <figcaption><strong>背胶防滑硅胶条</strong> · 黑色单面背胶，宽 40 mm、厚 0.5 mm。图中整条长 1 m，可按脚底轮廓裁剪。</figcaption>
+</figure>
+</div>
+
+[返回传感器与声音](#sensors) · [返回机械件](#mechanical) · [查看组装说明](assembly.html)
