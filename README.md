@@ -33,12 +33,13 @@
   </picture></a>
 </p>
 
+> 按[我们查到的公开记录](docs/platform-notes.md)，**DuckBuddy 是国内第一家公开展示香橙派 Zero 3W 版 Microduck 实机行走的团队。**
+>
+> 2026 年 10 月 10 日 23:26，我们把[小白走起来的 11 秒实拍](https://www.bilibili.com/video/BV1c7pG6fEtv/)发上了 B 站。六天前，大家看到它[站稳了](https://www.bilibili.com/video/BV1juHE6vE8E/)。八天后，我们把[这套方案开源](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19)了。
+
 小鸭子每 **20 毫秒**就要调整一次动作。偏偏在它迈出左脚的时候，你喊了它一声。它还得从电机声里听清你的话，分辨你在哪边，再转头找你的脸。
 
 我们保留了[官方 Microduck](https://pollen-robotics.com/microduck/hardware/) 的 50 Hz 控制频率，给小鸭子换上 **8 核 A733 和 4 GB 内存**。走路、离线听懂普通话、用摄像头找人脸，都能在鸭头里完成。[标称 3 TOPS 的 NPU](https://www.allwinnertech.com/index.php?a=index&c=product&id=139&solveid=34) 还给想自己移植视觉模型的开发者留了空间。
-
-**DuckBuddy 是国内首批在香橙派 Zero 3W 上跑通 Microduck 的项目之一。**<br>
-[2026 年 10 月 4 日站稳](https://www.bilibili.com/video/BV1juHE6vE8E/) → [10 月 10 日长距离行走](https://www.bilibili.com/video/BV1c7pG6fEtv/) → [10 月 18 日开源](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19)。
 
 ## 在鸭头和躯干里，各做一块板
 

@@ -33,12 +33,13 @@ On October 28, 2026, Xiaohei wobbled across a seam between two floor tiles. The 
   </picture></a>
 </p>
 
+> Based on the [public records we found](docs/platform-notes.md#english), **DuckBuddy was the first team in China to publicly demonstrate a walking Microduck powered by an Orange Pi Zero 3W.**
+>
+> At 11:26 pm Beijing time on October 10, 2026, we posted [11 seconds of Xiaobai walking](https://www.bilibili.com/video/BV1c7pG6fEtv/) on Bilibili. Six days earlier, we had shown it [standing up](https://www.bilibili.com/video/BV1juHE6vE8E/). Eight days later, we [open-sourced the build](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19).
+
 The duck adjusts its movement every **20 milliseconds**. Call its name just as its left foot leaves the ground. Now it has to pick out your voice over the motors, work out which way to turn and find your face.
 
 We kept the [original Microduck’s](https://pollen-robotics.com/microduck/hardware/) 50 Hz control loop and moved to an **eight-core A733 with 4 GB of memory**. Walking, offline Mandarin recognition and face detection can all run on board. Developers porting their own vision models can target the [NPU rated at 3 TOPS](https://www.allwinnertech.com/index.php?a=index&c=product&id=139&solveid=34).
-
-**DuckBuddy was among the first projects in China to get Microduck walking on the Orange Pi Zero 3W.**<br>
-Follow Xiaobai’s October 2026 progress from [standing on Oct 4](https://www.bilibili.com/video/BV1juHE6vE8E/) to [a long walk on Oct 10](https://www.bilibili.com/video/BV1c7pG6fEtv/) and [the open-source release on Oct 18](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19).
 
 ## Two custom boards inside one duck
 

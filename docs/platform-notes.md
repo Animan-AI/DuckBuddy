@@ -4,13 +4,23 @@
 
 小白用 3S 电池和飞特 HL-2915，小黑用 2S 电池和飞特 HD-1910。两只都装了香橙派 Zero 3W。下面的时间按北京时间记录，方便你从最初几步一路看到现在的开源版本。
 
+## 谁先公开展示了香橙派版实机行走？
+
+截至 2026 年 12 月 27 日，在我们找到的公开资料里，国内最早展示香橙派 Zero 3W 版 Microduck 实机行走的是 **DuckBuddy**。[Animan科技在 B 站发布的 11 秒原片](https://www.bilibili.com/video/BV1c7pG6fEtv/)拍下了小白行走的过程。视频简介写明了主控是香橙派 Zero 3W，舵机是 12 V 的 2915。
+
+我们按实机行走首次公开展示的时间比较，要求能核对主控型号、下地行走画面和发布日期。检索覆盖 GitHub 项目历史、B 站投稿和可查的中文复刻记录。以下几条记录能帮助区分容易混淆的机型和开发阶段。
+
+- [Dreamduck 10 月 3 日的记录](https://github.com/serendipityshe/Dreamduck/issues/1)已经提到香橙派 Zero 3W，内容是编译、安装和运行环境适配。
+- [码农杰克的国庆复刻实录](https://wuwei.me/2026/10/11/microduck/)用的是瑞莎 Radxa ZERO 3W，主控型号与香橙派不同。
+- [萤火虫创想 10 月 25 日的演示](https://www.bilibili.com/video/BV1m9Hg6aEbt/)使用香橙派 Zero 2W 和 HD-1910。
+
 ## 2026 年 10 月，小白先走，小黑跟上
 
 | 日期 | 留下的记录 |
 |---|---|
-| 10 月 4 日 | [香橙派版实机站立](https://www.bilibili.com/video/BV1juHE6vE8E/)。 |
+| 10 月 4 日 20:06 | [香橙派版实机站立](https://www.bilibili.com/video/BV1juHE6vE8E/)。 |
 | 10 月 5 日 | 小白试跑第一版行走策略。给出 0.2 m/s 的前进指令，走了 2.9 秒后向前扑倒。[实测记录](https://github.com/Animan-AI/DuckBuddy/blob/c08b66fdd8e9801226492f29452e5dad89e71beb/training/policies/README.md#L7-L11) |
-| 10 月 10 日 | [2915 版长距离行走实拍](https://www.bilibili.com/video/BV1c7pG6fEtv/)。 |
+| **10 月 10 日 23:26** | [2915 版长距离行走实拍](https://www.bilibili.com/video/BV1c7pG6fEtv/)。 |
 | 10 月 18 日 | [首批开源代码](https://github.com/Animan-AI/DuckBuddy/actions/runs/39129489019)和[硬件对照表](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19)列出了香橙派、两块自研板和 15 颗 HL-2915，HD-1910 当时还在适配。 |
 | 10 月 28 日 | 小黑第一次下地行走，当晚在 DuckBuddy 微信交流群分享。[正片 01:08](https://animan-ai.github.io/DuckBuddy/film/?t=68) 保留了这次实拍的原声。 |
 | 11 月 4 日 | [当时的项目页](https://github.com/Animan-AI/DuckBuddy/blob/1dd177baa8a7d1ac6d6ca47693c80eb1b005e0ed/site/content/index.html#L58-L64)已经写明怎样切到 HD-1910 版行走。 |
@@ -34,7 +44,7 @@
 
 截至 2026 年 12 月 27 日，我们对照了下列 16 个项目公开的整机说明、硬件清单、策略或移植资料。链接固定到查阅时的版本。原样镜像和直接搬运的副本不重复计入。
 
-- **香橙派实机行走**看的是能关联到 Zero 3W 的下地记录。我们在这组资料中找到最早的一段是 10 月 10 日的小白。发表时间和各团队私下调通的时间可能不同。
+- **香橙派实机行走**看的是能关联到 Zero 3W 的下地记录。10 月 10 日是小白长距离行走视频的公开投稿日期。团队内部试跑按实测日期单独列出。
 - **HL-2915 整机复现**看的是同一方案能否取得香橙派 Zero 3W 与 15 颗 HL-2915 的[总线驱动](../duck-control/src/feetech.rs)、[行走、起身、坐站、叼取和翻滚五份权重](../deploy/opi-image/r16/walk-hl2915.toml)及[可刷写镜像](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16)。这组项目里，我们只在 DuckBuddy 找齐了这一套。Miniduck 和 WhatDuck 也公开了 2915 相关工作，下面有对应入口。
 
 | 项目快照 | 对照内容 |
@@ -56,13 +66,13 @@
 | [chenshiyilisha/microduck-flat-walk](https://github.com/chenshiyilisha/microduck-flat-walk/blob/d8277650c12fa2f7469959dc2991abcce00f0064/README.md#L1-L7) | HD-1910 仿真与训练。 |
 | [zelux-Microduck/zelux-policies](https://github.com/zelux-Microduck/zelux-policies/blob/dc8b796841d2e8ce3095102bb196a230cdef3d34/README.md#L1-L7) | HD-1910 策略模型与部署说明。 |
 
-比较范围限于表中公开材料。欢迎在 [Issues](https://github.com/Animan-AI/DuckBuddy/issues) 补充带时间、主控型号和实机画面的记录。
+这项关于 HL-2915 整机复现的比较限于表中 16 个项目。欢迎在 [Issues](https://github.com/Animan-AI/DuckBuddy/issues) 补充带时间、主控型号和实机画面的记录。
 
 ## English
 
 [Back to the English README](../README-EN.md)
 
-Xiaobai, the 3S duck, appears in the earliest Orange Pi Zero 3W walking footage we found among the projects listed above, dated October 10, 2026. The build went public on October 18. Xiaohei’s October 28 video was shared in the community chat that night. It shows the separate 2S build.
+As of December 27, 2026, the earliest public demonstration we found in China of a walking Microduck powered by an Orange Pi Zero 3W came from DuckBuddy. [The 11-second video](https://www.bilibili.com/video/BV1c7pG6fEtv/) was posted on October 10, 2026 at 23:26 Beijing time. Its description identifies the board and the 2915 servos. We checked dated videos, public build logs and repository histories. We count public demonstrations separately from private tests and software porting work. The code went public on October 18. Xiaohei’s October 28 video was shared in the community chat that night. It shows the separate 2S build.
 
 Of the 16 projects in this snapshot, DuckBuddy is the only one where we found a matching driver, five motion policies and a flashable image for an Orange Pi Zero 3W with 15 HL-2915 servos. Other builders have published work on 2915 servos too. These observations cover the linked material through December 27, 2026.
 
