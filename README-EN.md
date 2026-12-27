@@ -35,9 +35,9 @@ On October 28, 2026, Xiaohei wobbled across a seam between two floor tiles. The 
 
 > Based on the [public records we found](docs/platform-notes.md#english), **DuckBuddy was the first team in China to publicly demonstrate a walking Microduck powered by an Orange Pi Zero 3W.**
 >
-> - **Oct 4, 2026** · Xiaobai stood steady. [Watch the demo](https://www.bilibili.com/video/BV1juHE6vE8E/)
-> - **Oct 10, 2026** · Xiaobai was walking. [Watch the 11-second clip on Bilibili](https://www.bilibili.com/video/BV1c7pG6fEtv/)
-> - **Oct 18, 2026** · We open-sourced DuckBuddy. [See the original release](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19)
+> - **Oct 4, 2026** · [Xiaobai stands](https://www.bilibili.com/video/BV1juHE6vE8E/ "Bilibili · Xiaobai standing")
+> - **Oct 10, 2026** · [Xiaobai walks (11s)](https://www.bilibili.com/video/BV1c7pG6fEtv/ "Bilibili · Walking demo")
+> - **Oct 18, 2026** · [DuckBuddy goes open source](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19 "GitHub · Original build")
 
 The duck adjusts its movement every **20 milliseconds**. Call its name just as its left foot leaves the ground. Now it has to pick out your voice over the motors, work out which way to turn and find your face.
 

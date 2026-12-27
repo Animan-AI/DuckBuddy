@@ -35,9 +35,9 @@
 
 > 按[我们查到的公开记录](docs/platform-notes.md)，**DuckBuddy 是国内第一家公开展示香橙派 Zero 3W 版 Microduck 实机行走的团队。**
 >
-> - **2026.10.04**　小白站稳了。[看站立实拍](https://www.bilibili.com/video/BV1juHE6vE8E/)
-> - **2026.10.10**　小白走起来了。[看 B 站 11 秒实拍](https://www.bilibili.com/video/BV1c7pG6fEtv/)
-> - **2026.10.18**　DuckBuddy 正式开源。[看首版方案](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19)
+> - **2026.10.04**　[小白站稳了](https://www.bilibili.com/video/BV1juHE6vE8E/ "B 站 · 小白站立实拍")
+> - **2026.10.10**　[小白走起来了（11 秒）](https://www.bilibili.com/video/BV1c7pG6fEtv/ "B 站 · 小白长距离行走实拍")
+> - **2026.10.18**　[DuckBuddy 正式开源](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19 "GitHub · 首版方案")
 
 小鸭子每 **20 毫秒**就要调整一次动作。偏偏在它迈出左脚的时候，你喊了它一声。它还得从电机声里听清你的话，分辨你在哪边，再转头找你的脸。
 
