@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>从一束电流到第一步 · DuckBuddy</title>
+<meta name="description" content="DuckBuddy 首支正式宣传片。用 1 分 57 秒，从自研电路板看到小黑第一次跨过地砖缝。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://animan-ai.github.io/DuckBuddy/film/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="DuckBuddy｜从一束电流到第一步">
+<meta property="og:description" content="一只开源双足机器鸭的诞生。从自研 PCB、香橙派和飞特舵机，到客厅里的第一步。">
+<meta property="og:image" content="https://animan-ai.github.io/DuckBuddy/film/share.jpg">
+<meta property="og:video" content="https://animan-ai.github.io/DuckBuddy/film/duckbuddy.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<link rel="stylesheet" href="film.css">
+<script defer src="film.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="wordmark" href="../" aria-label="DuckBuddy">
+      <svg width="36" height="32" viewBox="0 0 36 32" fill="none" aria-hidden="true">
+        <path d="M3 23V16a15 14 0 0 1 30 0v7Z" fill="#0b1e2e" stroke="#aff3e2" stroke-width="2.5"/>
+        <path d="M4 28h28" stroke="#ffb330" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="16" cy="14" r="5.2" stroke="#ffb330" stroke-width="3"/>
+        <path d="M25 14h3" stroke="#aff3e2" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      DuckBuddy
+    </a>
+    <nav>
+      <a class="project" href="../" data-en="Project">项目主页</a>
+      <a href="https://github.com/Animan-AI/DuckBuddy">GitHub <span aria-hidden="true">↗</span></a>
+      <a id="language" href="?lang=en" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="headline">
+    <div>
+      <p class="kicker"><i></i><span data-en="THE OFFICIAL FILM">首支正式宣传片</span><span class="length">01:57</span></p>
+      <h1 data-en="From a pulse to a first step">从一束电流到第一步</h1>
+    </div>
+    <a class="download" href="duckbuddy.mp4" download="DuckBuddy-First-Steps-1080p.mp4">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+      <span data-en="Download MP4">下载正片</span><span>1080p · 45.6 MB</span>
+    </a>
+  </div>
+
+  <div class="screening">
+    <div class="screen">
+      <div class="stage">
+        <video id="film" controls playsinline preload="none" poster="poster.jpg" width="1920" height="1080" aria-label="DuckBuddy 从一束电流到第一步">
+          <source src="duckbuddy.mp4" type="video/mp4">
+          <track kind="captions" src="zh.vtt" srclang="zh" label="中文">
+          <track kind="captions" src="en.vtt" srclang="en" label="English">
+          <a href="duckbuddy.mp4" download>下载 MP4 / Download MP4</a>
+        </video>
+        <button type="button" class="start" hidden>
+          <span class="intro">
+            <span class="name">DuckBuddy</span>
+            <span class="deck" data-en="An open-source robot duck">开源双足机器鸭</span>
+            <span class="play"><svg viewBox="0 0 16 18" width="15" height="16" aria-hidden="true"><path d="M1 2Q1 0 3 1L15 8Q16 9 15 10L3 17Q1 18 1 16Z" fill="currentColor"/></svg><span id="action" data-en="Play film">播放正片</span></span>
+          </span>
+        </button>
+      </div>
+      <p class="problem" role="alert" hidden><span data-en="If playback fails, ">如果播放遇到问题，</span><a href="https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/site/film/duckbuddy.mp4" data-en="download the film from GitHub.">请从 GitHub 下载视频。</a></p>
+      <p class="listen"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 10v4m5-9v14m5-16v18m5-14v10m5-7v4"/></svg><span data-en="Turn up the sound at 01:08 to hear Xiaohei take its first steps across the tiles.">记得开声音。到 01:08，听听小黑踩在地砖上的脚步声。</span></p>
+    </div>
+    <aside class="chapters" aria-labelledby="chap-title" hidden>
+      <h2 id="chap-title" data-en="Chapters">跳到你想看的地方</h2>
+      <ol id="chapters"></ol>
+    </aside>
+  </div>
+
+  <section class="after">
+    <div>
+      <p class="kicker" data-en="A NOTE FROM ANIMAN">来自 Animan</p>
+      <h2 data-en="A 13-second first walk.">小黑第一次走路，拍了 13 秒。</h2>
+    </div>
+    <div class="story">
+      <p data-en="On October 28, 2026, I shared Xiaohei’s first walk with the DuckBuddy group. The little black duck wobbled across a seam between two floor tiles. I kept the sound of those green feet in the film.">2026 年 10 月 28 日晚上，我把小黑第一次走路的视频发到了 DuckBuddy 交流群。那双绿色的小脚还有点抖，晃晃悠悠跨过了一道地砖缝。我把那几步的声音留在了正片里。</p>
+      <p data-en="Starting with Pollen Robotics’ Microduck, we designed two boards for Orange Pi Zero 3W and trained separate policies for two families of Feetech servos. The project includes printable parts, a calibration workbench, simulation models and the policies.">从 Pollen Robotics 的 Microduck 出发，我们为香橙派 Zero 3W 设计了两块电路板，给两种飞特舵机分别训练了动作。打印件、装机工作台、仿真模型和动作策略都在仓库里。</p>
+      <div class="links">
+        <a href="https://github.com/Animan-AI/DuckBuddy" id="repository" data-en="Explore the code ↗">看源代码 ↗</a>
+        <a href="../workbench.html" data-en="Build a duck (中文) →">跟着图解装一只 →</a>
+      </div>
+    </div>
+  </section>
+
+  <details>
+    <summary data-en="Footage, simulation and credits">实拍、仿真与制作说明</summary>
+    <p data-en="The October 28 video was shared in the DuckBuddy group. From 01:08 to 01:43 the film shows real robots. The spoken requests and responses have been edited for time. The HD-1910 gait at 00:29 is a simulation. Greeting family and finding keys are development ideas.">10 月 28 日的视频当晚在 DuckBuddy 交流群公开展示。01:08–01:43 是实机片段，剪辑缩短了部分口令与动作之间的等待。00:29 的 HD-1910 步态为仿真回放，片尾认出家人和寻找钥匙是二次开发构想。</p>
+    <p data-en="Film by Animan. DuckBuddy is an independent community project based on Microduck by Pollen Robotics. The face animation uses the MediaPipe canonical face mesh. The soundtrack and electronic effects were created for the film using Sound.">影片由 Animan 制作。DuckBuddy 是基于 Pollen Robotics 的 Microduck 开发的独立社区项目。人脸动画参考 MediaPipe 标准面部网格。配乐和电子音效使用 Sound 为本片创作。</p>
+    <p><a href="https://github.com/Animan-AI/DuckBuddy/blob/main/docs/film.md" data-en="Credits and technical notes ↗">素材署名与技术说明 ↗</a></p>
+  </details>
+</main>
+<footer>DuckBuddy &nbsp; / &nbsp; Animan <a href="../" data-en="Back to the project →">返回项目主页 →</a></footer>
+</body>
+</html>

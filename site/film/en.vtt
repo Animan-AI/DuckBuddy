@@ -1,0 +1,123 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.500
+How far can a pulse of electricity travel?
+
+00:00:03.800 --> 00:00:07.300
+[Electronic pulses and mechanical clicks]
+
+00:00:07.600 --> 00:00:11.000
+Our own four-layer PCB
+
+00:00:11.300 --> 00:00:15.200
+Head board (HAT)
+Audio, sensors and the servo bus
+
+00:00:15.600 --> 00:00:18.180
+Orange Pi Zero 3W · Allwinner A733
+
+00:00:18.200 --> 00:00:20.100
+Microduck reference board · Radxa ZERO 3W
+RK3566 · Four Cortex-A55 cores
+
+00:00:20.140 --> 00:00:24.170
+DuckBuddy · Orange Pi Zero 3W
+A733 · 2 × A76 + 6 × A55 · 3 TOPS NPU
+
+00:00:24.470 --> 00:00:25.800
+Power distribution and IMU in the body
+Expansion board in the head
+
+00:00:25.910 --> 00:00:29.380
+Orange Pi Zero 3W and 15 Feetech HD-1910 servos · 2S
+
+00:00:29.420 --> 00:00:32.710
+HD-1910 gait simulation · Walking policy 9497
+
+00:00:32.760 --> 00:00:35.770
+The default r16 build has five policies.
+Walk, get up, sit or stand, pick up, and roll.
+
+00:00:36.000 --> 00:00:38.900
+15 Feetech HL-2915 servos · 3S
+
+00:00:39.150 --> 00:00:45.450
+Open-source launch · October 18, 2026
+An early Orange Pi and HL-2915 build in China
+
+00:00:46.000 --> 00:00:49.300
+[The camera dives through the lens.]
+
+00:00:49.540 --> 00:00:52.450
+YuNet face detection
+Spot a face and turn toward it.
+
+00:00:52.500 --> 00:00:55.130
+“Xiaolan!” Two microphones locate the speaker.
+
+00:00:55.170 --> 00:00:57.460
+GTCRN neural denoising
+The same call before and after processing
+
+00:00:57.500 --> 00:00:59.960
+SenseVoice offline speech recognition
+“Doudou, turn around.”
+
+00:01:00.000 --> 00:01:02.550
+Energy, mood and curiosity shape behavior.
+Look around when curious. Rest when tired.
+
+00:01:03.240 --> 00:01:04.320
+[The synth fades into plucked strings.]
+
+00:01:04.400 --> 00:01:07.870
+DuckBuddy
+
+00:01:08.070 --> 00:01:11.400
+[Footsteps] Xiaohei’s first walk · October 28, 2026
+Orange Pi Zero 3W and 15 HD-1910 servos
+
+00:01:11.510 --> 00:01:14.960
+Shared in the DuckBuddy WeChat group that evening.
+
+00:01:15.200 --> 00:01:17.220
+I’m over here, Xiaolan.
+
+00:01:17.400 --> 00:01:18.860
+[Xiaolan replies] Huh?
+
+00:01:19.600 --> 00:01:21.060
+Doudou, turn around.
+
+00:01:21.100 --> 00:01:22.020
+[Doudou replies] Okay!
+
+00:01:22.070 --> 00:01:26.400
+[Servos whir as Doudou turns.]
+
+00:01:26.500 --> 00:01:27.140
+Sit down.
+
+00:01:27.340 --> 00:01:28.800
+[Doudou replies] Sure!
+
+00:01:29.000 --> 00:01:32.480
+Walking on two feet
+
+00:01:32.500 --> 00:01:36.480
+Switching to skates
+
+00:01:36.500 --> 00:01:42.950
+A three-duck forward-roll relay
+
+00:01:43.050 --> 00:01:46.960
+Project idea 1 · Recognize a family member
+and greet them at the door.
+
+00:01:47.050 --> 00:01:50.960
+Project idea 2 · Navigate the room
+and find the keys by the sofa.
+
+00:01:51.100 --> 00:01:57.000
+DuckBuddy · An open-source bipedal robot duck
+HD-1910 (2S) and HL-2915 (3S) · github.com/Animan-AI/DuckBuddy
