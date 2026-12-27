@@ -9,9 +9,9 @@
   <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en"><b>Play film</b></a> · <a href="https://animan-ai.github.io/DuckBuddy/">Project</a> · <a href="https://animan-ai.github.io/DuckBuddy/bom.html">Parts</a> · <a href="https://animan-ai.github.io/DuckBuddy/workbench.html"><b>Build</b></a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16">r16</a> · <a href="README.md">中文</a>
 </p>
 
-**DuckBuddy** is an open-source, two-legged robot duck you can build yourself. Call Xiaolan’s name and it turns to find you. Ask Doudou to sit and it answers “Okay!”, then stretches its feet out in front.
+**DuckBuddy** is an open-source bipedal robot duck you can build at home. Three ducks taking turns doing forward rolls might steal the show. Our favorite moment is quieter. Someone calls “Xiaolan!” and the little blue duck tilts its head and says [“Huh?”](https://animan-ai.github.io/DuckBuddy/film/?lang=en&t=75)
 
-We started with [Pollen Robotics’ Microduck](https://github.com/pollen-robotics/microduck). Inside a body about 25 cm tall, we fitted an **Orange Pi Zero 3W, two boards we designed and 15 Feetech servos**. The 2S and 3S builds share a system image, each with five motion policies trained for its hardware.
+Starting with [Microduck by Pollen Robotics](https://github.com/pollen-robotics/microduck), we fitted an **Orange Pi Zero 3W, two custom circuit boards and 15 Feetech servos** into a body about 25 cm tall. Print files and motion policies are here for both HD-1910 and HL-2915 builds. You get to name the next duck.
 
 <p align="center">
   <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=68"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/film/step.jpg"><img src="docs/media/film/step.gif" width="32%" alt="Xiaohei walks across a tile joint"></picture></a>
@@ -24,6 +24,22 @@ We started with [Pollen Robotics’ Microduck](https://github.com/pollen-robotic
 On October 28, 2026, Xiaohei wobbled across a seam between two floor tiles. The clip we shared with the DuckBuddy group that night was just 13 seconds long. We kept the sound of those green feet in the film.<br>
 [Download the film · 1080p MP4](https://animan-ai.github.io/DuckBuddy/film/duckbuddy.mp4) · [Film notes and credits](docs/film.md#film-notes) · [Earlier voice sequence demo](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/docs/media/demo.mp4)
 
+## Why Orange Pi? We wanted it to hear you mid-stride
+
+<p align="center">
+  <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=15.5"><picture>
+    <source media="(max-width: 620px)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/showcase/compute-en-mobile.jpg">
+    <img src="docs/media/showcase/compute-en.jpg" width="100%" alt="Hardware comparison. Microduck has an RK3566, four A55 cores, 1 GB of memory and a 1 TOPS NPU. DuckBuddy uses an A733 with two A76 and six A55 cores, 4 GB and a 3 TOPS NPU. Watch the animation.">
+  </picture></a>
+</p>
+
+The duck adjusts its movement every **20 milliseconds**. Call its name just as its left foot leaves the ground. Now it has to pick out your voice over the motors, work out which way to turn and find your face.
+
+We kept the [original Microduck’s](https://pollen-robotics.com/microduck/hardware/) 50 Hz control loop and moved to an **eight-core A733 with 4 GB of memory**. Walking, offline Mandarin recognition and face detection can all run on board. Developers porting their own vision models can target the [NPU rated at 3 TOPS](https://www.allwinnertech.com/index.php?a=index&c=product&id=139&solveid=34).
+
+**DuckBuddy was among the first projects in China to get Microduck walking on the Orange Pi Zero 3W.**<br>
+Follow Xiaobai’s October 2026 progress from [standing on Oct 4](https://www.bilibili.com/video/BV1juHE6vE8E/) to [a long walk on Oct 10](https://www.bilibili.com/video/BV1c7pG6fEtv/) and [the open-source release on Oct 18](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19).
+
 ## Two custom boards inside one duck
 
 [![The HAT in the head handles audio, ranging and the servo bus. The PDB in the body distributes power and reports orientation. Watch the assembly.](docs/media/showcase/boards-en.jpg)](https://animan-ai.github.io/DuckBuddy/film/?lang=en&t=39)
@@ -32,11 +48,22 @@ On October 28, 2026, Xiaohei wobbled across a seam between two floor tiles. The 
 
 **In the body**, the PDB routes power and data to three branches with five servos each, one for each leg and one for the head. We made the IMU the **16th bus device, ID 200**. The computer reads joint positions and body orientation on the same 500 kbps bus. `robotd` updates motion targets 50 times a second.
 
-**On the computer**, we moved from the reference board’s [quad-core RK3566](https://docs.radxa.com/en/zero/zero3) to an [Allwinner A733](https://www.allwinnertech.com/index.php?a=index&c=product&id=139&solveid=34) with two Cortex-A76 cores, six Cortex-A55 cores and 4 GB of board memory. Speech recognition and motion inference run locally. The chip’s **3 TOPS NPU** is available to developers porting vision models.
-
 We publish the [electrical interfaces](docs/hardware/INTERFACE-CN.md), [wiring photos](https://animan-ai.github.io/DuckBuddy/assembly.html#pdb-hat-wiring) and [IMU firmware](firmware/imu-feetech/README.md). PCB production files are private. You can build to the documented interfaces or ask the maintainers about assembled boards.
 
-## Two servo families, ten trained policies
+## How 15 HL-2915 servos learned to do a forward roll
+
+<p align="center">
+  <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=35.8"><picture>
+    <source media="(max-width: 620px)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/showcase/hl2915-en-mobile.jpg">
+    <img src="docs/media/showcase/hl2915-en.jpg" width="100%" alt="The 3S build uses 15 Feetech HL-2915 servos. Find the driver, training recipes, five motion policies and a flashable system image here. Watch the assembly.">
+  </picture></a>
+</p>
+
+On our first walking policy, Xiaobai could stand perfectly still. We asked for 0.2 m/s forward and [2.9 seconds later, down it went](https://github.com/Animan-AI/DuckBuddy/blob/c08b66fdd8e9801226492f29452e5dad89e71beb/training/policies/README.md#L7-L11). We took the friction and play in those gears back to simulation and kept training. Today the ducks can do [forward rolls in relay](https://animan-ai.github.io/DuckBuddy/film/?lang=en&t=96.5).
+
+Of the [16 public projects we reviewed](docs/platform-notes.md#english), **DuckBuddy was the only one** where we found a matching bus driver, five trained motion policies and a [flashable OS image](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16) for an **Orange Pi Zero 3W with 15 HL-2915 servos on 3S**.
+
+### Building with HD-1910? Xiaohei gets five policies too
 
 Xiaohei and Xiaobai taught us why the details of a servo matter. A current reading of 100 means **65 mA** on the HD-1910 and **650 mA** on the HL-2915. We adapted the [bus driver](duck-control/src/feetech.rs), tuned [joint gains on hardware](deploy/opi-image/r16/duck-model) and trained policies in simulation using a model of each body and actuator.
 
@@ -52,7 +79,7 @@ Xiaohei and Xiaobai taught us why the details of a servo matter. A current readi
 | Pick up | [8497](training/policies/hd1910_m6_ground-pick_8497.onnx) | [8200](training/policies/hl2915_tissue_contact_8200.onnx) |
 | Forward roll | [11497](training/policies/hd1910_m6_roulade_11497.onnx) | [13200](training/policies/hl2915_leg_drive_v2_13200.onnx) |
 
-The numbers link to the ONNX files shipped in r16. Calibration, mass and floor surface affect how a physical build performs. Skating requires separate feet. The family greeting and key search at the end of the film are project ideas.
+The numbers link to the ONNX files shipped in r16. Calibration, mass and floor surface affect how a physical build performs. [Skating](https://animan-ai.github.io/DuckBuddy/film/?lang=en&t=92.5) requires separate feet.
 
 > **Before connecting a battery, match the servo model and HAT version.** Use only a standard 2S LiPo for HD-1910. A software setting cannot change a board’s voltage rating. [Check the parts list](https://animan-ai.github.io/DuckBuddy/bom.html#battery).
 
@@ -73,7 +100,35 @@ The numbers link to the ONNX files shipped in r16. Calibration, mass and floor s
 - **Following an instruction offline.** [GTCRN and SenseVoice](tools/voiced/hearing.py) clean up the sound and transcribe Mandarin on the board. The film visualizes the same recording of “Doudou, turn around” before and after denoising.
 - **Looking around on its own.** Curiosity, energy and mood evolve in the [life layer](tools/lifed/core.py). The [attention system](tools/lifed/attention.py) remembers where the duck just looked and weighs new sounds, moving objects and places it hasn’t inspected lately. When tired, it rests.
 
-On the same network, open `http://<robot-ip>:8088` on your phone to steer, turn the head independently, see the camera feed, take pictures, check all 15 joints or change your duck’s name and voice. Open-ended chat, image questions and online speech synthesis require configured services. [Console source](deploy/opi-image/r16/console/) · [Model and voice setup](https://animan-ai.github.io/DuckBuddy/tutorial.html#online-model)
+## See your home from ten inches off the floor
+
+<p align="center">
+  <a href="docs/media/showcase/console-desk.jpg"><picture>
+    <source media="(max-width: 620px)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/showcase/console-en-mobile.jpg">
+    <img src="docs/media/showcase/console-en.jpg" width="100%" alt="The r16 web console in demo mode. Dual joysticks, chat, 15-joint monitoring and personality settings. Open the desktop cockpit.">
+  </picture></a>
+</p>
+
+Connect your phone to the same network as the duck and open `http://<robot-ip>:8088`. Walk it up to the sofa, tilt its head up and take a picture of yourself. You’ll be surprised how tall you look.
+
+- **Take the controls.** One joystick steers the duck. The other turns its head. Open the [camera preview](docs/media/showcase/console-desk.jpg) to see where it’s going and take a photo.
+- **Give it a personality.** Pick a name, describe its character and switch between speech and quacks. Open-ended chat, visual questions and online speech synthesis need [additional services](https://animan-ai.github.io/DuckBuddy/tutorial.html#online-model).
+- **Check how it’s doing.** See the battery level, compare knee temperatures and check all 15 joints. The screenshots show the [r16 web console](deploy/opi-image/r16/console/) running in demo mode.
+
+## Next, a small favor
+
+<p align="center">
+  <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=103"><picture>
+    <source media="(max-width: 620px)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/showcase/roadmap-en-mobile.jpg">
+    <img src="docs/media/showcase/roadmap-en.jpg" width="100%" alt="Concept frames for a future errand. Doudou hears a change of plan, searches by the sofa and carries the cloth back. The full sequence is a development goal.">
+  </picture></a>
+</p>
+
+**The r16 duck can already reach down and pick things up. We want it to remember who asked for the delivery.** Our next challenge is getting a little red cloth from the sofa to your feet.
+
+That means bringing on-device vision, indoor mapping, navigation and long-term memory together. If you change your mind mid-walk, the duck should listen. If someone moved the cloth, it should look again. And when it makes it back to you, it should check that you actually got it.
+
+The full errand and the [family recognition and key search at the end of the film](https://animan-ai.github.io/DuckBuddy/film/?lang=en&t=103) are development goals. Today r16 can locate a face. Identifying individual family members is on the roadmap.
 
 ## Build your own DuckBuddy
 
@@ -129,7 +184,7 @@ flowchart LR
 
 ## Join the community
 
-[Open an issue](https://github.com/Animan-AI/DuckBuddy/issues) with your build and steps to reproduce a problem, or follow the [contribution guide](CONTRIBUTING.md). Current areas of work include gait tuning, skating, on-device vision and indoor navigation.
+[Open an issue](https://github.com/Animan-AI/DuckBuddy/issues) with your build and steps to reproduce a problem, or follow the [contribution guide](CONTRIBUTING.md). If your duck has taken its first steps, we’d love to see those few seconds of footage.
 
 <details>
 <summary>DuckBuddy on WeChat</summary>
