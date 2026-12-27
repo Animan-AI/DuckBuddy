@@ -1,282 +1,145 @@
-<h1 align="center">DuckBuddy</h1>
-
-<p align="center"><b>An open-source embodied AI robot duck — it walks, hears, sees, and has a life of its own.</b></p>
-
-<p align="center">🦆 <b>Make DuckBuddy your real-life buddy duck.</b> <i>让 DuckBuddy 成为你真正的生活伙伴鸭。</i></p>
-
 <p align="center">
-<a href="https://github.com/Animan-AI/DuckBuddy/actions/workflows/ci.yml"><img src="https://github.com/Animan-AI/DuckBuddy/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0">
-<img src="https://img.shields.io/badge/board-Orange%20Pi%20Zero%203W-orange" alt="Orange Pi Zero 3W">
-<img src="https://img.shields.io/badge/servos-HL--2915%20(3S)%20%7C%20HD--1910%20(2S)-green" alt="Feetech HL-2915 / HD-1910">
+  <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en"><picture>
+    <source media="(max-width: 560px)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/film/cover-mob-en.jpg">
+    <img src="docs/media/film/cover-en.jpg" width="100%" alt="DuckBuddy, an open-source bipedal robot duck. Play From a Pulse to a First Step, 1 minute 57 seconds.">
+  </picture></a>
 </p>
 
-<p align="center">🌐 <a href="https://animan-ai.github.io/DuckBuddy/"><b>Project page</b></a> (in Chinese): <a href="https://animan-ai.github.io/DuckBuddy/bom.html">BOM</a> · <a href="https://animan-ai.github.io/DuckBuddy/assembly.html">assembly</a> · <a href="https://animan-ai.github.io/DuckBuddy/tutorial.html">getting started</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16">r16 system image</a> · <a href="https://github.com/Animan-AI/DuckBuddy/tree/main/deploy/opi-image/r16">Rebuild &amp; upgrade r16</a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r14">r14 archive</a></p>
+<p align="center">
+  <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en"><b>Play film</b></a> · <a href="https://animan-ai.github.io/DuckBuddy/">Project</a> · <a href="https://animan-ai.github.io/DuckBuddy/bom.html">Parts</a> · <a href="https://animan-ai.github.io/DuckBuddy/workbench.html"><b>Build</b></a> · <a href="https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16">r16</a> · <a href="README.md">中文</a>
+</p>
 
-<p align="center"><b>Assembly and calibration manual for both r16 variants (61 pages, Chinese)</b> · <a href="https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/site/downloads/duckbuddy-r16-assembly-guide.pdf">Download PDF</a> · <a href="https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/site/downloads/duckbuddy-r16-assembly-guide.docx">Editable Word document</a></p>
+**DuckBuddy** is an open-source, two-legged robot duck you can build yourself. Call Xiaolan’s name and it turns to find you. Ask Doudou to sit and it answers “Okay!”, then stretches its feet out in front.
 
-<p align="center"><a href="README.md">中文</a> | English</p>
+We started with [Pollen Robotics’ Microduck](https://github.com/pollen-robotics/microduck). Inside a body about 25 cm tall, we fitted an **Orange Pi Zero 3W, two boards we designed and 15 Feetech servos**. The 2S and 3S builds share a system image, each with five motion policies trained for its hardware.
 
-https://github.com/user-attachments/assets/7dd5c290-7b48-4f87-a991-7aab6c25632f
+<p align="center">
+  <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=68"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/film/step.jpg"><img src="docs/media/film/step.gif" width="32%" alt="Xiaohei walks across a tile joint"></picture></a>
+  <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=75"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/film/listen.jpg"><img src="docs/media/film/listen.gif" width="32%" alt="Xiaolan turns toward the person calling"></picture></a>
+  <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=96.5"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Animan-AI/DuckBuddy/main/docs/media/film/roll.jpg"><img src="docs/media/film/roll.gif" width="32%" alt="The last leg of the three-duck forward-roll relay"></picture></a>
+</p>
 
-<p align="center"><sub>A string of spoken instructions, done one move after another (recorded on the robot, 2026-10-17; it has sound — unmute the player).</sub></p>
+<p align="center"><a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=68">01:08 Steps</a> · <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=75">01:15 Turn</a> · <a href="https://animan-ai.github.io/DuckBuddy/film/?lang=en&amp;t=96.5">01:36 Roll</a></p>
 
-<details>
-<summary>📱 No video in the GitHub app? Open the GIF</summary>
+On October 28, 2026, Xiaohei wobbled across a seam between two floor tiles. The clip we shared with the DuckBuddy group that night was just 13 seconds long. We kept the sound of those green feet in the film.<br>
+[Download the film · 1080p MP4](https://animan-ai.github.io/DuckBuddy/film/duckbuddy.mp4) · [Film notes and credits](docs/film.md#film-notes) · [Earlier voice sequence demo](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/docs/media/demo.mp4)
 
-<p align="center"><img src="docs/media/demo.gif" width="480" alt="Demo GIF (3× speed)"></p>
+## Two custom boards inside one duck
 
-<p align="center"><sub>3× speed, no sound. The full video: <a href="https://github.com/Animan-AI/DuckBuddy/raw/main/docs/media/demo.mp4">download demo.mp4</a> (5.7 MB), or open this page in a browser.</sub></p>
+[![The HAT in the head handles audio, ranging and the servo bus. The PDB in the body distributes power and reports orientation. Watch the assembly.](docs/media/showcase/boards-en.jpg)](https://animan-ai.github.io/DuckBuddy/film/?lang=en&t=39)
 
-</details>
+**In the head**, our HAT stacks onto an Orange Pi Zero 3W. It supplies 5 V to the computer and connects the dual microphones, speaker, 8×8 ToF sensor and servo bus. On the faceplate, the IMX219 camera connects over MIPI CSI beside the ToF window.
 
-This is not just another robot duck. DuckBuddy brings **motion, perception, voice and a life layer** together
-in one open system that you can **build and improve** — and all of it runs on the robot itself, without a
-phone or the cloud.
+**In the body**, the PDB routes power and data to three branches with five servos each, one for each leg and one for the head. We made the IMU the **16th bus device, ID 200**. The computer reads joint positions and body orientation on the same 500 kbps bus. `robotd` updates motion targets 50 times a second.
 
-<sub>DuckBuddy is built on [Pollen Robotics' Microduck](https://github.com/pollen-robotics/microduck). It is an independent community project, **not** affiliated with or endorsed by Pollen Robotics; "Microduck" is their name for their robot. See [NOTICE](NOTICE).</sub>
+**On the computer**, we moved from the reference board’s [quad-core RK3566](https://docs.radxa.com/en/zero/zero3) to an [Allwinner A733](https://www.allwinnertech.com/index.php?a=index&c=product&id=139&solveid=34) with two Cortex-A76 cores, six Cortex-A55 cores and 4 GB of board memory. Speech recognition and motion inference run locally. The chip’s **3 TOPS NPU** is available to developers porting vision models.
 
-## What makes DuckBuddy special?
+We publish the [electrical interfaces](docs/hardware/INTERFACE-CN.md), [wiring photos](https://animan-ai.github.io/DuckBuddy/assembly.html#pdb-hat-wiring) and [IMU firmware](firmware/imu-feetech/README.md). PCB production files are private. You can build to the documented interfaces or ask the maintainers about assembled boards.
 
-- 🦆 **Full dual-platform motion** — Supports both **Feetech HL-2915 (3S)** and **HD-1910 (2S)** with hardware-verified policies for **walking, supine/prone stand-up, sit/stand, contact ground-pick, and forward roll**. The 50 Hz `robotd` loop adds 1:1 direct standing head control, staged seated rest (`head_pitch` → `neck_pitch`), and fall, thermal, battery, and deadman guards
-- 🕹️ **4-tab web console (`:8088`)** — Runs on desktop or phone with walking & dedicated head-look joysticks, 16 expressions & duck sounds, live camera preview & HD photos, per-servo telemetry for all 15 joints, and live persona / LLM / TTS settings
-- 👂 **Hearing** — Offline speech recognition (SenseVoice) with denoising and voice detection; two microphones in the head tell which side a voice came from, so it turns to look when you call it
-- 👀 **Vision** — Notices faces and motion; supports phone hotspot Wi-Fi setup and Wi-Fi QR scan; "what is this?" answered by a multimodal model when online
-- 🧭 **Autonomy & life layer** — Plans and runs spoken action sequences; tracks drives, moods, and thermal budgets; switches cleanly between duck-speak and TTS voices, with name and character editable live in the web console
+## Two servo families, ten trained policies
 
-## Architecture
+Xiaohei and Xiaobai taught us why the details of a servo matter. A current reading of 100 means **65 mA** on the HD-1910 and **650 mA** on the HL-2915. We adapted the [bus driver](duck-control/src/feetech.rs), tuned [joint gains on hardware](deploy/opi-image/r16/duck-model) and trained policies in simulation using a model of each body and actuator.
 
-One picture of how it fits together: **perception** (hearing, vision, distance) reports events to the
-**life layer**, `lifed`, which decides where to look, what to do and what to say, and hands its intents to
-**robotd**, the only process that drives the servos. The gamepad outranks `lifed`. Online, `lifed` asks a
-**brain server** (a multimodal LLM) through an frp tunnel; offline, its own small brain answers. Every
-service runs on its own on the Orange Pi and they talk JSON over local Unix sockets.
-
-<p align="center"><img src="docs/media/arch-software-en.png" width="900" alt="Software architecture"></p>
-
-<details>
-<summary>For developers: the editable Mermaid diagram</summary>
-
-```mermaid
-flowchart TB
-  subgraph ROBOT["On the robot · Orange Pi (Linux)"]
-    subgraph SENSE["Senses"]
-      VOICED["voiced · Python<br/>denoise · VAD · SenseVoice offline ASR<br/>sound direction from two mics"]
-      VISIOND["visiond · Python + duckcam<br/>faces (YuNet) · motion · Wi-Fi QR · photos"]
-      TOFD["tofd · Rust<br/>8×8 ranging"]
-    end
-    LIFED["lifed · Python · the life layer<br/>states · drives and moods · attention<br/>missions · offline small brain · head · voice prompts"]
-    PERSONA[("persona JSON<br/>name · character · voice")]
-    DUCKWEB["duckweb · Python<br/>phone page :8088"]
-    PADD["padd · Rust<br/>Xbox pad"]
-    ROBOTD["robotd · Rust · 50 Hz<br/>ONNX policies: walk · stand up · sit · roll<br/>safety: falls · heat · battery · deadman"]
-  end
-  HW["15 servos · IMU · speaker"]
-  BRAIN["duckbrain · GPU server (optional)<br/>multimodal LLM: talk · look · judge"]
-  TRAIN["Training · GPU<br/>mjlab · BAM actuator identification"]
-
-  VOICED -- "calls / speech (with direction)" --> LIFED
-  VISIOND -- "faces · motion · QR codes" --> LIFED
-  TOFD -- "distance ahead" --> LIFED
-  TOFD -- "someone close" --> VISIOND
-  LIFED -- "watch · scan · snap" --> VISIOND
-  PERSONA -.-> VOICED
-  PERSONA -.-> LIFED
-  DUCKWEB <-- "state · volume · missions" --> LIFED
-  LIFED -- "JSON-RPC: move · skills · head · sounds · rest" --> ROBOTD
-  ROBOTD -- "pose · temperatures · battery · odometry" --> LIFED
-  PADD -- "JSON-RPC: driving" --> ROBOTD
-  ROBOTD -- "Feetech bus · 500 kbps" --> HW
-  LIFED <-. "frp tunnel: talk · look" .-> BRAIN
-  PERSONA -.-> BRAIN
-  TRAIN -. "ONNX policies" .-> ROBOTD
-```
-
-</details>
-
-## Hardware & Software
-
-### Hardware at a glance
-
-| | Microduck | DuckBuddy |
+| | HD-1910 · 2S | HL-2915 · 3S |
 |---|---|---|
-| Main board | Radxa Zero 3W (RK3566, 1 GB) | **Orange Pi Zero 3W** (Allwinner A733: 2×A76 + 6×A55, 4 GB, 3 TOPS NPU) |
-| Servos | 15 × Dynamixel XL330 (2S) | 15 × **Feetech HL-2915** (3S) or 15 × **Feetech HD-1910** (2S), both verified on hardware |
-| Carrier boards | Pollen's hat | our **HAT** (audio codec, two microphones, speaker amp, ToF, 5 V supply, servo bus) and **PDB/IMU** (power distribution + an IMU on the servo bus) |
-| Sensors | IMU | IMU, two microphones, IMX219 camera, 8×8 ToF ranging |
-| Policies | Pollen's | **retrained for both HL-2915 and HD-1910** (5 skills each), in `training/` |
-| Behaviour | a gamepad or the app | a **life layer** on the robot, in `tools/lifed` |
+| Robot | Xiaohei · r16 default | Xiaobai · switch models in the workbench overview |
+| Battery | Standard 2S LiPo, 8.4 V full | 3S LiPo or compatible 3S LiHV |
+| Print | [1910 Bambu Studio project](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_1910.3mf) | [2915 Bambu Studio project](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_2915.3mf) |
+| Develop | [MuJoCo](hardware/rev-a/mjcf-hd1910/) · [Configuration](deploy/opi-image/r16/walk-hd1910.toml) | [MuJoCo](hardware/rev-a/mjcf/) · [Configuration](deploy/opi-image/r16/walk-hl2915.toml) |
+| Walk | [9497](training/policies/hd1910_walk_m6_lateral_9497.onnx) | [6149](training/policies/hl2915_walk_stride_style_6149.onnx) |
+| Get up | [13995](training/policies/hd1910_standup_clearance_13995.onnx) | [10250](training/policies/hl2915_standup_limited_10250.onnx) |
+| Sit and stand | [8997](training/policies/hd1910_m6_sitstand_8997.onnx) | [3999](training/policies/hl2915_sitstand_v4bl_3999.onnx) |
+| Pick up | [8497](training/policies/hd1910_m6_ground-pick_8497.onnx) | [8200](training/policies/hl2915_tissue_contact_8200.onnx) |
+| Forward roll | [11497](training/policies/hd1910_m6_roulade_11497.onnx) | [13200](training/policies/hl2915_leg_drive_v2_13200.onnx) |
 
-The battery plugs into the PDB/IMU board in the body, which splits it three ways — left leg, right leg,
-head — each branch carrying power and the servo bus. The HAT sits on the Orange Pi in the head: it brings
-the battery down to 5 V for the Orange Pi, puts its UART on the servo bus, and does the sound (two
-microphones in, a speaker out). The 15 servos and the IMU share one bus.
+The numbers link to the ONNX files shipped in r16. Calibration, mass and floor surface affect how a physical build performs. Skating requires separate feet. The family greeting and key search at the end of the film are project ideas.
 
-<p align="center"><img src="docs/media/arch-hardware-en.png" width="900" alt="Hardware architecture"></p>
+> **Before connecting a battery, match the servo model and HAT version.** Use only a standard 2S LiPo for HD-1910. A software setting cannot change a board’s voltage rating. [Check the parts list](https://animan-ai.github.io/DuckBuddy/bom.html#battery).
 
 <details>
-<summary>For developers: the editable Mermaid diagram</summary>
+<summary>From Xiaobai to Xiaohei, the two hardware builds</summary>
+
+- [October 18, 2026](https://github.com/Animan-AI/DuckBuddy/blob/ef1a58cb338861b1005748af3bf6b2091c0b127a/README-CN.md#L13-L19). We published Xiaobai’s Orange Pi and HL-2915 build while work on HD-1910 was underway.
+- October 28. Xiaohei took its first steps. By [November 4](https://github.com/Animan-AI/DuckBuddy/blob/1dd177baa8a7d1ac6d6ca47693c80eb1b005e0ed/site/content/index.html#L58-L64), the project page explained how to select the 2S build for walking. Sit-to-stand was still in training.
+- [r16](deploy/opi-image/r16/) brings both sets of policies, tuned parameters and the console together. Both builds use the same setup tools.
+
+</details>
+
+## How does it know where to look?
+
+[![Sound direction, offline speech, face detection and behavior. Watch the sensing sequence.](docs/media/showcase/sense-en.jpg)](https://animan-ai.github.io/DuckBuddy/film/?lang=en&t=45.6)
+
+- **Locating a voice.** The [two-microphone algorithm](tools/voiced/doa.py) compares arrival times to estimate which side you’re on. When the [camera finds a face](tools/visiond/faces.py), the duck can adjust its gaze.
+- **Following an instruction offline.** [GTCRN and SenseVoice](tools/voiced/hearing.py) clean up the sound and transcribe Mandarin on the board. The film visualizes the same recording of “Doudou, turn around” before and after denoising.
+- **Looking around on its own.** Curiosity, energy and mood evolve in the [life layer](tools/lifed/core.py). The [attention system](tools/lifed/attention.py) remembers where the duck just looked and weighs new sounds, moving objects and places it hasn’t inspected lately. When tired, it rests.
+
+On the same network, open `http://<robot-ip>:8088` on your phone to steer, turn the head independently, see the camera feed, take pictures, check all 15 joints or change your duck’s name and voice. Open-ended chat, image questions and online speech synthesis require configured services. [Console source](deploy/opi-image/r16/console/) · [Model and voice setup](https://animan-ai.github.io/DuckBuddy/tutorial.html#online-model)
+
+## Build your own DuckBuddy
+
+**[61-page illustrated manual · PDF](https://animan-ai.github.io/DuckBuddy/downloads/duckbuddy-r16-assembly-guide.pdf)** · [Editable Word file](https://animan-ai.github.io/DuckBuddy/downloads/duckbuddy-r16-assembly-guide.docx) · [Workbench walkthrough](https://animan-ai.github.io/DuckBuddy/workbench.html) · [First boot, charging and daily use](docs/robot/GETTING-STARTED-CN.md). These guides are in Chinese.
+
+| # | What to do | What to check |
+|---|---|---|
+| 01 | [Choose parts](https://animan-ai.github.io/DuckBuddy/bom.html) and [set each servo ID](https://animan-ai.github.io/DuckBuddy/workbench.html#usb) with a Feetech USB adapter | 15 distinct IDs, all at 500 kbps |
+| 02 | [Download r16](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16) and [flash the microSD card](https://animan-ai.github.io/DuckBuddy/tutorial.html#step1) | Verify the written card. For r9–r15, see [in-place upgrades](deploy/opi-image/r16/). |
+| 03 | Wire the electronics, [join Wi-Fi](https://animan-ai.github.io/DuckBuddy/workbench.html#wifi), [set up SSH](https://animan-ai.github.io/DuckBuddy/workbench.html#ssh) and open the [workbench](tools/bringup/README.md) | Check all servos, the IMU, microphones, speaker, camera and ToF before closing the shells. |
+| 04 | Disconnect power and [assemble the robot](https://animan-ai.github.io/DuckBuddy/assembly.html) | Reconnect all three branches and compare scans. |
+| 05 | [Map the joints](https://animan-ai.github.io/DuckBuddy/workbench.html#map), [calibrate](https://animan-ai.github.io/DuckBuddy/workbench.html#zero) and [pair a controller](https://animan-ai.github.io/DuckBuddy/workbench.html#gamepad) | Support the body while checking the standing pose, then test on clear level ground. |
+
+<details>
+<summary><b>Build FAQ</b> · Yellow IDs, zero vs. home, and the two web interfaces</summary>
+
+- **Yellow IDs during mapping?** Follow the [coarse zero procedure](https://animan-ai.github.io/DuckBuddy/workbench.html#wrap), save, then stop `robotd` before rescanning. Check joint directions and calibrate again after mapping.
+- **Joint zero or home?** Zero is the mechanical alignment reference. Home is the standing pose. [Save slider adjustments](https://animan-ai.github.io/DuckBuddy/workbench.html#fine) before leaving calibration. Keep the two poses distinct.
+- **Which web page?** The PC workbench uses `127.0.0.1:8780` and opens calibration on port 8781. The robot’s daily control panel is on port 8088 at its own IP.
+- **Original Microduck?** r16 targets the Orange Pi and Feetech builds. The upstream Dynamixel driver is still in the tree. We have not tested it on the original hardware.
+
+</details>
+
+## Where to start developing
+
+| Goal | Entry points |
+|---|---|
+| Train a first standing policy on a PC | [HD-1910 classroom kit · ZIP](https://animan-ai.github.io/DuckBuddy/downloads/duckbuddy-hd1910-classroom.zip) · [Classroom guide](https://animan-ai.github.io/DuckBuddy/tutorial.html#classroom) |
+| Teach it a new move | [Training setup](training/README.md) · [BAM actuators](training/bam/) · [r16 recipes](training/r16_skills/) · [Controller](robotd/src/control.rs) |
+| Change its habits, attention or voice | [Persona](tools/persona/) · [Life](tools/lifed/) · [Hearing](tools/voiced/) · [Vision](tools/visiond/) · [First project with an AI agent](https://animan-ai.github.io/DuckBuddy/tutorial.html#ai-development) |
+| Rebuild the image or design your own boards | [Build and upgrade r16](deploy/opi-image/r16/) · [Interfaces](docs/hardware/INTERFACE-CN.md) · [Firmware](firmware/imu-feetech/) · [r14 archive](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r14) |
+
+<details>
+<summary><b>Developer view</b> · From a voice command to the joints</summary>
 
 ```mermaid
 flowchart LR
-  BAT["Battery 3S<br/>LiPo / LiHV"] --> PROT
-  subgraph PDB["PDB/IMU board · body"]
-    PROT["TVS + branch fuses"]
-    IMU["IMU<br/>STM32G031 + LSM6DSV16X<br/>on the bus · ID 200"]
-  end
-  PROT -- "J4 · power + bus" --> LLEG["Left leg<br/>5 × HL-2915"]
-  PROT -- "J6 · power + bus" --> RLEG["Right leg<br/>5 × HL-2915"]
-  PROT --- IMU
-  PROT == "J5 ⇄ J2 · power + bus" ==> PWR
-  subgraph HEAD["Head"]
-    subgraph HAT["HAT board"]
-      PWR["Reverse protection · soft start<br/>5 V buck LMR51450"]
-      XCV["Half-duplex bus transceiver"]
-      CODEC["Audio codec<br/>TLV320AIC3104"]
-      AMP["Amplifier<br/>TPA2005D1"]
-    end
-    OPI["Orange Pi Zero 3W<br/>Allwinner A733 · 4 GB · 3 TOPS NPU"]
-    HSERVO["Head 5 × HL-2915<br/>neck · head · beak"]
-    MIC["Microphones × 2<br/>left / right"]
-    SPK["Speaker"]
-    TOF["ToF 8×8<br/>VL53L5CX"]
-    CAM["Camera<br/>IMX219"]
-  end
-  PWR -- "5 V" --> OPI
-  OPI -- "UART7 · 500 kbps" --> XCV
-  XCV -- "servo bus" --> HSERVO
-  XCV -. "bus data · via J2/J5" .-> PROT
-  OPI -- "I2S" --> CODEC
-  OPI -- "I²C" --> CODEC
-  OPI -- "I²C" --> TOF
-  CAM -- "MIPI CSI" --> OPI
-  MIC --> CODEC
-  CODEC --> AMP --> SPK
-  OPI -. "Wi-Fi / Bluetooth" .-> EXT["Phone page · Xbox pad<br/>brain server (optional)"]
+  Audio["Microphones · voiced"] -->|Bearing and words| Life["Life layer · lifed"]
+  Vision["Camera · visiond"] -->|Faces and motion| Life
+  ToF["Ranging · tofd"] --> Life
+  Web["Browser · duckweb"] <--> Life
+  Life -.-> Model["Optional model service"]
+  Life -->|Actions| Control["robotd · 50 Hz"]
+  Pad["Gamepad · padd"] -->|Priority override| Control
+  Policy["ONNX policies"] --> Control
+  Control <--> Bus["15 servos and IMU"]
+  Control -->|Pose and temperature| Life
 ```
 
+[Gamepad commands](padd/) take priority over autonomous behavior. [The controller](robotd/) owns the bus and handles signal loss, battery, thermal and fall protection. The policy’s 14 outputs move the legs, neck and head. The controller drives the beak separately.
+
 </details>
 
-Our two boards, the HAT and the PDB/IMU:
+## Join the community
 
-<p align="center"><img src="docs/media/boards-en.png" width="900" alt="What is new in the HAT and the PDB/IMU"></p>
-
-Connect PDB J5 to HAT J2 with a 300 mm reversed PH2.0 3-pin cable. Check all three wires against the [wiring diagram](https://animan-ai.github.io/DuckBuddy/assembly.html#pdb-hat-wiring) before powering on.
-
-### Software stack
-
-| Service | Language | What it does |
-|---|---|---|
-| `robotd` | Rust | the 50 Hz control loop unifying HL-2915 / HD-1910 with 5 ONNX skills; per-joint Kp overrides, direct standing head control, closed-loop roulade handoff, staged deep-rest release, and battery/heat/fall guards |
-| `lifed` | Python | the life layer: state machine, drives and moods, attention, missions, an offline small brain, head motion |
-| `voiced` | Python | denoising, voice detection, offline recognition (SenseVoice), sound direction from two microphones |
-| `visiond` | Python | the camera (`vision_console.py`): faces (YuNet), motion, Wi-Fi QR scan, live web console preview & HD photos |
-| `tofd` | Rust | 8×8 ToF ranging: distance ahead, someone close |
-| `padd` | Rust | Xbox gamepad over Bluetooth; outranks `lifed` |
-| `duckweb` | Python | 4-tab web console (`:8088`, `duckconsole.py`): walking & head-look joysticks, 16 expressions, AI chat, 15-servo monitor, persona & LLM/TTS settings |
-| `duckbrain` | Python | cloud or local OpenAI-compatible multimodal LLM & TTS (Zhipu, Qwen, Ark, DeepSeek, OpenRouter, Edge/GLM/CosyVoice) with live persona updates |
-| `persona` | JSON | who the duck is — name, character, how it talks — editable from the web console, separate from code |
-
-### Verified platforms
-
-| Combination | Status |
-|---|---|
-| Orange Pi Zero 3W 4 GB + 15 × HL-2915 + 3S battery (LiPo 1500 mAh / LiHV 2800 mAh) | ✅ verified on hardware (`6149` walk / `10250` supine stand-up / `3999` sit-stand / `8200` contact pick / `13200` roulade, with `head_pitch=12`) |
-| Orange Pi Zero 3W 4 GB + 15 × HD-1910 + 2S battery (8.4 V full) | ✅ verified on hardware, r16 factory default (`9497` walk / `13995` clearance stand-up / `8997` sit-stand / `8497` pick / `11497` roulade) |
-| Original Microduck (Radxa Zero 3W + Dynamixel XL330) | ⚪ the Dynamixel bus driver is unchanged; not tested by us |
-
-### Progress
-
-| When | Done |
-|---|---|
-| 2026-08 | Started from Microduck |
-| 2026-09 | Designed the HAT (R3E) and PDB/IMU (R2f) boards; fabricated and assembled |
-| 2026-10 | Feetech HL-2915 (3S) driver, IMU firmware, BAM identification, walk/stand-up/sit policies; Bluetooth gamepad, life layer, offline ASR, dual-mic DOA, Wi-Fi QR, battery ID, open-source launch; started HD-1910 (2S) |
-| 2026-11 | Brought **HD-1910 (2S)** to full hardware operation (0.65 mA/count, per-joint PD, 5 full skills); added **phone hotspot Wi-Fi setup**, full **bring-up web workbench (`tools/bringup`)** (model switching, batch ID, 2048 centering, mode-4 fix, 6-item health check), and the **HD-1910 classroom training pack** |
-| 2026-12 | Shipped **`r16` dual-model full image & lossless `r9–r15` in-place upgrade tarball**: new **4-tab web console (`:8088`)** with dedicated head-look joystick, 16 expressions, live camera preview/photo, 15-servo monitor, and dynamic persona/LLM config; unified ARM64 `robotd` (direct standing head control, staged deep-rest release, closed-loop roulade handoff); finalized **HL-2915** `10250` supine stand-up, `8200` contact ground-pick, `13200` roulade, and `head_pitch=12` |
-
-| Area | What | Status |
-|---|---|---|
-| Dual-model 5 skills | Hardware-verified walk, stand-up, sit/stand, ground-pick, and forward roll on both HL-2915 (3S) and HD-1910 (2S) | ✅ done |
-| Web console & bring-up | 4-tab `:8088` console, bring-up workbench, hotspot Wi-Fi setup, and lossless `r9–r15 → r16` upgrade | ✅ done |
-| Omni-directional walk | HL-2915 `P10/D0` low-speed reverse and lateral strafe fine-tuning | 🚧 in progress |
-| Roller mode | On-hardware skating validation for HD-1910; HL-2915 roller training queued | 🚧 in progress |
-| Spatial navigation | Camera + 8×8 ToF obstacle avoidance and room-level localisation | 🚧 in R&D |
-| NPU & on-device VLM | Local object detection and offline vision on the A733 NPU | 📋 planned |
-| Voice | Wake word, noisy rooms, two-mic beamforming | 📋 planned |
-| Docs | English translations and community guides | 📋 planned |
-
-## Build Your Own DuckBuddy
-
-| Step | Where | Status |
-|---|---|---|
-| 1. Get the parts | the parts list below and the [BOM page](https://animan-ai.github.io/DuckBuddy/bom.html) | ✅ |
-| 2. Print | [hardware/print](hardware/print/README.md): Bambu Studio project `DuckBuddy.3mf`, 6 plates, PETG + TPU, settings included | ✅ |
-| 3. Carrier boards | interfaces (pinouts, power, bus): [docs/hardware/INTERFACE-CN.md](docs/hardware/INTERFACE-CN.md). The PCB design files are not public; assembled boards are available from the maintainer, or design your own to the interface | ✅ interface |
-| 4. Flash the IMU | [firmware/imu-feetech](firmware/imu-feetech/README.md): ST-Link on the PDB's J2, one `probe-rs` command (or via the workbench) | ✅ |
-| 5. Flash image / upgrade | Flash the [r16 full image](https://github.com/Animan-AI/DuckBuddy/releases/tag/opi-image-r16) (with hotspot Wi-Fi & one-click model switch), or upgrade calibrated `r9–r15` cards losslessly with `duckbuddy-r16-upgrade.tar.gz` | ✅ |
-| 6. Servos, zero pose, whole-robot test | [tools/bringup](tools/bringup/README.md): web workbench on your computer — model switch, batch IDs, joint mapping, 2048 zeroing, gamepad pairing, 6-item self-test | ✅ |
-| 7. Policies | Dual-model 5+5 verified policies are pre-installed in r16; training code in [training](training) | ✅ |
-| 8. Give it a character | Configure name, personality, and LLM/TTS visually in the web console's Settings tab, or edit [tools/persona](tools/persona/README.md) | ✅ |
-| 9. Assembly guide & tutorial | Illustrated assembly & getting-started guide on the [project page](https://animan-ai.github.io/DuckBuddy/tutorial.html) | ✅ |
-
-### Parts list
-
-| Part | Qty | Notes |
-|---|---|---|
-| Feetech HL-2915 / HD-1910 servo | 15 | HL-2915 for 3S, HD-1910 for 2S (r16 default); 2 × 5 in the legs, 5 in the head (neck, head, beak), M2×6 self-tapping screws |
-| Orange Pi Zero 3W | 1 | the 4 GB version recommended |
-| HAT | 1 | in the head, stacked on the Orange Pi |
-| PDB/IMU board | 1 | in the body |
-| IMX219 camera module | 1 | MIPI CSI, in the face |
-| 8×8 ToF module (VL53L7CX / VL53L5CX) | 1 | in the face |
-| Small speaker | 1 | on the HAT's amplifier |
-| 3S / 2S battery | 1 | 3S LiPo/LiHV for HL-2915, 2S LiPo (8.4 V) for HD-1910; robotd identifies it |
-| PETG and TPU filament | | TPU for the soft parts (soles, beak) |
-| Xbox gamepad | 1 | optional, Bluetooth |
-
-### FAQ
-
-- **2S or 3S?** The HL-2915 runs on 3S. The HD-1910 runs on 2S, and the HAT needs one resistor changed
-  (R11); nothing else. robotd identifies the pack at start-up and refuses to power the servos if it does
-  not match the configuration.
-- **The servos have power but don't move?** Feetech HLS servos stay still while their target current and
-  running speed registers are 0. robotd writes them at start-up; set them in your own test scripts.
-- **It stops answering the stick after a while?** Most likely the head servos' heat guard. The head has
-  little cooling, and the life layer budgets its movement and rest by temperature.
-- **Does the original Microduck run this software?** In software terms yes — the Dynamixel bus driver is
-  unchanged — but we have not tested it on the original hardware.
-
-## Join the Community
-
-[Issues](https://github.com/Animan-AI/DuckBuddy/issues) and pull requests are welcome; see
-[CONTRIBUTING.md](CONTRIBUTING.md) for building and testing. Places we'd love help with:
-
-- new motion skills and roller-mode tuning on HL-2915 / HD-1910;
-- NPU object detection and on-device multimodal vision;
-- visual odometry, ToF obstacle avoidance, and room-level navigation;
-- English translations of the guides and community extensions.
+[Open an issue](https://github.com/Animan-AI/DuckBuddy/issues) with your build and steps to reproduce a problem, or follow the [contribution guide](CONTRIBUTING.md). Current areas of work include gait tuning, skating, on-device vision and indoor navigation.
 
 <details>
-<summary>Repository layout</summary>
+<summary>DuckBuddy on WeChat</summary>
 
-| Path | What |
-|---|---|
-| `robotd`, `duck-control`, `kinematics`, `padd`, `robotctl`, … | the Rust workspace (from Microduck, extended) |
-| `tools/` | the Python services: `lifed`, `voiced`, `visiond`, `duckweb`, `duckbrain`, `persona`, the bring-up workbench `bringup`, robot test scripts |
-| `firmware/imu-feetech` | the IMU board's firmware (STM32G031 + LSM6DSV16X, speaks the Feetech protocol) |
-| `training/` | **Complete HL-2915 (3S) & HD-1910 (2S) training pack** ([`training/README.md`](training/README.md)): one-command `mjlab` installer, BAM actuator parameters, all 10 `r16` skill recipes, and trained ONNX weights |
-| `hardware/` | the print project (`hardware/print`), the robot model used for training (`hardware/rev-a/mjcf`) |
-| `docs/` | the hardware interface (`docs/hardware`), and Microduck's own design notes and guides |
+Group 1 is full. Scan the QR code to join group 2. Check the date on the image and [let us know](https://github.com/Animan-AI/DuckBuddy/issues) if it expires.
+
+<img src="docs/media/wechat-group-2.png" width="260" alt="WeChat QR code for DuckBuddy group 2">
 
 </details>
 
-Join us on WeChat to talk about assembling, tuning, and training your duck. Group 1 is full — please scan the QR code below to join Group 2:
+**Animan and the DuckBuddy contributors** · [Build checks](https://github.com/Animan-AI/DuckBuddy/actions/workflows/ci.yml) · [Software · Apache-2.0](LICENSE) · [Documentation · CC BY 4.0 and exceptions](NOTICE)
 
-<p align="center"><img src="docs/media/wechat-group-2.png" width="280" alt="DuckBuddy WeChat Group 2 QR code"></p>
-
-The expiration date is on the image. If the code has expired, please open a [GitHub issue](https://github.com/Animan-AI/DuckBuddy/issues).
-
----
-
-<sub>License: software Apache-2.0 (as Microduck), documentation CC-BY-4.0; some components carry their own licences — see [NOTICE](NOTICE).</sub>
+DuckBuddy is an independent community project based on [Pollen Robotics’ Microduck](https://github.com/pollen-robotics/microduck). It has no affiliation with or endorsement from Pollen Robotics. Thanks to [Rhoban BAM](https://github.com/Rhoban/bam), [Luwu Dynamics for the HD-1910 M6 parameters](training/bam/params/hd1910/) and [KissQY for the adaptation work](https://github.com/kissqy/Microduck-kissqy). [Changes from upstream](UPSTREAM-CHANGES.md)
