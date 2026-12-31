@@ -7,6 +7,12 @@
 | HL-2915（3S） | [DuckBuddy_2915.3mf](DuckBuddy_2915.3mf) |
 | HD-1910（2S） | [DuckBuddy_1910.3mf](DuckBuddy_1910.3mf) |
 
+### HD-1910（2S）· 5 盘版 / Five-plate project
+
+用 Bambu Studio 打开 `DuckBuddy_1910.3mf`，按盘检查耗材和数量。第 1 盘是外观件，第 2 盘是头部与脚踝件，第 3 盘用 TPU，第 4 盘是结构件。第 5 盘另有 4 个前脸和 3 个电机支架，打印单台前请先核对需要的数量。
+
+Open `DuckBuddy_1910.3mf` in Bambu Studio. Plates 1–4 contain the outer parts, head and ankles, TPU parts, and structural parts respectively. Plate 5 adds four faceplates and three motor supports. Check quantities before printing a single duck.
+
 以下为旧版 `DuckBuddy.3mf` 的说明和历史记录。  
 The notes below describe the earlier `DuckBuddy.3mf` project.
 

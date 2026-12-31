@@ -74,7 +74,7 @@ Xiaohei and Xiaobai taught us why the details of a servo matter. A current readi
 |---|---|---|
 | Robot | Xiaohei · r16 default | Xiaobai · switch models in the workbench overview |
 | Battery | Standard 2S LiPo, 8.4 V full | 3S LiPo or compatible 3S LiHV |
-| Print | [1910 Bambu Studio project](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_1910.3mf) | [2915 Bambu Studio project](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_2915.3mf) |
+| Print | [1910 Bambu Studio project · 5 plates](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_1910.3mf) | [2915 Bambu Studio project](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_2915.3mf) |
 | Develop | [MuJoCo](hardware/rev-a/mjcf-hd1910/) · [Configuration](deploy/opi-image/r16/walk-hd1910.toml) | [MuJoCo](hardware/rev-a/mjcf/) · [Configuration](deploy/opi-image/r16/walk-hl2915.toml) |
 | Walk | [9497](training/policies/hd1910_walk_m6_lateral_9497.onnx) | [6149](training/policies/hl2915_walk_stride_style_6149.onnx) |
 | Get up | [13995](training/policies/hd1910_standup_clearance_13995.onnx) | [10250](training/policies/hl2915_standup_limited_10250.onnx) |
