@@ -7,11 +7,21 @@
 | HL-2915（3S） | [DuckBuddy_2915.3mf](DuckBuddy_2915.3mf) |
 | HD-1910（2S） | [DuckBuddy_1910.3mf](DuckBuddy_1910.3mf) |
 
-### HD-1910（2S）· 5 盘版 / Five-plate project
+### HD-1910（2S）最终版 / Final print project
 
-用 Bambu Studio 打开 `DuckBuddy_1910.3mf`，按盘检查耗材和数量。第 1 盘是外观件，第 2 盘是头部与脚踝件，第 3 盘用 TPU，第 4 盘是结构件。第 5 盘另有 4 个前脸和 3 个电机支架，打印单台前请先核对需要的数量。
+用 Bambu Studio 打开 `DuckBuddy_1910.3mf`，共 5 盘、44 个对象。**两种头壳按麦克风尺寸选一个。** 用小麦克风时，只跳过第 1 盘的大麦克风头壳，保留同盘其他零件。
 
-Open `DuckBuddy_1910.3mf` in Bambu Studio. Plates 1–4 contain the outer parts, head and ankles, TPU parts, and structural parts respectively. Plate 5 adds four faceplates and three motor supports. Check quantities before printing a single duck.
+| 盘 / Plate | 打印内容 | Parts |
+| --- | --- | --- |
+| 1 | 外观件、脚踝、电池支架等，含大麦克风头壳 | Body parts, ankles, battery bracket and the shell for large microphones |
+| 2 | 头部零件和滚轮叶片 | Head parts and roller blades |
+| 3 | 脚底、嘴部软胶、垫片等。**切片前把本盘耗材从 PETG 改为 TPU** | Soles, flexible beak parts and spacers. **Switch this plate from PETG to TPU before slicing.** |
+| 4 | 结构件和前脸 | Frame parts and faceplate |
+| 5 | 小麦克风头壳 | Shell for small microphones |
+
+切换第 3 盘的耗材时，可新建或选用 TPU 耗材槽，单独分配给本盘的 13 个对象。第 1、2 盘也使用原来的 PETG 槽，请保留它们的设置。
+
+Open the 5-plate, 44-object project in Bambu Studio. Choose one top shell for your microphones. If using plate 5, skip only the top shell on plate 1. Assign a separate TPU slot to the 13 objects on plate 3 so that plates 1 and 2 keep their PETG setting.
 
 以下为旧版 `DuckBuddy.3mf` 的说明和历史记录。  
 The notes below describe the earlier `DuckBuddy.3mf` project.

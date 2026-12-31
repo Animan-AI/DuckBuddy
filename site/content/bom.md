@@ -61,7 +61,7 @@ lead: DuckBuddy 2915（3S）和 1910（2S）的单机用量、打印文件、装
 | 零件 | 规格 | 数量 | 说明 |
 |---|---|---|---|
 | 打印件 · 2915（3S） | [下载 `DuckBuddy_2915.3mf`](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_2915.3mf) | 1 套 | 对应型号的 Bambu Studio 打印工程 |
-| 打印件 · 1910（2S） | <a href="downloads/DuckBuddy_1910.3mf" download>下载 <code>DuckBuddy_1910.3mf</code></a> · [GitHub 备用](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_1910.3mf) | 1 套 | Bambu Studio 五盘版。第 3 盘用 TPU，第 5 盘含多组前脸和电机支架，按需打印 |
+| 打印件 · 1910（2S） | <a href="downloads/DuckBuddy_1910.3mf?v=8a4f0535" download>下载 <code>DuckBuddy_1910.3mf</code></a> · [GitHub 备用](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_1910.3mf?v=8a4f0535) | 1 套 | 最终五盘版。大麦克风头壳在第 1 盘，小麦克风头壳在第 5 盘，二选一。**第 3 盘切片前将 PETG 改为 TPU。** |
 | 打印耗材 | PETG；脚底、软嘴等软件用 TPU | 适量 | 0.2 mm 层高、2 圈墙、30% 填充、开支撑 |
 | 轴承 | 深沟球轴承 16 × 22 × 4 mm（6706ZZ） | 11 | 关节转轴 |
 | 轴承 | 深沟球轴承 10 × 15 × 3 mm | 3 | 关节转轴 |

@@ -74,7 +74,7 @@
 |---|---|---|
 | 实机 | 小黑 · r16 默认 | 小白 · 工作台切换 |
 | 电池 | 普通 2S LiPo，满充 8.4 V | 3S LiPo 或适配的 3S LiHV |
-| 打印 | [下载 1910 版 3MF · 5 盘](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_1910.3mf) | [下载 2915 版 3MF](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_2915.3mf) |
+| 打印 | [下载 1910 最终版 3MF · 5 盘](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_1910.3mf?v=8a4f0535) | [下载 2915 版 3MF](https://github.com/Animan-AI/DuckBuddy/raw/refs/heads/main/hardware/print/DuckBuddy_2915.3mf) |
 | 开发 | [MuJoCo 模型](hardware/rev-a/mjcf-hd1910/) · [策略配置](deploy/opi-image/r16/walk-hd1910.toml) | [MuJoCo 模型](hardware/rev-a/mjcf/) · [策略配置](deploy/opi-image/r16/walk-hl2915.toml) |
 | 行走 | [9497](training/policies/hd1910_walk_m6_lateral_9497.onnx) | [6149](training/policies/hl2915_walk_stride_style_6149.onnx) |
 | 起身 | [13995](training/policies/hd1910_standup_clearance_13995.onnx) | [10250](training/policies/hl2915_standup_limited_10250.onnx) |
